@@ -1,0 +1,139 @@
+---
+import { site, waLink, type Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import { href, navOrder, type PageKey } from "@/i18n/routes";
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+  page: PageKey | null;
+}
+const { lang, page } = Astro.props;
+const t = useT(lang);
+const other: Lang = lang === "id" ? "en" : "id";
+const switchHref = href(page ?? "home", other);
+const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.close.replace(":", "."));
+---
+
+<aside class="hidden bg-navy-900 text-[0.8rem] text-white/80 md:block" aria-label={lang === "id" ? "Info kontak" : "Contact info"}>
+  <div class="container-site flex h-9 items-center justify-between gap-6">
+    <div class="flex items-center gap-6">
+      <span class="inline-flex items-center gap-1.5"><Icon name="clock" class="size-3.5" />{t.common.hours}: {hours}</span>
+      <span class="inline-flex items-center gap-1.5"><Icon name="pin" class="size-3.5" />Cilodong, Depok</span>
+    </div>
+    <div class="flex items-center gap-6">
+      <a class="inline-flex items-center gap-1.5 hover:text-white" href={`mailto:${site.contact.email}`}>
+        <Icon name="mail" class="size-3.5" />{site.contact.email}
+      </a>
+      <a
+        class="inline-flex items-center gap-1.5 font-medium text-white hover:text-cyan"
+        href={switchHref}
+        hreflang={other}
+        lang={other}
+        aria-label={t.switchLangLabel}
+      >
+        <Icon name="globe" class="size-3.5" />{t.switchLang}
+      </a>
+    </div>
+  </div>
+</aside>
+
+<header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+  <div class="container-site flex h-[4.25rem] items-center justify-between gap-6">
+    <Logo href={href("home", lang)} label={`${site.brand}, ${t.nav.home}`} />
+
+    <nav aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          navOrder.slice(1).map((key) => (
+            <li>
+              <a
+                href={href(key, lang)}
+                aria-current={page === key ? "page" : undefined}
+                class:list={[
+                  "relative rounded px-3 py-2 text-[0.93rem] font-medium transition-colors",
+                  page === key ? "text-navy" : "text-body hover:text-blue-700",
+                  page === key &&
+                    "after:absolute after:inset-x-3 after:-bottom-[0.9rem] after:h-[3px] after:bg-blue",
+                ]}
+              >
+                {t.nav[key]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={href("request", lang)} class="btn btn-primary hidden !min-h-10 !py-2 sm:inline-flex">{t.cta.request}</a>
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-md border border-line text-ink lg:hidden"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        data-nav-toggle
+        data-label-open={t.menu}
+        data-label-close={t.closeMenu}
+        aria-label={t.menu}
+      >
+        <Icon name="menu" class="size-6" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="hidden max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-line bg-white lg:hidden" data-nav-panel>
+    <nav aria-label={lang === "id" ? "Navigasi seluler" : "Mobile navigation"} class="container-site py-3">
+      <ul class="divide-y divide-line">
+        {
+          navOrder.map((key) => (
+            <li>
+              <a
+                href={href(key, lang)}
+                aria-current={page === key ? "page" : undefined}
+                class:list={[
+                  "flex items-center justify-between py-3.5 text-[1.05rem] font-medium",
+                  page === key ? "text-blue-700" : "text-ink",
+                ]}
+              >
+                {t.nav[key]}
+                <Icon name="arrow" class="size-4 text-muted" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-4 grid gap-2 pb-2">
+        <a href={href("request", lang)} class="btn btn-primary">{t.cta.request}</a>
+        <a href={waLink(t.wa.general)} class="btn btn-wa" rel="noopener" target="_blank">
+          <Icon name="whatsapp" />{t.cta.whatsapp}
+        </a>
+        <a href={switchHref} hreflang={other} lang={other} class="btn btn-outline" aria-label={t.switchLangLabel}>
+          <Icon name="globe" />{t.switchLang}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+  const panel = document.querySelector<HTMLElement>("[data-nav-panel]");
+  if (toggle && panel) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? "");
+      panel.classList.toggle("hidden", !open);
+      document.documentElement.classList.toggle("overflow-hidden", open);
+    };
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && setOpen(false));
+  }
+</script>

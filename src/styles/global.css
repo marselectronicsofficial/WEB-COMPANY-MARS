@@ -1,0 +1,244 @@
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "@fontsource-variable/onest/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "tailwindcss";
+
+/*
+ * Design tokens derived from the official Mars Electronics logo.
+ * Navy / indigo / blue carry the interface; cyan, green, orange and pink
+ * are used sparingly (the four-segment brand rule, small status marks).
+ */
+@theme {
+  --color-navy: #212161;
+  --color-navy-900: #16164a;
+  --color-indigo: #2a358f;
+  --color-blue: #1a74c2;
+  --color-blue-700: #155f9f;
+  --color-cyan: #04abf9;
+  --color-green: #3cb34b;
+  --color-green-700: #23843a;
+  --color-orange: #f39616;
+  --color-pink: #e1286f;
+  --color-pink-700: #b0124f;
+
+  --color-ink: #14152b;
+  --color-body: #3d4057;
+  --color-muted: #5f6378;
+  --color-line: #dfe2ec;
+  --color-paper: #f5f6fa;
+  --color-mist: #eef1f8;
+
+  --font-heading: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --container-site: 76rem;
+}
+
+@layer base {
+  html {
+    color: var(--color-body);
+    background: #fff;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-cyan);
+    color: var(--color-navy-900);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Four-segment rule taken from the logo accent colours. */
+  .brand-rule {
+    display: flex;
+    height: 4px;
+    width: 4.5rem;
+  }
+  .brand-rule > span {
+    flex: 1;
+  }
+  .brand-rule > span:nth-child(1) {
+    background: var(--color-cyan);
+  }
+  .brand-rule > span:nth-child(2) {
+    background: var(--color-green);
+  }
+  .brand-rule > span:nth-child(3) {
+    background: var(--color-orange);
+  }
+  .brand-rule > span:nth-child(4) {
+    background: var(--color-pink);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-blue-700);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.975rem;
+    border-radius: 0.375rem;
+    border: 1px solid transparent;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-blue-700);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-indigo);
+  }
+  .btn-wa {
+    background: var(--color-green-700);
+    color: #fff;
+  }
+  .btn-wa:hover {
+    background: #1b6c2f;
+  }
+  .btn-outline {
+    border-color: var(--color-line);
+    color: var(--color-ink);
+    background: #fff;
+  }
+  .btn-outline:hover {
+    border-color: var(--color-blue);
+    color: var(--color-blue-700);
+  }
+  .btn-on-dark {
+    border-color: rgb(255 255 255 / 0.35);
+    color: #fff;
+  }
+  .btn-on-dark:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .link {
+    color: var(--color-blue-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .link:hover {
+    color: var(--color-indigo);
+  }
+
+  .prose-site p + p {
+    margin-top: 1rem;
+  }
+
+  .field-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.925rem;
+    color: var(--color-ink);
+    margin-bottom: 0.375rem;
+  }
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #c9cddb;
+    border-radius: 0.375rem;
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-blue);
+    box-shadow: 0 0 0 3px rgb(4 171 249 / 0.25);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-pink);
+  }
+  textarea.field {
+    min-height: 8rem;
+    resize: vertical;
+  }
+  .hint {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    margin-top: 0.35rem;
+  }
+
+  /* Hairline grid used on dark technical bands. */
+  .bg-grid-dark {
+    background-color: var(--color-navy);
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}

@@ -1,0 +1,30 @@
+---
+import type { Lang } from "@/config/site";
+import { useT } from "@/i18n";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const last = t.timeline.length - 1;
+---
+
+<ol class="relative grid gap-0 md:grid-cols-3" role="list">
+  {
+    t.timeline.map((item, i) => (
+      <li class="relative border-l-2 border-line pb-10 pl-7 md:border-l-0 md:border-t-2 md:pb-0 md:pl-0 md:pr-8 md:pt-8">
+        <span
+          class:list={[
+            "absolute -left-[7px] top-1 size-3 rounded-full ring-4 ring-white md:-top-[7px] md:left-0",
+            i === last ? "bg-cyan" : "bg-navy",
+          ]}
+          aria-hidden="true"
+        />
+        <p class="font-mono text-[0.85rem] font-medium text-blue-700">{item.year}</p>
+        <h3 class="mt-2 text-[1.2rem] font-bold">{item.title}</h3>
+        <p class="mt-2 text-[0.95rem] leading-relaxed">{item.text}</p>
+      </li>
+    ))
+  }
+</ol>

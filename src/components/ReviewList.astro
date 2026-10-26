@@ -1,0 +1,53 @@
+---
+import { site, type Lang } from "@/config/site";
+import { reviews } from "@/config/track-record";
+import { useT } from "@/i18n";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+  limit?: number;
+}
+const { lang, limit = 6 } = Astro.props;
+const t = useT(lang);
+const list = reviews.slice(0, limit);
+const rating = site.googleReviews.rating.toLocaleString(lang === "id" ? "id-ID" : "en-US", { minimumFractionDigits: 1 });
+---
+
+<div class="grid gap-10 lg:grid-cols-[18rem_1fr]">
+  <div class="lg:pt-2">
+    <p class="font-heading text-[3.75rem] font-extrabold leading-none text-navy">{rating}</p>
+    <div class="mt-3 flex gap-1 text-orange" aria-hidden="true">
+      {Array.from({ length: 5 }).map(() => <Icon name="star" class="size-5 fill-current" />)}
+    </div>
+    <p class="mt-3 text-[0.95rem] font-medium text-ink">{t.common.reviewsLabel(rating, site.googleReviews.count)}</p>
+    <p class="mt-3 text-[0.85rem] leading-relaxed text-muted">{t.home.reviews.note}</p>
+    <a href={site.social.googleMaps} target="_blank" rel="noopener" class="link mt-4 inline-flex items-center gap-1.5 text-[0.92rem]">
+      {t.home.reviews.seeAll}<Icon name="arrow" class="size-4" />
+    </a>
+  </div>
+
+  <ul class="grid gap-4 sm:grid-cols-2" role="list">
+    {
+      list.map((r) => (
+        <li class="flex flex-col rounded-md border border-line bg-white p-6">
+          <blockquote class="flex-1">
+            <p class="text-[0.98rem] leading-relaxed text-ink" lang={lang === "en" ? "en" : "id"}>
+              &ldquo;{lang === "en" ? r.translation : r.quote}&rdquo;
+            </p>
+          </blockquote>
+          {lang === "en" && (
+            <details class="mt-3 text-[0.82rem] text-muted">
+              <summary class="cursor-pointer select-none hover:text-ink">{t.common.original}</summary>
+              <p class="mt-2" lang="id">&ldquo;{r.quote}&rdquo;</p>
+            </details>
+          )}
+          <p class="mt-5 flex items-center gap-2 border-t border-line pt-4 text-[0.85rem]">
+            <span class="font-semibold text-ink">{r.author}</span>
+            <span class="text-muted">· Google Maps</span>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</div>

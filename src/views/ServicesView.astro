@@ -1,0 +1,98 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site, waLink, type Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import { href } from "@/i18n/routes";
+import { graph, localBusinessSchema, servicesSchema, breadcrumbSchema } from "@/lib/schema";
+import PageHero from "@/components/PageHero.astro";
+import SectionHead from "@/components/SectionHead.astro";
+import ServiceGrid from "@/components/ServiceGrid.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const s = t.services;
+const jsonLd = graph([
+  localBusinessSchema(lang),
+  ...servicesSchema(lang),
+  breadcrumbSchema([
+    { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
+    { name: t.nav.services, url: new URL(href("services", lang), site.url).href },
+  ]),
+]);
+---
+
+<BaseLayout lang={lang} page="services" title={s.title} description={s.description} jsonLd={jsonLd}>
+  <PageHero lang={lang} title={s.heading} lead={s.lead} crumb={t.nav.services} />
+
+  <section class="py-20 lg:py-24" aria-labelledby="service-list-title">
+    <div class="container-site">
+      <h2 id="service-list-title" class="sr-only">{s.heading}</h2>
+      <ServiceGrid lang={lang} detailed />
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-paper py-20 lg:py-24">
+    <div class="container-site">
+      <SectionHead eyebrow={s.process.eyebrow} title={s.process.title} />
+      <ol class="mt-12 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-3" role="list">
+        {
+          s.process.steps.map((step, i) => (
+            <li class="bg-white p-6 sm:p-7">
+              <span class="inline-flex size-9 items-center justify-center rounded-full bg-navy font-mono text-[0.85rem] font-medium text-white">
+                {i + 1}
+              </span>
+              <h3 class="mt-4 text-[1.1rem] font-bold">{step.title}</h3>
+              <p class="mt-2 text-[0.95rem] leading-relaxed">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-24" aria-labelledby="ac-title">
+    <div class="container-site grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+      <div>
+        <p class="eyebrow">{t.home.ac.eyebrow}</p>
+        <h2 id="ac-title" class="mt-3 text-[1.85rem] font-bold sm:text-[2.25rem]">{s.acTitle}</h2>
+        <p class="mt-4 max-w-xl leading-relaxed">{s.acBody}</p>
+        <a href={waLink(t.wa.ac)} target="_blank" rel="noopener" class="btn btn-wa mt-7"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-2" role="list">
+        {
+          s.acList.map((item) => (
+            <li class="flex items-center gap-3 rounded-md border border-line bg-paper p-5 font-medium text-ink">
+              <Icon name="check" class="size-5 shrink-0 text-green-700" />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-paper py-20 lg:py-24">
+    <div class="container-site grid gap-5 lg:grid-cols-2">
+      <article class="rounded-md border border-line bg-white p-7 sm:p-8">
+        <p class="eyebrow">{s.pricing.eyebrow}</p>
+        <h2 class="mt-3 text-[1.5rem] font-bold">{s.pricing.title}</h2>
+        <p class="mt-3 leading-relaxed">{s.pricing.body}</p>
+      </article>
+      <article class="rounded-md border border-navy bg-navy p-7 text-white sm:p-8">
+        <p class="eyebrow !text-cyan">{t.home.warranty.eyebrow}</p>
+        <h2 class="mt-3 text-[1.5rem] font-bold !text-white">{t.home.warranty.title}</h2>
+        <p class="mt-3 leading-relaxed text-white/80">{t.home.warranty.body}</p>
+        <a href={href("warranty", lang)} class="mt-5 inline-flex items-center gap-1.5 font-medium text-white underline underline-offset-4 hover:text-cyan">
+          {t.home.warranty.link}<Icon name="arrow" class="size-4" />
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>

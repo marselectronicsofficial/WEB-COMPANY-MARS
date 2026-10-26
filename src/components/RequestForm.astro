@@ -1,0 +1,281 @@
+---
+import { PUBLIC_TURNSTILE_SITE_KEY } from "astro:env/client";
+import { waLink, type Lang } from "@/config/site";
+import { services } from "@/config/services";
+import { useT } from "@/i18n";
+import { LIMITS } from "@/lib/request";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const f = t.form;
+const siteKey = PUBLIC_TURNSTILE_SITE_KEY;
+const sentId = "request-sent";
+const failedId = "request-failed";
+const req = `<span class="font-normal text-muted">(${f.required})</span>`;
+---
+
+<!-- Status blocks. Shown via :target for no-JS submissions, toggled by script otherwise. -->
+<div id={sentId} class="request-status mb-8 hidden rounded-md border border-green-700/40 bg-[#ecf7ee] p-6 target:block" role="status" tabindex="-1" data-status="sent">
+  <p class="flex items-center gap-2 font-heading text-[1.2rem] font-bold text-ink"><Icon name="check" class="size-5 text-green-700" />{f.successTitle}</p>
+  <p class="mt-2">{f.successBody}</p>
+  <a href={waLink(f.waSummary)} target="_blank" rel="noopener" class="btn btn-wa mt-4" data-wa-continue><Icon name="whatsapp" />{f.successWa}</a>
+</div>
+<div id={failedId} class="request-status mb-8 hidden rounded-md border border-pink/40 bg-[#fdeef4] p-6 target:block" role="alert" tabindex="-1" data-status="failed">
+  <p class="font-heading text-[1.2rem] font-bold text-ink">{f.errorTitle}</p>
+  <p class="mt-2" data-error-text>{f.errorGeneric}</p>
+  <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa mt-4" data-wa-fallback><Icon name="whatsapp" />{f.errorWa}</a>
+</div>
+
+<form
+  action="/api/request-service/"
+  method="post"
+  enctype="multipart/form-data"
+  novalidate
+  class="space-y-10"
+  data-request-form
+  data-lang={lang}
+  data-msg-sending={f.sending}
+  data-msg-generic={f.errorGeneric}
+  data-msg-turnstile={f.errors.turnstile}
+  data-wa-number={waLink("").split("?")[0]}
+  data-wa-intro={f.waSummary}
+>
+  <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="startedAt" value="" data-started-at />
+  <!-- Honeypot: humans never see or fill this field. -->
+  <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+    <label for="website">Website</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <fieldset>
+    <legend class="font-heading text-[1.15rem] font-bold text-ink">{f.sections.you}</legend>
+    <div class="mt-5 grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="name" class="field-label">{f.name} <Fragment set:html={req} /></label>
+        <input id="name" name="name" type="text" class="field" required maxlength={LIMITS.name} autocomplete="name" aria-describedby="name-error" />
+        <p id="name-error" class="hint !text-pink-700 hidden" data-error="name">{f.errors.name}</p>
+      </div>
+      <div>
+        <label for="phone" class="field-label">{f.phone} <Fragment set:html={req} /></label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" class="field" required maxlength={LIMITS.phone} autocomplete="tel" aria-describedby="phone-hint phone-error" />
+        <p id="phone-hint" class="hint">{f.phoneHint}</p>
+        <p id="phone-error" class="hint !text-pink-700 hidden" data-error="phone">{f.errors.phone}</p>
+      </div>
+      <div>
+        <label for="email" class="field-label">{f.email}</label>
+        <input id="email" name="email" type="email" class="field" maxlength={LIMITS.email} autocomplete="email" aria-describedby="email-error" />
+        <p id="email-error" class="hint !text-pink-700 hidden" data-error="email">{f.errors.email}</p>
+      </div>
+      <div>
+        <label for="company" class="field-label">{f.company}</label>
+        <input id="company" name="company" type="text" class="field" maxlength={LIMITS.company} autocomplete="organization" />
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="font-heading text-[1.15rem] font-bold text-ink">{f.sections.device}</legend>
+    <div class="mt-5 grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="category" class="field-label">{f.category} <Fragment set:html={req} /></label>
+        <select id="category" name="category" class="field" required aria-describedby="category-error">
+          <option value="">{f.categoryPlaceholder}</option>
+          {services.map((s) => <option value={s.slug}>{s.name[lang]}</option>)}
+        </select>
+        <p id="category-error" class="hint !text-pink-700 hidden" data-error="category">{f.errors.category}</p>
+      </div>
+      <div>
+        <label for="brandModel" class="field-label">{f.brandModel} <Fragment set:html={req} /></label>
+        <input id="brandModel" name="brandModel" type="text" class="field" required maxlength={LIMITS.brandModel} aria-describedby="brandModel-hint brandModel-error" />
+        <p id="brandModel-hint" class="hint">{f.brandModelHint}</p>
+        <p id="brandModel-error" class="hint !text-pink-700 hidden" data-error="brandModel">{f.errors.brandModel}</p>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="problem" class="field-label">{f.problem} <Fragment set:html={req} /></label>
+        <textarea id="problem" name="problem" class="field" required maxlength={LIMITS.problem} rows="5" aria-describedby="problem-hint problem-error"></textarea>
+        <p id="problem-hint" class="hint">{f.problemHint}</p>
+        <p id="problem-error" class="hint !text-pink-700 hidden" data-error="problem">{f.errors.problem}</p>
+      </div>
+      <div class="sm:col-span-2">
+        <label for="attachment" class="field-label">{f.attachment}</label>
+        <input
+          id="attachment"
+          name="attachment"
+          type="file"
+          accept="image/jpeg,image/png,image/webp,application/pdf"
+          class="field !min-h-0 file:mr-4 file:rounded file:border-0 file:bg-mist file:px-3 file:py-2 file:font-medium file:text-navy"
+          aria-describedby="attachment-hint attachment-error"
+        />
+        <p id="attachment-hint" class="hint">{f.attachmentHint}</p>
+        <p id="attachment-error" class="hint !text-pink-700 hidden" data-error="attachment">{f.errors.attachment}</p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset aria-describedby="method-error">
+    <legend class="font-heading text-[1.15rem] font-bold text-ink">{f.sections.method} <Fragment set:html={req} /></legend>
+    <div class="mt-5 grid gap-3 sm:grid-cols-2">
+      {
+        (["workshop", "pickup"] as const).map((m) => (
+          <label class="flex cursor-pointer items-center gap-3 rounded-md border border-[#c9cddb] bg-white p-4 has-[:checked]:border-blue has-[:checked]:bg-mist">
+            <input type="radio" name="method" value={m} class="size-5 accent-blue-700" required />
+            <Icon name={m === "workshop" ? "pin" : "truck"} class="size-5 text-blue-700" />
+            <span class="font-medium text-ink">{f.methods[m]}</span>
+          </label>
+        ))
+      }
+    </div>
+    <p id="method-error" class="hint !text-pink-700 hidden" data-error="method">{f.errors.method}</p>
+
+    <div class="mt-5 hidden" data-pickup-field>
+      <label for="pickupAddress" class="field-label">{f.pickupAddress} <Fragment set:html={req} /></label>
+      <textarea id="pickupAddress" name="pickupAddress" class="field !min-h-24" rows="3" maxlength={LIMITS.pickupAddress} autocomplete="street-address" aria-describedby="pickup-hint pickupAddress-error"></textarea>
+      <p id="pickup-hint" class="hint">{f.pickupHint}</p>
+      <p id="pickupAddress-error" class="hint !text-pink-700 hidden" data-error="pickupAddress">{f.errors.pickupAddress}</p>
+    </div>
+  </fieldset>
+
+  <div class="space-y-6 border-t border-line pt-8">
+    <div>
+      <label class="flex cursor-pointer items-start gap-3">
+        <input type="checkbox" name="consent" class="mt-1 size-5 shrink-0 accent-blue-700" required aria-describedby="consent-error" />
+        <span class="text-[0.95rem] text-ink">{f.consent}</span>
+      </label>
+      <p id="consent-error" class="hint !text-pink-700 hidden" data-error="consent">{f.errors.consent}</p>
+    </div>
+
+    {
+      siteKey && (
+        <div>
+          <div class="cf-turnstile" data-sitekey={siteKey} data-language={lang} data-theme="light" data-size="flexible" />
+          <p class="hint">{f.turnstileNote}</p>
+        </div>
+      )
+    }
+
+    <button type="submit" class="btn btn-primary w-full sm:w-auto" data-submit>
+      {f.submit}<Icon name="arrow" class="size-4" />
+    </button>
+  </div>
+</form>
+
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  import { readForm, validate, normalizePhone, type FieldKey } from "@/lib/request";
+  import { services } from "@/config/services";
+
+  const form = document.querySelector<HTMLFormElement>("[data-request-form]");
+  if (form) {
+    const categories = services.map((s) => s.slug);
+    const started = form.querySelector<HTMLInputElement>("[data-started-at]");
+    if (started) started.value = String(Date.now());
+
+    const pickupBox = form.querySelector<HTMLElement>("[data-pickup-field]");
+    const pickupInput = form.querySelector<HTMLTextAreaElement>("#pickupAddress");
+    const syncPickup = () => {
+      const isPickup = form.querySelector<HTMLInputElement>('input[name="method"]:checked')?.value === "pickup";
+      pickupBox?.classList.toggle("hidden", !isPickup);
+      if (pickupInput) pickupInput.required = isPickup;
+    };
+    form.querySelectorAll('input[name="method"]').forEach((el) => el.addEventListener("change", syncPickup));
+    syncPickup();
+
+    const sent = document.querySelector<HTMLElement>('[data-status="sent"]');
+    const failed = document.querySelector<HTMLElement>('[data-status="failed"]');
+    const errorText = failed?.querySelector<HTMLElement>("[data-error-text]");
+    const waFallback = failed?.querySelector<HTMLAnchorElement>("[data-wa-fallback]");
+    const waContinue = sent?.querySelector<HTMLAnchorElement>("[data-wa-continue]");
+    const submit = form.querySelector<HTMLButtonElement>("[data-submit]");
+    const submitLabel = submit?.innerHTML ?? "";
+
+    const showErrors = (errors: Partial<Record<FieldKey, true>>) => {
+      form.querySelectorAll<HTMLElement>("[data-error]").forEach((el) => {
+        const key = el.dataset.error as FieldKey;
+        const has = Boolean(errors[key]);
+        el.classList.toggle("hidden", !has);
+        const input = form.querySelector<HTMLElement>(`[name="${key}"]`);
+        if (input) input.setAttribute("aria-invalid", String(has));
+      });
+      const first = Object.keys(errors)[0];
+      if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+    };
+
+    const summaryForWa = (fd: FormData) => {
+      const d = readForm(fd);
+      const cat = services.find((s) => s.slug === d.category)?.name[d.lang] ?? "";
+      const lines = [
+        form.dataset.waIntro ?? "",
+        "",
+        `${d.name}`,
+        cat && `${cat}: ${d.brandModel}`,
+        d.problem,
+        d.method === "pickup" ? d.pickupAddress : "",
+      ].filter(Boolean);
+      return `${form.dataset.waNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+    };
+
+    const show = (el: HTMLElement | null | undefined) => {
+      sent?.classList.add("hidden");
+      failed?.classList.add("hidden");
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.scrollIntoView({ block: "start" });
+      el.focus({ preventScroll: true });
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const fd = new FormData(form);
+      const file = fd.get("attachment");
+      const attachment = file instanceof File && file.size > 0 ? { size: file.size, type: file.type } : null;
+      const errors = validate(readForm(fd), categories, attachment);
+      showErrors(errors);
+      if (Object.keys(errors).length) return;
+
+      if (form.querySelector(".cf-turnstile") && !fd.get("cf-turnstile-response")) {
+        if (errorText) errorText.textContent = form.dataset.msgTurnstile ?? "";
+        show(failed);
+        return;
+      }
+
+      fd.set("phone", normalizePhone(String(fd.get("phone") ?? "")));
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = form.dataset.msgSending ?? "…";
+      }
+
+      try {
+        const res = await fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+        const body = (await res.json().catch(() => ({}))) as { ok?: boolean; fields?: FieldKey[]; message?: string };
+        if (res.ok && body.ok) {
+          if (waContinue) waContinue.href = summaryForWa(fd);
+          form.reset();
+          syncPickup();
+          show(sent);
+          form.classList.add("hidden");
+        } else {
+          if (body.fields?.length) showErrors(Object.fromEntries(body.fields.map((k) => [k, true])));
+          if (errorText) errorText.textContent = body.message ?? form.dataset.msgGeneric ?? "";
+          if (waFallback) waFallback.href = summaryForWa(fd);
+          show(failed);
+          (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+        }
+      } catch {
+        if (errorText) errorText.textContent = form.dataset.msgGeneric ?? "";
+        if (waFallback) waFallback.href = summaryForWa(fd);
+        show(failed);
+      } finally {
+        if (submit) {
+          submit.disabled = false;
+          submit.innerHTML = submitLabel;
+        }
+      }
+    });
+  }
+</script>

@@ -1,0 +1,80 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site, waLink, type Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import { href } from "@/i18n/routes";
+import { graph, localBusinessSchema, breadcrumbSchema } from "@/lib/schema";
+import PageHero from "@/components/PageHero.astro";
+import MapCard from "@/components/MapCard.astro";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const c = t.contact;
+const jsonLd = graph([
+  localBusinessSchema(lang),
+  breadcrumbSchema([
+    { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
+    { name: t.nav.contact, url: new URL(href("contact", lang), site.url).href },
+  ]),
+]);
+---
+
+<BaseLayout lang={lang} page="contact" title={c.title} description={c.description} jsonLd={jsonLd}>
+  <PageHero lang={lang} title={c.heading} lead={c.lead} crumb={t.nav.contact} />
+
+  <section class="py-16 lg:py-20">
+    <div class="container-site grid gap-4 md:grid-cols-2">
+      <a
+        href={waLink(t.wa.general)}
+        target="_blank"
+        rel="noopener"
+        class="group flex items-center gap-5 rounded-md border border-line p-6 transition-colors hover:border-green-700 sm:p-7"
+      >
+        <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-md bg-green-700 text-white">
+          <Icon name="whatsapp" class="size-7" />
+        </span>
+        <span>
+          <span class="eyebrow block">{t.common.whatsapp}</span>
+          <span class="mt-1 block font-heading text-[1.4rem] font-bold text-ink">{site.contact.phoneDisplay}</span>
+        </span>
+        <Icon name="arrow" class="ml-auto size-5 text-muted transition-transform group-hover:translate-x-1" />
+      </a>
+      <a
+        href={`mailto:${site.contact.email}`}
+        class="group flex items-center gap-5 rounded-md border border-line p-6 transition-colors hover:border-blue sm:p-7"
+      >
+        <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-md bg-navy text-white">
+          <Icon name="mail" class="size-7" />
+        </span>
+        <span class="min-w-0">
+          <span class="eyebrow block">{t.common.email}</span>
+          <span class="mt-1 block break-all font-heading text-[1.15rem] font-bold text-ink sm:text-[1.3rem]">{site.contact.email}</span>
+        </span>
+        <Icon name="arrow" class="ml-auto size-5 shrink-0 text-muted transition-transform group-hover:translate-x-1" />
+      </a>
+    </div>
+  </section>
+
+  <section class="pb-20 lg:pb-24" aria-labelledby="map-title">
+    <div class="container-site">
+      <h2 id="map-title" class="eyebrow">{c.mapTitle}</h2>
+      <div class="mt-6">
+        <MapCard lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-paper py-16">
+    <div class="container-site flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 class="text-[1.6rem] font-bold">{c.requestTitle}</h2>
+        <p class="mt-2">{c.requestBody}</p>
+      </div>
+      <a href={href("request", lang)} class="btn btn-primary shrink-0">{t.cta.request}<Icon name="arrow" class="size-4" /></a>
+    </div>
+  </section>
+</BaseLayout>

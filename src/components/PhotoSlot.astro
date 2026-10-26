@@ -1,0 +1,42 @@
+---
+/**
+ * Neutral placeholder for a real photo that has not been supplied yet.
+ * Renders the image when `src` is set, so no redesign is needed later.
+ */
+import Icon from "./Icon.astro";
+
+interface Props {
+  src?: string | null;
+  alt: string;
+  label: string;
+  ratio?: "portrait" | "landscape" | "square";
+  width?: number;
+  height?: number;
+  eager?: boolean;
+}
+const { src, alt, label, ratio = "landscape", width = 1200, height = 900, eager = false } = Astro.props;
+const aspect = { portrait: "aspect-[4/5]", landscape: "aspect-[4/3]", square: "aspect-square" }[ratio];
+---
+
+{
+  src ? (
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      class={`${aspect} w-full rounded-md object-cover`}
+    />
+  ) : (
+    <div
+      class={`${aspect} relative flex w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-md border border-dashed border-[#c3c8d8] bg-paper text-muted`}
+      role="img"
+      aria-label={`${alt}. ${label}`}
+    >
+      <Icon name="doc" class="size-8 text-[#9aa1b8]" />
+      <span class="font-mono text-[0.72rem] uppercase tracking-[0.14em]">{label}</span>
+    </div>
+  )
+}

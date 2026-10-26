@@ -1,0 +1,39 @@
+---
+import { site, type Lang } from "@/config/site";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+  emptyText: string;
+  limit?: number;
+}
+const { lang, emptyText, limit } = Astro.props;
+const items = limit ? site.gallery.slice(0, limit) : site.gallery;
+---
+
+{
+  items.length ? (
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-3" role="list">
+      {items.map((img) => (
+        <li>
+          <img
+            src={img.src}
+            alt={img.alt[lang]}
+            width={img.width}
+            height={img.height}
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/3] w-full rounded-md object-cover"
+          />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <div class="flex flex-col gap-5 rounded-md border border-dashed border-[#c3c8d8] bg-paper p-6 sm:flex-row sm:items-center sm:p-8">
+      <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-md bg-white text-blue-700">
+        <Icon name="wrench" class="size-6" />
+      </span>
+      <p class="max-w-2xl text-[0.98rem] leading-relaxed">{emptyText}</p>
+    </div>
+  )
+}

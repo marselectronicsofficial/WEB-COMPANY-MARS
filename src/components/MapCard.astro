@@ -1,0 +1,45 @@
+---
+import { site, fullAddress, type Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const embed = `https://www.google.com/maps?q=${site.address.geo.lat},${site.address.geo.lng}&z=17&hl=${lang}&output=embed`;
+const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.close.replace(":", "."));
+---
+
+<div class="grid overflow-hidden rounded-md border border-line bg-white lg:grid-cols-[1fr_1.35fr]">
+  <div class="p-6 sm:p-8">
+    <dl class="space-y-5">
+      <div>
+        <dt class="eyebrow flex items-center gap-2"><Icon name="pin" class="size-4" />{t.common.address}</dt>
+        <dd class="mt-2 text-ink">{fullAddress()}</dd>
+        <dd class="mt-1 font-mono text-[0.78rem] text-muted">Plus Code {site.address.plusCode}</dd>
+      </div>
+      <div>
+        <dt class="eyebrow flex items-center gap-2"><Icon name="clock" class="size-4" />{t.common.hours}</dt>
+        <dd class="mt-2 text-ink">{hours}</dd>
+      </div>
+      <div>
+        <dt class="eyebrow flex items-center gap-2"><Icon name="whatsapp" class="size-4" />{t.common.whatsapp}</dt>
+        <dd class="mt-2 text-ink">{site.contact.phoneDisplay}</dd>
+      </div>
+    </dl>
+    <a href={site.address.mapsUrl} target="_blank" rel="noopener" class="btn btn-outline mt-7 w-full sm:w-auto">
+      <Icon name="pin" />{t.cta.directions}
+    </a>
+  </div>
+  <div class="relative min-h-[18rem] bg-mist lg:min-h-[24rem]">
+    <iframe
+      src={embed}
+      title={t.common.mapTitle}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      class="absolute inset-0 size-full border-0"
+      allowfullscreen></iframe>
+  </div>
+</div>

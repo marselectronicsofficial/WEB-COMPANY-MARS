@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mars-electronics-web",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // "main" and "assets.directory" are filled in by @astrojs/cloudflare at build time.
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "MAIL_TO": "mars@marselectronics.co.id",
+    "MAIL_FROM": "Website Mars Electronics <website@marselectronics.co.id>"
+  }
+  // Custom domain (uncomment once marselectronics.co.id is active on Cloudflare):
+  // "routes": [
+  //   { "pattern": "marselectronics.co.id", "custom_domain": true },
+  //   { "pattern": "www.marselectronics.co.id", "custom_domain": true }
+  // ]
+  //
+  // Secrets (set with `npx wrangler secret put <NAME>`, never commit them):
+  //   TURNSTILE_SECRET_KEY, RESEND_API_KEY
+}

@@ -1,0 +1,81 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site, waLink, type Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import { href } from "@/i18n/routes";
+import { graph, breadcrumbSchema } from "@/lib/schema";
+import PageHero from "@/components/PageHero.astro";
+import SectionHead from "@/components/SectionHead.astro";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const w = t.warranty;
+const jsonLd = graph([
+  breadcrumbSchema([
+    { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
+    { name: t.nav.warranty, url: new URL(href("warranty", lang), site.url).href },
+  ]),
+]);
+---
+
+<BaseLayout lang={lang} page="warranty" title={w.title} description={w.description} jsonLd={jsonLd}>
+  <PageHero lang={lang} title={w.heading} lead={w.lead} crumb={t.nav.warranty} />
+
+  <section class="py-20 lg:py-24">
+    <div class="container-site">
+      <p class="eyebrow">{w.overview.eyebrow}</p>
+      <dl class="mt-6 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-3">
+        {
+          w.overview.items.map((item, i) => (
+            <div class:list={["p-7", i === 0 ? "bg-navy text-white" : "bg-white"]}>
+              <dt class:list={["font-mono text-[0.75rem] uppercase tracking-[0.1em]", i === 0 ? "text-cyan" : "text-muted"]}>
+                {item.label}
+              </dt>
+              <dd class:list={["mt-3 font-heading text-[1.35rem] font-bold leading-snug", i === 0 ? "text-white" : "text-ink"]}>
+                {item.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-paper py-20 lg:py-24">
+    <div class="container-site">
+      <SectionHead title={w.process.eyebrow} />
+      <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {
+          w.process.steps.map((step, i) => (
+            <li class="rounded-md border border-line bg-white p-6">
+              <span class="font-mono text-[0.8rem] text-blue-700">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="mt-3 text-[1.1rem] font-bold">{step.title}</h3>
+              <p class="mt-2 text-[0.95rem] leading-relaxed">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <a href={waLink(t.wa.warranty)} target="_blank" rel="noopener" class="btn btn-wa mt-8"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-24">
+    <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+      <SectionHead eyebrow={w.terms.eyebrow} title={w.terms.title} lead={w.terms.intro} />
+      <ol class="divide-y divide-line rounded-md border border-line" role="list">
+        {
+          w.terms.items.map((term, i) => (
+            <li class="flex gap-4 p-5">
+              <span class="font-mono text-[0.8rem] text-muted">{i + 1}.</span>
+              <span class="leading-relaxed text-ink">{term}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,83 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site, type Lang } from "@/config/site";
+import { repairCases } from "@/config/track-record";
+import { useT } from "@/i18n";
+import { href } from "@/i18n/routes";
+import { graph, breadcrumbSchema } from "@/lib/schema";
+import PageHero from "@/components/PageHero.astro";
+import SectionHead from "@/components/SectionHead.astro";
+import ReviewList from "@/components/ReviewList.astro";
+import Gallery from "@/components/Gallery.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const p = t.portfolio;
+const jsonLd = graph([
+  breadcrumbSchema([
+    { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
+    { name: t.nav.portfolio, url: new URL(href("portfolio", lang), site.url).href },
+  ]),
+]);
+---
+
+<BaseLayout lang={lang} page="portfolio" title={p.title} description={p.description} jsonLd={jsonLd}>
+  <PageHero lang={lang} title={p.heading} lead={p.lead} crumb={t.nav.portfolio} />
+
+  <section class="py-20 lg:py-24">
+    <div class="container-site">
+      <SectionHead eyebrow={p.cases.eyebrow} title={p.cases.title} />
+      <p class="mt-4 flex max-w-3xl gap-2 text-[0.92rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{p.cases.note}</p>
+      <ul class="mt-10 grid gap-4 md:grid-cols-2" role="list">
+        {
+          repairCases.map((c, i) => (
+            <li class="rounded-md border border-line bg-white">
+              <div class="flex items-center justify-between border-b border-line px-6 py-4">
+                <h3 class="flex items-center gap-2.5 text-[1.1rem] font-bold">
+                  <Icon name="phone" class="size-5 text-blue-700" />
+                  {c.device}
+                </h3>
+                <span class="font-mono text-[0.72rem] text-muted">#{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <dl class="grid gap-4 px-6 py-5 sm:grid-cols-2">
+                <div>
+                  <dt class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-pink-700">{p.cases.problem}</dt>
+                  <dd class="mt-1.5 text-[0.95rem] leading-relaxed">{c.problem[lang]}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-green-700">{p.cases.outcome}</dt>
+                  <dd class="mt-1.5 text-[0.95rem] leading-relaxed text-ink">{c.outcome[lang]}</dd>
+                </div>
+              </dl>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-paper py-20 lg:py-24">
+    <div class="container-site">
+      <SectionHead eyebrow={t.home.reviews.eyebrow} title={t.home.reviews.title} />
+      <div class="mt-10">
+        <ReviewList lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-24">
+    <div class="container-site">
+      <SectionHead eyebrow={p.documentation.eyebrow} title={p.documentation.title} />
+      <div class="mt-10">
+        <Gallery lang={lang} emptyText={p.documentation.empty} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>

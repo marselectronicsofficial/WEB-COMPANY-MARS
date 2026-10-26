@@ -1,0 +1,62 @@
+// @ts-check
+import { defineConfig, envField } from "astro/config";
+import cloudflare from "@astrojs/cloudflare";
+import tailwindcss from "@tailwindcss/vite";
+
+const TURNSTILE = "https://challenges.cloudflare.com";
+
+export default defineConfig({
+  site: "https://marselectronics.co.id",
+  trailingSlash: "always",
+  output: "static",
+  adapter: cloudflare({
+    imageService: "compile",
+  }),
+  // No sessions in V1, so no KV namespace gets provisioned.
+  session: false,
+  markdown: { syntaxHighlight: false },
+  build: {
+    format: "directory",
+  },
+  env: {
+    schema: {
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: "client", access: "public", optional: true }),
+      TURNSTILE_SECRET_KEY: envField.string({ context: "server", access: "secret", optional: true }),
+      RESEND_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
+      MAIL_FROM: envField.string({
+        context: "server",
+        access: "public",
+        default: "Website Mars Electronics <website@marselectronics.co.id>",
+      }),
+      MAIL_TO: envField.string({ context: "server", access: "public", default: "mars@marselectronics.co.id" }),
+    },
+  },
+  security: {
+    checkOrigin: true,
+    csp: {
+      algorithm: "SHA-256",
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        `connect-src 'self' ${TURNSTILE}`,
+        `frame-src ${TURNSTILE} https://www.google.com https://maps.google.com`,
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "upgrade-insecure-requests",
+      ],
+      scriptDirective: {
+        resources: ["'self'", TURNSTILE],
+      },
+      styleDirective: {
+        resources: ["'self'"],
+      },
+    },
+  },
+  vite: {
+    plugins: [tailwindcss()],
+    // Never inline fonts as data: URIs; the CSP only allows same-origin fonts.
+    build: { assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) },
+  },
+});

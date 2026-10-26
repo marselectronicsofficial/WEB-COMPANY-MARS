@@ -1,0 +1,25 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { useT } from "@/i18n";
+import { href } from "@/i18n/routes";
+import Icon from "@/components/Icon.astro";
+
+// Single bilingual 404, served by Cloudflare for any unknown path.
+const id = useT("id").notFound;
+const en = useT("en").notFound;
+---
+
+<BaseLayout lang="id" page={null} title={id.title} description={id.body} noindex>
+  <section class="bg-grid-dark text-white">
+    <div class="container-site py-24 sm:py-32">
+      <p class="font-mono text-[0.85rem] text-cyan">404</p>
+      <h1 class="mt-4 text-[2.4rem] font-bold !text-white sm:text-[3rem]">{id.heading}</h1>
+      <p class="mt-4 max-w-xl text-white/80">{id.body}</p>
+      <p class="mt-6 max-w-xl text-white/60" lang="en">{en.heading}. {en.body}</p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <a href={href("home", "id")} class="btn bg-white !text-navy hover:bg-mist">{id.back}<Icon name="arrow" class="size-4" /></a>
+        <a href={href("home", "en")} class="btn btn-on-dark" lang="en">{en.back}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

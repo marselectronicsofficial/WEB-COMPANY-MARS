@@ -1,0 +1,28 @@
+---
+import { site } from "@/config/site";
+
+interface Props {
+  variant?: "dark" | "light";
+  href: string;
+  label: string;
+}
+const { variant = "dark", href, label } = Astro.props;
+const text = variant === "light" ? "text-white" : "text-navy";
+const sub = variant === "light" ? "text-white/70" : "text-muted";
+---
+
+<a href={href} class="inline-flex items-center gap-3 no-underline" aria-label={label}>
+  {
+    site.logo.src ? (
+      <img src={site.logo.src} alt={site.brand} width={site.logo.width} height={site.logo.height} class="h-10 w-auto" />
+    ) : (
+      // Text wordmark used only until the official logo file is supplied.
+      <span class="flex flex-col leading-none">
+        <span class={`font-heading text-[1.2rem] font-extrabold tracking-[0.02em] ${text}`}>
+          MARS<span class="font-semibold"> ELECTRONICS</span>
+        </span>
+        <span class={`mt-1 font-mono text-[0.62rem] uppercase tracking-[0.18em] ${sub}`}>{site.legalName}</span>
+      </span>
+    )
+  }
+</a>

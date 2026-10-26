@@ -1,0 +1,48 @@
+---
+import { site, type Lang } from "@/config/site";
+import { href, type PageKey } from "@/i18n/routes";
+import { locales } from "@/i18n";
+
+interface Props {
+  lang: Lang;
+  page: PageKey | null;
+  title: string;
+  description: string;
+  jsonLd?: object;
+  noindex?: boolean;
+}
+
+const { lang, page, title, description, jsonLd, noindex = false } = Astro.props;
+const canonical = page ? new URL(href(page, lang), site.url).href : new URL(Astro.url.pathname, site.url).href;
+const alternates = page
+  ? (["id", "en"] as Lang[]).map((l) => ({ hreflang: locales[l].hreflang, href: new URL(href(page, l), site.url).href }))
+  : [];
+const xDefault = page ? new URL(href(page, "id"), site.url).href : null;
+const ogImage = new URL("/og-default.png", site.url).href;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+{xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.brand} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={locales[lang].ogLocale} />
+<meta property="og:locale:alternate" content={locales[lang === "id" ? "en" : "id"].ogLocale} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.brand}, ${site.tagline}`} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

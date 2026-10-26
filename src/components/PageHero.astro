@@ -1,0 +1,30 @@
+---
+import type { Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import { href } from "@/i18n/routes";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  lead: string;
+  crumb: string;
+}
+const { lang, title, lead, crumb } = Astro.props;
+const t = useT(lang);
+---
+
+<section class="bg-grid-dark text-white">
+  <div class="container-site pb-14 pt-10 sm:pb-20 sm:pt-14">
+    <nav aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-white/60">
+        <li><a class="hover:text-white" href={href("home", lang)}>{t.common.breadcrumbHome}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-white">{crumb}</li>
+      </ol>
+    </nav>
+    <h1 class="mt-6 max-w-3xl text-[2.25rem] font-bold !text-white sm:text-[3rem]">{title}</h1>
+    <p class="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-white/80">{lead}</p>
+    <div class="brand-rule mt-8" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <slot />
+  </div>
+</section>

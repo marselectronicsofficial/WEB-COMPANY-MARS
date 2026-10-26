@@ -1,0 +1,24 @@
+---
+import { waLink, type Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import { href } from "@/i18n/routes";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+  hideRequest?: boolean;
+}
+const { lang, hideRequest = false } = Astro.props;
+const t = useT(lang);
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur md:hidden"
+>
+  <div class:list={["grid gap-2", hideRequest ? "grid-cols-1" : "grid-cols-2"]}>
+    {!hideRequest && <a href={href("request", lang)} class="btn btn-primary !min-h-11 !px-3 text-[0.92rem]">{t.cta.request}</a>}
+    <a href={waLink(t.wa.general)} class="btn btn-wa !min-h-11 !px-3 text-[0.92rem]" target="_blank" rel="noopener">
+      <Icon name="whatsapp" />WhatsApp
+    </a>
+  </div>
+</div>

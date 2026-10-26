@@ -1,0 +1,90 @@
+---
+import { site, waLink, fullAddress, type Lang } from "@/config/site";
+import { services } from "@/config/services";
+import { useT } from "@/i18n";
+import { href } from "@/i18n/routes";
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const year = new Date().getFullYear();
+const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.close.replace(":", "."));
+---
+
+<footer class="bg-navy-900 text-white/75">
+  <div class="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+    <div>
+      <Logo href={href("home", lang)} variant="light" label={`${site.brand}, ${t.nav.home}`} />
+      <p class="mt-5 max-w-sm text-[0.95rem] leading-relaxed">{t.footer.about}</p>
+      <p class="mt-5 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-white/50">{site.tagline}</p>
+      <div class="brand-rule mt-4" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <div>
+      <h2 class="font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-white/50">{t.footer.company}</h2>
+      <ul class="mt-4 space-y-2.5 text-[0.95rem]">
+        {
+          (["about", "corporate", "portfolio", "warranty", "contact"] as const).map((k) => (
+            <li>
+              <a class="hover:text-white" href={href(k, lang)}>
+                {t.nav[k]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-white/50">{t.footer.services}</h2>
+      <ul class="mt-4 space-y-2.5 text-[0.95rem]">
+        {
+          services.slice(0, 6).map((s) => (
+            <li>
+              <a class="hover:text-white" href={`${href("services", lang)}#${s.slug}`}>
+                {s.name[lang]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-white/50">{t.footer.contact}</h2>
+      <address class="mt-4 space-y-3 text-[0.95rem] not-italic">
+        <p class="flex gap-2.5"><Icon name="pin" class="mt-1 size-4 shrink-0" />{fullAddress()}</p>
+        <p class="flex gap-2.5"><Icon name="clock" class="mt-1 size-4 shrink-0" />{hours}</p>
+        <p class="flex gap-2.5">
+          <Icon name="whatsapp" class="mt-1 size-4 shrink-0" />
+          <a class="hover:text-white" href={waLink(t.wa.general)} target="_blank" rel="noopener">{site.contact.phoneDisplay}</a>
+        </p>
+        <p class="flex gap-2.5">
+          <Icon name="mail" class="mt-1 size-4 shrink-0" />
+          <a class="hover:text-white" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        </p>
+      </address>
+      <div class="mt-5 flex gap-3" role="group" aria-label={t.footer.social}>
+        <a href={site.social.instagram} target="_blank" rel="noopener" class="inline-flex size-10 items-center justify-center rounded border border-white/20 hover:border-white hover:text-white">
+          <Icon name="instagram" label="Instagram" />
+        </a>
+        <a href={site.social.googleMaps} target="_blank" rel="noopener" class="inline-flex size-10 items-center justify-center rounded border border-white/20 hover:border-white hover:text-white">
+          <Icon name="pin" label="Google Maps" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-site flex flex-col gap-2 py-6 text-[0.82rem] text-white/55 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} {site.legalName}. {t.footer.rights}</p>
+      <p class="font-mono text-[0.72rem] uppercase tracking-[0.14em]">{t.common.since} {site.since} · Depok, Indonesia</p>
+    </div>
+  </div>
+  <!-- Spacer so the mobile action bar never covers footer content. -->
+  <div class="h-[4.5rem] md:hidden" aria-hidden="true"></div>
+</footer>
