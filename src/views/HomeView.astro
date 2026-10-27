@@ -1,42 +1,28 @@
 ---
-import { getCollection } from "astro:content";
+/**
+ * Homepage, story-driven layout:
+ * hero -> proof -> customer stories -> services -> process -> owner -> corporate -> visit.
+ * Each section has one job and one primary visual focus.
+ */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site, waLink, type Lang } from "@/config/site";
 import { services } from "@/config/services";
-import { faq } from "@/config/faq";
+import { serviceDetails } from "@/config/service-details";
 import { useT } from "@/i18n";
-import { useX } from "@/i18n/extra";
+import { useHome } from "@/i18n/home";
 import { href, serviceHref } from "@/i18n/routes";
 import { graph, organizationSchema, localBusinessSchema } from "@/lib/schema";
-import Icon, { type IconName } from "@/components/Icon.astro";
-import SectionHead from "@/components/SectionHead.astro";
-import HomeHero from "@/components/HomeHero.astro";
-import DeviceStrip from "@/components/DeviceStrip.astro";
-import AboutSplit from "@/components/AboutSplit.astro";
-import ServicePhotoGrid from "@/components/ServicePhotoGrid.astro";
-import StatsBand from "@/components/StatsBand.astro";
-import QuickCheck from "@/components/QuickCheck.astro";
-import ProcessSteps from "@/components/ProcessSteps.astro";
-import ReviewMarquee from "@/components/ReviewMarquee.astro";
-import Timeline from "@/components/Timeline.astro";
-import FaqList from "@/components/FaqList.astro";
-import ArticleCard from "@/components/ArticleCard.astro";
+import Icon from "@/components/Icon.astro";
+import Marker from "@/components/Marker.astro";
+import PhotoSlot from "@/components/PhotoSlot.astro";
 import MapCard from "@/components/MapCard.astro";
-import Gallery from "@/components/Gallery.astro";
-import CtaBand from "@/components/CtaBand.astro";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = useT(lang);
-const x = useX(lang);
-const h = t.home;
-const rating = site.googleReviews.rating.toLocaleString(lang === "id" ? "id-ID" : "en-US", { minimumFractionDigits: 1 });
-
-const articles = (await getCollection("articles", (a) => a.data.lang === lang))
-  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
-  .slice(0, 3);
+const m = useHome(lang);
 
 const jsonLd = graph([
   organizationSchema(lang),
@@ -44,207 +30,258 @@ const jsonLd = graph([
   { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.brand, inLanguage: ["id", "en"] },
 ]);
 
-const marqueeWords = services.flatMap((s) => [s.name[lang]]);
-const whyIcons: IconName[] = ["wrench", "search", "doc", "shield"];
-const trioIcons: IconName[] = ["truck", "ac", "shield"];
+const order = ["laptop-komputer", "smartphone", "tv", "rumah-tangga", "ac", "perangkat-kantor", "lainnya"];
+const rows = order
+  .map((slug) => ({ s: services.find((x) => x.slug === slug)!, d: serviceDetails.find((x) => x.slug === slug) }))
+  .filter((r) => r.s);
+const stepColors = ["bg-cyan", "bg-green", "bg-orange", "bg-pink"];
+const storyRing = ["border-cyan", "border-green", "border-orange"];
 ---
 
-<BaseLayout lang={lang} page="home" title={h.title} description={h.description} jsonLd={jsonLd}>
-  <HomeHero lang={lang} />
-  <DeviceStrip lang={lang} />
-
-  <AboutSplit lang={lang} />
-
-  <StatsBand lang={lang} />
-
-  <!-- SERVICES -->
-  <section class="relative overflow-hidden bg-[#f4f7fc] py-20 lg:py-24" aria-labelledby="services-title">
-    <div class="container-site">
-      <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-        <div class="reveal max-w-2xl">
-          <p class="pill-light">{x.servicesGrid.pill}</p>
-          <h2 id="services-title" class="mt-4 text-[2rem] font-extrabold text-navy sm:text-[2.5rem]">{x.servicesGrid.title}</h2>
-          <p class="mt-3 text-[1rem] leading-relaxed">{x.servicesGrid.lead}</p>
+<BaseLayout lang={lang} page="home" title={m.meta.title} description={m.meta.description} jsonLd={jsonLd}>
+  <!-- 1. HERO: one message, one primary action -->
+  <section class="relative overflow-hidden bg-white">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_0%_0%,#eef4fd,transparent_70%)]" aria-hidden="true"></div>
+    <div class="container-site relative grid gap-12 pb-20 pt-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:pb-28 lg:pt-20">
+      <div class="min-w-0">
+        <Marker color="cyan">{m.hero.kicker}</Marker>
+        <h1 class="mt-6 text-[2.6rem] font-extrabold leading-[1.03] tracking-[-0.03em] !text-navy sm:text-[3.6rem] xl:text-[4.25rem]">
+          {m.hero.title}
+        </h1>
+        <p class="mt-6 max-w-[34rem] text-[1.1rem] leading-relaxed text-body">{m.hero.lead}</p>
+        <div class="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa !min-h-[3.4rem] !rounded-full !px-7 text-[1.02rem]">
+            <Icon name="whatsapp" class="size-5" />{m.hero.primary}
+          </a>
+          <a href={href("request", lang)} class="group inline-flex items-center gap-1.5 font-semibold text-navy">
+            <span class="underline decoration-navy/25 decoration-2 underline-offset-[6px] group-hover:decoration-navy">{m.hero.secondary}</span>
+            <Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-0.5" />
+          </a>
         </div>
-        <a href={href("services", lang)} class="reveal inline-flex shrink-0 items-center gap-1.5 font-semibold text-blue-700 hover:text-indigo">{x.servicesGrid.all}<Icon name="arrow" class="size-4" /></a>
+        <p class="mt-6 flex max-w-[34rem] gap-2 text-[0.9rem] text-muted"><Icon name="clock" class="mt-0.5 size-4 shrink-0" />{m.hero.note}</p>
       </div>
-      <div class="mt-10"><ServicePhotoGrid lang={lang} /></div>
-      <p class="reveal mt-6 flex gap-2 text-[0.9rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{t.common.priceNote}</p>
+
+      <figure class="relative">
+        {
+          site.photos.hero ? (
+            <img
+              src={site.photos.hero}
+              alt={m.hero.photoAlt}
+              width="1200"
+              height="1400"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="aspect-[6/7] w-full rounded-[1.75rem] object-cover"
+            />
+          ) : (
+            <div class="relative aspect-[6/7] w-full overflow-hidden rounded-[1.75rem] bg-navy" role="img" aria-label={`${site.brand}, ${site.tagline}`}>
+              <div class="absolute inset-0 bg-[radial-gradient(40rem_26rem_at_80%_10%,rgba(4,171,249,0.28),transparent_60%)]" aria-hidden="true"></div>
+              <img src="/brand/icon-800.webp" alt="" width="800" height="964" class="absolute -right-[10%] top-[4%] w-[80%] opacity-[0.22]" decoding="async" />
+              <p class="absolute left-7 top-7 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-white/55">{site.legalName} · Est. {site.since}</p>
+            </div>
+          )
+        }
+        <blockquote class="absolute -bottom-10 left-4 right-4 rounded-2xl bg-white p-6 shadow-[0_24px_60px_-28px_rgba(22,22,74,0.45)] ring-1 ring-line sm:left-8 sm:right-auto sm:max-w-[23rem] lg:-left-10">
+          <p class="font-heading text-[1.18rem] font-bold leading-snug text-navy">&ldquo;{m.hero.quote}&rdquo;</p>
+          <footer class="mt-3 text-[0.85rem] text-muted">{m.hero.quoteBy}</footer>
+        </blockquote>
+      </figure>
     </div>
   </section>
 
-  <!-- QUICK CHECK -->
-  <section class="relative py-24 lg:py-28" id="diagnosa">
-    <div class="grid-lines-light pointer-events-none absolute inset-x-0 top-0 h-96" aria-hidden="true"></div>
-    <div class="container-site relative">
-      <SectionHead eyebrow={x.quick.eyebrow} title={x.quick.title} lead={x.quick.lead} />
-      <div class="reveal mt-12">
-        <QuickCheck lang={lang} idPrefix="home-qc" />
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="glow-field relative overflow-hidden py-24 text-white lg:py-28">
-    <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="container-site relative">
-      <SectionHead eyebrow={x.process.eyebrow} title={x.process.title} tone="dark" />
-      <div class="mt-14">
-        <ProcessSteps lang={lang} tone="dark" />
-      </div>
-    </div>
-  </section>
-
-  <!-- CORPORATE -->
-  <section class="py-24 lg:py-28">
-    <div class="container-site grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
-      <div>
-        <SectionHead eyebrow={h.corporate.eyebrow.replace(/^\d+ · /, "")} title={h.corporate.title} lead={h.corporate.body} />
-        <ul class="reveal reveal-d1 mt-8 flex flex-wrap gap-2" role="list">
-          {
-            t.corporate.who.items.map((w) => (
-              <li class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[0.88rem] font-medium text-ink">
-                <Icon name="building" class="size-4 text-blue-700" />
-                {w}
-              </li>
-            ))
-          }
-        </ul>
-        <div class="reveal reveal-d2 mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href={href("corporate", lang)} class="btn btn-primary">{t.nav.corporate}<Icon name="arrow" class="size-4" /></a>
-          <a href={waLink(t.wa.corporate)} target="_blank" rel="noopener" class="btn btn-outline"><Icon name="whatsapp" />{t.cta.corporate}</a>
-        </div>
-      </div>
-      <div class="reveal reveal-d2 spot spot-dark relative overflow-hidden rounded-3xl bg-navy-950 p-7 text-white sm:p-9">
-        <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
-        <div class="relative">
-          <p class="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-cyan">{site.legalName}</p>
-          <ul class="mt-6 space-y-3" role="list">
-            {
-              h.corporate.points.map((p, i) => (
-                <li class="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                  <span class="font-mono text-[0.78rem] text-cyan">{String(i + 1).padStart(2, "0")}</span>
-                  <span class="font-medium text-white">{p}</span>
-                </li>
-              ))
-            }
-          </ul>
-          <p class="mt-6 flex gap-2.5 border-t border-white/10 pt-5 text-[0.88rem] text-white/65">
-            <Icon name="building" class="mt-0.5 size-4 shrink-0 text-cyan" />
-            {t.corporate.experience.text}
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="glow-field relative overflow-hidden py-24 lg:py-28">
-    <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="container-site relative">
-      <SectionHead eyebrow={x.testimonials.eyebrow} title={x.testimonials.title} tone="dark" />
-      <div class="mt-12">
-        <ReviewMarquee lang={lang} />
-      </div>
-    </div>
-  </section>
-
-  <!-- JOURNEY + DOCUMENTATION -->
-  <section class="py-24 lg:py-28">
-    <div class="container-site">
-      <SectionHead eyebrow={h.journey.eyebrow.replace(/^\d+ · /, "")} title={h.journey.title} />
-      <div class="reveal mt-14">
-        <Timeline lang={lang} />
-      </div>
+  <!-- 2. PROOF: quiet facts, no cards -->
+  <section aria-label={lang === "id" ? "Fakta singkat" : "Key facts"} class="border-y border-line bg-white pt-6 lg:pt-0">
+    <dl class="container-site grid grid-cols-2 gap-y-6 py-8 lg:grid-cols-4 lg:py-10">
       {
-        site.gallery.length > 0 && (
-          <div class="reveal mt-16">
-            <Gallery lang={lang} emptyText={h.documentation.empty} limit={6} />
+        m.proof.map((label, i) => (
+          <div class:list={["flex flex-col gap-1 lg:px-8", i > 0 && "lg:border-l lg:border-line", i === 0 && "lg:pl-0"]}>
+            <dt class="order-2 text-[0.92rem] text-muted">{label}</dt>
+            <dd class="order-1 font-heading text-[1.9rem] font-extrabold leading-none text-navy">{m.proofValues[i]}</dd>
           </div>
-        )
-      }
-    </div>
-  </section>
-
-  <!-- PICKUP / AC / WARRANTY -->
-  <section class="bg-paper py-24 lg:py-28">
-    <div class="container-site">
-      <SectionHead eyebrow={x.support.eyebrow} title={x.support.title} />
-    </div>
-    <div class="container-site mt-12 grid gap-5 lg:grid-cols-3">
-      {
-        [
-          { ...h.pickup, link: waLink(t.wa.pickup), linkLabel: t.cta.pickup, ext: true },
-          { ...h.ac, link: serviceHref("ac", lang), linkLabel: t.common.readMore, ext: false },
-          { ...h.warranty, link: href("warranty", lang), linkLabel: h.warranty.link, ext: false },
-        ].map((card, i) => (
-          <article
-            class:list={[
-              "reveal spot lift relative flex flex-col overflow-hidden rounded-2xl border p-7 sm:p-8",
-              `reveal-d${i + 1}`,
-              i === 2 ? "spot-dark border-navy bg-navy text-white/80" : "border-line bg-white",
-            ]}
-          >
-            <span class:list={["inline-flex size-12 items-center justify-center rounded-xl", i === 2 ? "bg-white/10 text-cyan" : "bg-mist text-blue-700"]}>
-              <Icon name={trioIcons[i]} class="size-6" />
-            </span>
-            <p class:list={["eyebrow mt-6", i === 2 && "!text-cyan"]}>{card.eyebrow}</p>
-            <h2 class:list={["mt-2 text-[1.35rem] font-bold", i === 2 && "!text-white"]}>{card.title}</h2>
-            <p class="mt-3 flex-1 leading-relaxed">{card.body}</p>
-            <a
-              href={card.link}
-              target={card.ext ? "_blank" : undefined}
-              rel={card.ext ? "noopener" : undefined}
-              class:list={["mt-6 inline-flex items-center gap-1.5 font-semibold underline underline-offset-4", i === 2 ? "text-white hover:text-cyan" : "text-blue-700"]}
-            >
-              {card.linkLabel}<Icon name="arrow" class="size-4" />
-            </a>
-          </article>
         ))
       }
-    </div>
+    </dl>
   </section>
 
-  <!-- FAQ + ARTICLES -->
-  <section class="py-24 lg:py-28">
-    <div class="container-site grid gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
-      <div>
-        <SectionHead eyebrow={x.faqTeaser.eyebrow} title={x.faqTeaser.title} />
-        <a href={href("faq", lang)} class="reveal link mt-6 inline-flex items-center gap-1.5 font-semibold">{x.faqTeaser.all}<Icon name="arrow" class="size-4" /></a>
-      </div>
-      <div class="reveal">
-        <FaqList lang={lang} items={faq.slice(0, 5)} openFirst />
-      </div>
-    </div>
-
-    {
-      articles.length > 0 && (
-        <div class="container-site mt-24">
-          <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHead eyebrow={x.articlesTeaser.eyebrow} title={x.articlesTeaser.title} />
-            <a href={href("articles", lang)} class="reveal btn btn-outline shrink-0">{x.articlesTeaser.all}<Icon name="arrow" class="size-4" /></a>
-          </div>
-          <ul class="mt-12 grid gap-5 md:grid-cols-3" role="list">
-            {articles.map((a, i) => (
-              <li class:list={["reveal", `reveal-d${i + 1}`]}>
-                <ArticleCard lang={lang} article={a.data} index={i} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )
-    }
-  </section>
-
-  <!-- LOCATION -->
-  <section class="bg-paper py-24 lg:py-28">
+  <!-- 3. STORIES: real reviews told as journeys -->
+  <section class="py-24 lg:py-32">
     <div class="container-site">
-      <SectionHead eyebrow={h.location.eyebrow} title={h.location.title} lead={h.location.body} />
-      <div class="reveal mt-12">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <div>
+          <Marker color="green">{m.story.marker}</Marker>
+          <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-navy sm:text-[2.8rem]">{m.story.title}</h2>
+        </div>
+        <p class="max-w-md text-[1.05rem] leading-relaxed lg:justify-self-end">{m.story.lead}</p>
+      </div>
+
+      <ol class="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-3" role="list">
+        {
+          m.story.items.map((s, i) => (
+            <li class="relative flex flex-col">
+              <div class="flex items-center gap-3">
+                <span class:list={["inline-flex size-4 items-center justify-center rounded-full border-[3px] bg-white", storyRing[i]]} aria-hidden="true">
+                  <span class="size-1 rounded-full bg-navy"></span>
+                </span>
+                <span class="font-heading text-[1.35rem] font-extrabold text-navy">{s.from}</span>
+              </div>
+              <p class="mt-1 pl-7 text-[0.88rem] text-muted">{s.device}</p>
+              <blockquote class="mt-6 flex-1 border-l-2 border-line pl-6">
+                <p class="text-[1.05rem] leading-relaxed text-ink">&ldquo;{s.quote}&rdquo;</p>
+              </blockquote>
+              <p class="mt-5 pl-6 text-[0.88rem] font-semibold text-navy">{s.author}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="mt-14 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9rem] text-muted">
+        <span>{m.story.note}</span>
+        <a href={site.social.googleMaps} target="_blank" rel="noopener" class="link inline-flex items-center gap-1 font-medium">
+          {m.story.all}<Icon name="arrow" class="size-3.5" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. SERVICES: an editorial list, not an icon grid -->
+  <section class="bg-[#f5f7fb] py-24 lg:py-32" aria-labelledby="home-services">
+    <div class="container-site grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div class="lg:sticky lg:top-32 lg:self-start">
+        <Marker color="orange">{m.services.marker}</Marker>
+        <h2 id="home-services" class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-navy sm:text-[2.6rem]">{m.services.title}</h2>
+        <p class="mt-5 max-w-sm text-[1.05rem] leading-relaxed">{m.services.lead}</p>
+        <p class="mt-8 max-w-sm border-l-2 border-orange pl-4 text-[0.92rem] leading-relaxed text-muted">{m.services.price}</p>
+        <a href={href("diagnose", lang)} class="link mt-6 inline-flex items-center gap-1.5 text-[0.95rem] font-medium">
+          {m.services.check}<Icon name="arrow" class="size-4" />
+        </a>
+      </div>
+
+      <ul class="border-t border-navy/15" role="list">
+        {
+          rows.map(({ s, d }) => (
+            <li class="group relative border-b border-navy/15">
+              <a href={serviceHref(s.slug, lang)} class="grid gap-2 py-7 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
+                <span>
+                  <span class="flex flex-wrap items-center gap-3">
+                    <span class="font-heading text-[1.35rem] font-bold text-navy transition-colors group-hover:text-blue-700 sm:text-[1.5rem]">{s.name[lang]}</span>
+                    {s.periodic && <span class="rounded-full bg-[#e3f4e6] px-2.5 py-0.5 text-[0.75rem] font-semibold text-[#1b6c2f]">{m.services.periodic}</span>}
+                  </span>
+                  <span class="mt-2 block text-[0.95rem] leading-relaxed text-muted">
+                    {(d?.symptoms ?? []).slice(0, 4).map((x) => x.label[lang]).join(" · ") || s.summary[lang]}
+                  </span>
+                </span>
+                <span class="hidden size-11 items-center justify-center rounded-full border border-navy/20 text-navy transition-colors group-hover:border-navy group-hover:bg-navy group-hover:text-white sm:inline-flex" aria-hidden="true">
+                  <Icon name="arrow" class="size-4" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. PROCESS: four steps on one trace -->
+  <section class="py-24 lg:py-32">
+    <div class="container-site">
+      <Marker color="pink">{m.process.marker}</Marker>
+      <h2 class="mt-5 max-w-2xl text-[2.1rem] font-extrabold leading-[1.08] !text-navy sm:text-[2.6rem]">{m.process.title}</h2>
+      <div class="relative mt-16">
+      <span aria-hidden="true" class="pointer-events-none absolute left-[0.6rem] top-3 h-[calc(100%-1.5rem)] w-[3px] bg-navy/10 md:left-0 md:top-[0.6rem] md:h-[3px] md:w-full"></span>
+      <ol class="relative grid gap-12 md:grid-cols-4 md:gap-8" role="list">
+        {
+          m.process.steps.map((step, i) => (
+            <li class="relative pl-10 md:pl-0 md:pt-10">
+              <span class="absolute left-0 top-0 inline-flex size-[1.4rem] items-center justify-center rounded-full bg-white ring-[3px] ring-navy" aria-hidden="true">
+                <span class:list={["size-2 rounded-full", stepColors[i]]}></span>
+              </span>
+              <p class="font-mono text-[0.78rem] text-muted">0{i + 1}</p>
+              <h3 class="mt-2 text-[1.2rem] font-bold text-navy">{step.title}</h3>
+              <p class="mt-2 text-[0.96rem] leading-relaxed">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. OWNER: a human face for the business -->
+  <section class="bg-navy py-24 text-white/80 lg:py-32">
+    <div class="container-site grid gap-12 md:grid-cols-[minmax(0,22rem)_1fr] md:items-center lg:gap-20">
+      <figure class="max-w-[22rem]">
+        <PhotoSlot
+          src={site.owner.photo}
+          alt={`${site.owner.name}, ${site.owner.role[lang]}`}
+          label={m.owner.photoPending}
+          ratio="portrait"
+          width={960}
+          height={1200}
+          tone="dark"
+        />
+      </figure>
+      <div>
+        <Marker tone="dark" color="cyan">{m.owner.marker}</Marker>
+        <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-white sm:text-[2.6rem]">{m.owner.title}</h2>
+        <div class="prose-site mt-6 max-w-xl text-[1.06rem] leading-relaxed">
+          {m.owner.body.map((p) => <p>{p}</p>)}
+        </div>
+        <p class="mt-8 text-[0.95rem]">
+          <span class="block font-heading text-[1.15rem] font-bold text-white">{site.owner.name}</span>
+          <span class="text-white/65">{m.owner.role}</span>
+        </p>
+        <a href={href("about", lang)} class="mt-8 inline-flex items-center gap-1.5 font-semibold text-white underline decoration-white/30 decoration-2 underline-offset-[6px] hover:decoration-white">
+          {m.owner.link}<Icon name="arrow" class="size-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CORPORATE: one focused offer -->
+  <section class="py-24 lg:py-32">
+    <div class="container-site grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <div>
+        <Marker color="blue">{m.corporate.marker}</Marker>
+        <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-navy sm:text-[2.6rem]">{m.corporate.title}</h2>
+        <p class="mt-5 max-w-xl text-[1.05rem] leading-relaxed">{m.corporate.body}</p>
+        <div class="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <a href={waLink(t.wa.corporate)} target="_blank" rel="noopener" class="btn !rounded-full bg-navy !px-7 text-white hover:bg-indigo">
+            {m.corporate.cta}<Icon name="arrow" class="size-4" />
+          </a>
+          <a href={href("corporate", lang)} class="link font-medium">{m.corporate.more}</a>
+        </div>
+      </div>
+      <ul class="self-center border-t border-navy/15" role="list">
+        {
+          m.corporate.points.map((p) => (
+            <li class="flex gap-4 border-b border-navy/15 py-5 text-[1.02rem] text-ink">
+              <Icon name="check" class="mt-1 size-4 shrink-0 text-blue-700" />
+              {p}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. VISIT: location, hours and the final call to action -->
+  <section class="bg-[#f5f7fb] py-24 lg:py-32">
+    <div class="container-site">
+      <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <Marker color="green">{m.visit.marker}</Marker>
+          <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-navy sm:text-[2.6rem]">{m.visit.title}</h2>
+          <p class="mt-5 max-w-xl text-[1.05rem] leading-relaxed">{m.visit.lead}</p>
+        </div>
+        <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa !rounded-full !px-7"><Icon name="whatsapp" />{m.hero.primary}</a>
+          <a href={href("faq", lang)} class="link font-medium">{m.visit.faq}</a>
+        </div>
+      </div>
+      <div class="mt-12">
         <MapCard lang={lang} />
       </div>
     </div>
   </section>
-
-  <CtaBand lang={lang} />
 </BaseLayout>
