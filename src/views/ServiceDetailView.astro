@@ -82,8 +82,8 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
     eyebrow={service.periodic ? sd.periodicBadge : sd.repairBadge}
   >
     <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-      <a href={`${href("request", lang)}?kategori=${slug}`} class="btn btn-glow">{sd.cta}<Icon name="arrow" class="size-4" /></a>
-      <a href={waLink(waMsg)} target="_blank" rel="noopener" class="btn btn-on-dark"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+      <a href={`${href("request", lang)}?kategori=${slug}`} class="btn btn-navy">{sd.cta}<Icon name="arrow" class="size-4" /></a>
+      <a href={waLink(waMsg)} target="_blank" rel="noopener" class="btn btn-soft"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
     </div>
   </PageHero>
 

@@ -7,6 +7,7 @@ import { site, type Lang } from "@/config/site";
 const id = {
   nav: {
     diagnose: "Cek Gejala",
+    contactUs: "Hubungi Kami",
     status: "Cek Status Servis",
     faq: "FAQ",
     articles: "Artikel",
@@ -33,6 +34,71 @@ const id = {
     cardWarrantyValue: "1 bulan",
     figureLabel: "Ilustrasi papan sirkuit elektronik",
     scroll: "Gulir",
+  },
+
+  hero2: {
+    badge: "Sejak 2011 di Depok",
+    titleA: "Solusi Perbaikan",
+    titleB: "Elektronik Terpercaya",
+    lead: "Mars Electronics melayani perbaikan berbagai perangkat elektronik untuk kebutuhan pribadi maupun perusahaan. Aman, transparan, bergaransi, dan dikerjakan oleh teknisi berpengalaman.",
+    trust: [
+      { title: "Aman", text: "Proses jelas dan transparan" },
+      { title: "Bergaransi", text: "1 bulan garansi setiap perbaikan" },
+      { title: "Berpengalaman", text: "Sejak 2011 melayani Depok" },
+    ],
+    ctaWa: "Konsultasi via WhatsApp",
+    ctaQuote: "Ajukan Penawaran",
+    onsiteTitle: "Layanan Panggilan Area Depok",
+    onsiteText: "Teknisi dapat datang langsung ke lokasi untuk area Depok dan sekitarnya.",
+    onsiteLink: "Jadwalkan kunjungan",
+    warrantyTitle: "Garansi 1 Bulan",
+    warrantyText: "Setiap perbaikan dilindungi garansi sesuai ketentuan.",
+    photoAlt: "Teknisi Mars Electronics memperbaiki perangkat di workshop",
+    photoPending: "Foto workshop akan ditampilkan di sini",
+  },
+
+  strip: {
+    label: "Kategori layanan",
+    items: {
+      "laptop-komputer": { name: "Laptop & Komputer", text: "Perbaikan hardware dan software" },
+      smartphone: { name: "Smartphone", text: "Berbagai merek dan tipe" },
+      tv: { name: "TV & Elektronik", text: "LED, LCD, dan audio-video" },
+      "rumah-tangga": { name: "Peralatan Rumah Tangga", text: "Mesin cuci dan perangkat dapur" },
+      ac: { name: "Servis AC", text: "Cuci, servis berkala, perbaikan" },
+      "perangkat-kantor": { name: "Elektronik Kantor", text: "Perangkat operasional kantor" },
+      lainnya: { name: "Perangkat Lainnya", text: "Konsultasikan dulu dengan kami" },
+    } as Record<string, { name: string; text: string }>,
+  },
+
+  about2: {
+    pill: "Tentang Kami",
+    title: "Mars Electronics",
+    body: [
+      "Mars Electronics adalah usaha yang bergerak di bidang perbaikan berbagai perangkat elektronik. Kami melayani pelanggan sejak 2011 dan berlokasi di Cilodong, Depok, Jawa Barat, dengan nama badan usaha CV MARS ELECTRONICS.",
+      "Dengan pengalaman lebih dari satu dekade, kami terus berkomitmen memberikan layanan perbaikan yang aman, transparan, dan bergaransi untuk pelanggan perorangan maupun perusahaan.",
+    ],
+    cta: "Lebih Mengenal Kami",
+    sinceTitle: "Sejak 2011",
+    sinceText: "Melayani perbaikan elektronik di Depok dan sekitarnya",
+    photoAlt: "Workshop Mars Electronics di Cilodong, Depok",
+    highlights: [
+      { title: "Sejak 2011", text: "Berpengalaman menangani berbagai perangkat elektronik" },
+      { title: "Pelanggan Perorangan & Perusahaan", text: "Dari rumah tangga hingga institusi" },
+      { title: "Berbasis di Depok", text: "Melayani area Depok dan sekitarnya, termasuk kunjungan ke lokasi" },
+      { title: "Garansi 1 Bulan", text: "Setiap perbaikan kami berikan garansi" },
+      { title: "Badan Usaha Resmi", text: "Terdaftar sebagai CV sejak November 2021" },
+    ],
+  },
+
+  servicesGrid: {
+    pill: "Layanan Kami",
+    title: "Perbaikan Berbagai Perangkat Elektronik",
+    lead: "Kami melayani perbaikan berbagai jenis perangkat elektronik, baik untuk kebutuhan pribadi maupun perusahaan, dengan standar kerja yang aman, transparan, dan bergaransi.",
+    all: "Lihat Semua Layanan",
+    askTitle: "Perangkat Anda tidak ada di daftar?",
+    askText: "Ceritakan perangkat dan kendalanya, kami cek apakah bisa ditangani.",
+    askCta: "Tanya via WhatsApp",
+    askWa: "Halo Mars Electronics, saya ingin menanyakan perbaikan perangkat berikut:\n\nPerangkat: \nKendala: ",
   },
 
   stats: {
@@ -167,7 +233,7 @@ const id = {
     back: "Semua artikel",
     published: "Terbit",
     ctaTitle: "Butuh pemeriksaan langsung?",
-    ctaBody: "Bawa perangkat ke workshop kami di Cilodong, atau ajukan servis secara online.",
+    ctaBody: "Bawa perangkat ke workshop kami di Cilodong, jadwalkan kunjungan teknisi, atau ajukan servis secara online.",
     otherLang: "Read in English",
   },
 
@@ -182,6 +248,7 @@ type Extra = typeof id;
 const en: Extra = {
   nav: {
     diagnose: "Symptom Check",
+    contactUs: "Contact Us",
     status: "Check Repair Status",
     faq: "FAQ",
     articles: "Articles",
@@ -208,6 +275,71 @@ const en: Extra = {
     cardWarrantyValue: "1 month",
     figureLabel: "Illustration of an electronic circuit board",
     scroll: "Scroll",
+  },
+
+  hero2: {
+    badge: "Since 2011 in Depok",
+    titleA: "Trusted Electronics",
+    titleB: "Repair Solutions",
+    lead: "Mars Electronics repairs a wide range of electronic devices for households and businesses. Safe, transparent, guaranteed, and handled by experienced technicians.",
+    trust: [
+      { title: "Safe", text: "A clear, transparent process" },
+      { title: "Guaranteed", text: "1-month warranty on every repair" },
+      { title: "Experienced", text: "Serving Depok since 2011" },
+    ],
+    ctaWa: "Consult on WhatsApp",
+    ctaQuote: "Request a Quote",
+    onsiteTitle: "On-site Service in Depok",
+    onsiteText: "A technician can come to your location within Depok and the surrounding area.",
+    onsiteLink: "Book a visit",
+    warrantyTitle: "1-Month Warranty",
+    warrantyText: "Every repair is covered by a warranty, subject to our terms.",
+    photoAlt: "A Mars Electronics technician repairing a device in the workshop",
+    photoPending: "Workshop photo will appear here",
+  },
+
+  strip: {
+    label: "Service categories",
+    items: {
+      "laptop-komputer": { name: "Laptops & Computers", text: "Hardware and software repair" },
+      smartphone: { name: "Smartphones", text: "Many brands and models" },
+      tv: { name: "TV & Electronics", text: "LED, LCD and audio-visual" },
+      "rumah-tangga": { name: "Home Appliances", text: "Washing machines and kitchen devices" },
+      ac: { name: "AC Service", text: "Cleaning, scheduled service, repair" },
+      "perangkat-kantor": { name: "Office Electronics", text: "Operational office equipment" },
+      lainnya: { name: "Other Devices", text: "Ask us first" },
+    } as Record<string, { name: string; text: string }>,
+  },
+
+  about2: {
+    pill: "About Us",
+    title: "Mars Electronics",
+    body: [
+      "Mars Electronics is a business dedicated to repairing a wide range of electronic devices. We have served customers since 2011 from Cilodong, Depok, West Java, under the registered company CV MARS ELECTRONICS.",
+      "With more than a decade of experience, we remain committed to repairs that are safe, transparent and guaranteed, for individuals and businesses alike.",
+    ],
+    cta: "Get to Know Us",
+    sinceTitle: "Since 2011",
+    sinceText: "Repairing electronics in Depok and the surrounding area",
+    photoAlt: "The Mars Electronics workshop in Cilodong, Depok",
+    highlights: [
+      { title: "Since 2011", text: "Experienced with a wide range of electronic devices" },
+      { title: "Individuals & Businesses", text: "From households to institutions" },
+      { title: "Based in Depok", text: "Serving Depok and nearby areas, including on-site visits" },
+      { title: "1-Month Warranty", text: "Every repair comes with a warranty" },
+      { title: "Registered Company", text: "Incorporated as a CV in November 2021" },
+    ],
+  },
+
+  servicesGrid: {
+    pill: "Our Services",
+    title: "Repairs for All Kinds of Electronics",
+    lead: "We repair many types of electronic devices for personal and business needs, working to safe, transparent and guaranteed standards.",
+    all: "View All Services",
+    askTitle: "Don't see your device?",
+    askText: "Tell us about the device and the problem, and we'll check whether we can take it on.",
+    askCta: "Ask on WhatsApp",
+    askWa: "Hello Mars Electronics, I would like to ask about repairing this device:\n\nDevice: \nIssue: ",
   },
 
   stats: {
@@ -342,7 +474,7 @@ const en: Extra = {
     back: "All articles",
     published: "Published",
     ctaTitle: "Need a hands-on inspection?",
-    ctaBody: "Bring your device to our workshop in Cilodong, or request a service online.",
+    ctaBody: "Bring your device to our workshop in Cilodong, book a technician visit, or request a service online.",
     otherLang: "Baca dalam Bahasa Indonesia",
   },
 

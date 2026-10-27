@@ -59,7 +59,7 @@ const jsonLd = graph([
 
 <BaseLayout lang={lang} page="articles" alt={alt} title={`${d.title} | ${site.brand}`} description={d.description} jsonLd={jsonLd} ogType="article">
   <PageHero lang={lang} title={d.title} lead={d.description} crumb={d.category} parent={{ label: x.nav.articles, href: href("articles", lang) }}>
-    <p class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-white/60">
+    <p class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-muted">
       <span>{a.published} <time datetime={d.publishedAt.toISOString().slice(0, 10)}>{date}</time></span>
       <span>{x.articlesTeaser.minutes(d.readingMinutes)}</span>
       <span>{site.brand}</span>

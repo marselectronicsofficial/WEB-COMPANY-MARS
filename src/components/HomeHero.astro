@@ -1,0 +1,142 @@
+---
+import { site, waLink, type Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import { useX } from "@/i18n/extra";
+import { href } from "@/i18n/routes";
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const x = useX(lang);
+const hh = x.hero2;
+const trustIcons: IconName[] = ["shield", "gear", "bolt"];
+const onsiteWa =
+  lang === "id"
+    ? "Halo Mars Electronics, saya ingin menjadwalkan kunjungan teknisi ke lokasi.\n\nPerangkat: \nKeluhan: \nAlamat: "
+    : "Hello Mars Electronics, I would like to book a technician visit.\n\nDevice: \nIssue: \nAddress: ";
+---
+
+<section class="hero-light relative flex flex-col-reverse overflow-hidden lg:block">
+  <!-- Photo / brand panel: bleeds to the right edge on large screens -->
+  <div class="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[52%]">
+    <div class="relative mx-5 mb-12 h-[22rem] overflow-hidden rounded-3xl sm:mx-8 sm:h-[28rem] lg:m-0 lg:h-full lg:rounded-none">
+      {
+        site.photos.hero ? (
+          <img
+            src={site.photos.hero}
+            alt={hh.photoAlt}
+            class="photo-fade-left absolute inset-0 size-full object-cover"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            width="1600"
+            height="1100"
+          />
+        ) : (
+          <div class="brand-panel absolute inset-0 lg:[mask-image:linear-gradient(90deg,transparent_0%,#000_14%)]" role="img" aria-label={`${site.brand}. ${hh.photoPending}`}>
+            <div class="brand-panel-grid absolute inset-0" aria-hidden="true"></div>
+            <svg class="absolute inset-0 size-full opacity-70" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+              <g stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M800 140 H640 V230 H520" /><path d="M800 520 H660 V430 H560" /><path d="M120 700 V600 H260 V520" /><path d="M200 0 V90 H330" />
+              </g>
+              <g stroke="#04abf9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path class="trace-flow" d="M800 140 H640 V230 H520" /><path class="trace-flow d1" d="M800 520 H660 V430 H560" />
+                <path class="trace-flow d2" d="M120 700 V600 H260 V520" /><path class="trace-flow d3" d="M200 0 V90 H330" />
+              </g>
+              <g fill="#16164a" stroke="#04abf9" stroke-width="2">
+                <circle cx="520" cy="230" r="7" /><circle cx="560" cy="430" r="7" /><circle cx="260" cy="520" r="7" /><circle cx="330" cy="90" r="7" />
+              </g>
+            </svg>
+            <span class="float-a absolute left-1/2 top-1/2 flex aspect-square w-[52%] max-w-[21rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_40px_80px_-30px_rgba(4,171,249,0.65)] ring-[14px] ring-white/10 lg:left-[58%]">
+              <img src="/brand/icon-800.webp" alt="" width="800" height="964" class="w-[64%]" loading="eager" decoding="async" />
+            </span>
+            <p class="absolute bottom-5 left-6 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-white/45 lg:left-[18%]">{site.legalName} · Est. {site.since}</p>
+          </div>
+        )
+      }
+
+      {
+        site.onsite.enabled && (
+          <a
+            href={waLink(onsiteWa)}
+            target="_blank"
+            rel="noopener"
+            class="group absolute left-4 top-4 hidden max-w-[17rem] rounded-2xl border border-white/15 bg-navy/85 p-5 text-white shadow-2xl shadow-navy/40 backdrop-blur-md transition-transform hover:-translate-y-1 sm:block lg:left-[18%] lg:top-10"
+          >
+            <span class="flex items-start gap-3">
+              <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-cyan"><Icon name="pin" class="size-5" /></span>
+              <span>
+                <span class="block font-heading text-[1.02rem] font-bold leading-snug">{hh.onsiteTitle}</span>
+                <span class="mt-1.5 block text-[0.84rem] leading-relaxed text-white/75">{hh.onsiteText}</span>
+                <span class="mt-3 inline-flex items-center gap-1.5 text-[0.84rem] font-semibold text-cyan">
+                  {hh.onsiteLink}<Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </span>
+            </span>
+          </a>
+        )
+      }
+
+      <a
+        href={href("warranty", lang)}
+        class="group absolute bottom-4 right-4 hidden max-w-[17.5rem] items-center gap-4 rounded-2xl border border-white/60 bg-white/90 p-4 shadow-2xl shadow-navy/25 backdrop-blur-md transition-transform hover:-translate-y-1 sm:flex lg:bottom-10 lg:right-8"
+      >
+        <span class="icon-badge size-12 shrink-0"><Icon name="shield" class="size-6" /></span>
+        <span>
+          <span class="block font-heading text-[1rem] font-bold text-navy">{hh.warrantyTitle}</span>
+          <span class="mt-0.5 block text-[0.8rem] leading-snug text-muted">{hh.warrantyText}</span>
+        </span>
+        <Icon name="arrow" class="size-4 shrink-0 text-blue-700 transition-transform group-hover:translate-x-1" />
+      </a>
+    </div>
+  </div>
+
+  {
+    site.onsite.enabled && (
+      <a href={waLink(onsiteWa)} target="_blank" rel="noopener" class="mx-5 mb-4 flex items-center gap-3 rounded-2xl bg-navy p-4 text-white shadow-xl shadow-navy/30 sm:hidden">
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-cyan"><Icon name="pin" class="size-5" /></span>
+        <span class="min-w-0 flex-1">
+          <span class="block font-heading text-[0.95rem] font-bold">{hh.onsiteTitle}</span>
+          <span class="block text-[0.8rem] leading-snug text-white/70">{hh.onsiteText}</span>
+        </span>
+        <Icon name="arrow" class="size-4 shrink-0 text-cyan" />
+      </a>
+    )
+  }
+
+  <!-- Copy -->
+  <div class="container-site relative">
+    <div class="max-w-[37rem] pb-10 pt-10 lg:min-h-[38rem] lg:py-20">
+      <p class="reveal pill-light"><span class="size-2 rounded-full bg-blue" aria-hidden="true"></span>{hh.badge}</p>
+      <h1 class="reveal reveal-d1 mt-6 text-[2.5rem] font-extrabold leading-[1.05] text-navy sm:text-[3.3rem] xl:text-[3.6rem]">
+        <span class="block !text-navy">{hh.titleA}</span>
+        <span class="text-brand-gradient block whitespace-nowrap pb-1 max-sm:whitespace-normal">{hh.titleB}</span>
+      </h1>
+      <p class="reveal reveal-d2 mt-6 text-[1.08rem] leading-relaxed text-body">{hh.lead}</p>
+
+      <ul class="reveal reveal-d3 mt-8 grid gap-5 sm:grid-cols-3" role="list">
+        {
+          hh.trust.map((item, i) => (
+            <li class="flex items-center gap-3">
+              <span class="icon-badge size-12 shrink-0"><Icon name={trustIcons[i]} class="size-6" /></span>
+              <span>
+                <span class="block font-heading text-[0.98rem] font-bold text-navy">{item.title}</span>
+                <span class="block text-[0.8rem] leading-snug text-muted">{item.text}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="reveal reveal-d4 mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-navy !min-h-[3.4rem] !px-6">
+          <Icon name="whatsapp" />{hh.ctaWa}<Icon name="arrow" class="size-4" />
+        </a>
+        <a href={href("request", lang)} class="btn btn-soft !min-h-[3.4rem] !px-6">{hh.ctaQuote}<Icon name="arrow" class="size-4" /></a>
+      </div>
+    </div>
+  </div>
+</section>

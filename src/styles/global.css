@@ -626,3 +626,102 @@
     opacity: 0;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* V3: light corporate layer (follows the approved mockup)             */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .btn-navy {
+    background: var(--color-navy);
+    color: #fff;
+    box-shadow: 0 12px 26px -14px rgb(33 33 97 / 0.7);
+  }
+  .btn-navy:hover {
+    background: var(--color-indigo);
+  }
+  .btn-wa-pill {
+    border-radius: 999px;
+    padding-inline: 1.15rem;
+    background: var(--color-green-700);
+    color: #fff;
+    box-shadow: 0 10px 24px -14px rgb(35 132 58 / 0.9);
+  }
+  .btn-wa-pill:hover {
+    background: #1b6c2f;
+  }
+  .btn-soft {
+    background: #fff;
+    color: var(--color-navy);
+    border-color: var(--color-line);
+    box-shadow: 0 8px 22px -18px rgb(33 33 97 / 0.5);
+  }
+  .btn-soft:hover {
+    border-color: var(--color-blue);
+    color: var(--color-blue-700);
+  }
+
+  .pill-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    background: #e8f0fb;
+    color: var(--color-blue-700);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .text-brand-gradient {
+    background: linear-gradient(95deg, var(--color-blue) 0%, var(--color-cyan) 55%, var(--color-indigo) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-light {
+    background:
+      radial-gradient(60rem 30rem at 0% 100%, rgb(4 171 249 / 0.08), transparent 60%),
+      radial-gradient(50rem 30rem at 100% 0%, rgb(26 116 194 / 0.08), transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #f1f5fc 100%);
+  }
+
+  .soft-card {
+    background: #fff;
+    border: 1px solid rgb(223 226 236 / 0.9);
+    border-radius: 1rem;
+    box-shadow:
+      0 1px 0 rgb(20 21 43 / 0.03),
+      0 18px 40px -30px rgb(33 33 97 / 0.45);
+  }
+
+  .icon-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff, #edf3fc);
+    color: var(--color-blue-700);
+    box-shadow:
+      0 0 0 1px rgb(26 116 194 / 0.12),
+      0 10px 20px -14px rgb(26 116 194 / 0.6);
+  }
+
+  /* Branded panel shown where a real photo has not been supplied yet. */
+  .brand-panel {
+    background:
+      radial-gradient(28rem 20rem at 75% 25%, rgb(4 171 249 / 0.22), transparent 65%),
+      radial-gradient(26rem 20rem at 15% 90%, rgb(60 179 75 / 0.12), transparent 65%),
+      linear-gradient(150deg, #263390 0%, var(--color-navy) 55%, #16164a 100%);
+  }
+  .brand-panel-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at 60% 40%, #000 25%, transparent 75%);
+  }
+  .photo-fade-left {
+    mask-image: linear-gradient(90deg, transparent 0%, #000 18%);
+  }
+}

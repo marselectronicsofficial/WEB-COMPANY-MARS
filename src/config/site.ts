@@ -26,12 +26,12 @@ export const site = {
   },
 
   address: {
-    street: "Jl. Tole Iskandar, Jl. Agus Salim Yukawi No. 58, RT.01/RW.21",
+    street: "Jl. Tole Iskandar Gg. H. Agus Salim No. 58, RT.001/RW.021",
     village: "Sukamaju",
     district: "Cilodong",
     city: "Kota Depok",
     province: "Jawa Barat",
-    postalCode: "16475",
+    postalCode: "16415",
     country: "ID",
     plusCode: "HVV4+Q3 Sukamaju, Kota Depok",
     geo: { lat: -6.4055625, lng: 106.8551875 },
@@ -75,9 +75,35 @@ export const site = {
    * Until then the header shows the company name as text, never a redrawn logo.
    */
   logo: {
-    src: null as string | null,
-    width: 180,
-    height: 48,
+    /** Horizontal lockup composed from the official artwork (public/brand/). */
+    src: "/brand/logo-horizontal-dark.webp" as string | null,
+    srcLight: "/brand/logo-horizontal-light.webp",
+    fallbackPng: "/brand/logo-horizontal-dark.png",
+    width: 1320,
+    height: 452,
+  },
+
+  /**
+   * Real photos. Drop files in public/images/ and set the paths.
+   * Until then the layout shows a branded panel, never stock or AI imagery.
+   */
+  photos: {
+    hero: null as string | null, // e.g. "/images/hero-teknisi.webp" (landscape, at least 1600px wide)
+    storefront: null as string | null, // e.g. "/images/toko.webp" (landscape, at least 1200px wide)
+  },
+
+  onsite: {
+    enabled: true,
+    area: { id: "Depok dan sekitarnya", en: "Depok and the surrounding area" },
+  },
+
+  legal: {
+    // Taken from the AHU, NIB and NPWP documents (Nov 2021). Numbers are intentionally not published.
+    registered: { id: "11 November 2021", en: "11 November 2021" },
+    nibIssued: { id: "18 November 2021", en: "18 November 2021" },
+    npwpRegistered: { id: "18 November 2021", en: "18 November 2021" },
+    kbli: ["95110", "95120"],
+    registry: { id: "Terdaftar di Kemenkumham (AHU) dan OSS (NIB)", en: "Registered with the Ministry of Law (AHU) and OSS (NIB)" },
   },
 
   social: {

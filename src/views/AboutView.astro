@@ -28,7 +28,9 @@ const jsonLd = graph([
 const legalRows = [
   { k: a.legal.rows.name, v: site.legalName },
   { k: a.legal.rows.form, v: a.legal.rows.formValue },
-  { k: a.legal.rows.registered, v: String(site.legalSince) },
+  { k: a.legal.rows.registered, v: site.legal.registered[lang] },
+  { k: a.legal.rows.nib, v: a.legal.rows.nibValue },
+  { k: a.legal.rows.npwp, v: a.legal.rows.npwpValue },
   { k: a.legal.rows.field, v: a.legal.rows.fieldValue },
   { k: a.legal.rows.address, v: fullAddress() },
 ];

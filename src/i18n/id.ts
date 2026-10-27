@@ -168,7 +168,7 @@ export const id = {
     location: {
       eyebrow: "Lokasi",
       title: "Datang langsung ke workshop.",
-      body: "Kami menyarankan pelanggan membawa perangkat ke workshop agar pemeriksaan bisa dilakukan lebih cepat dan menyeluruh.",
+      body: "Datang langsung ke workshop kami di Cilodong, atau jadwalkan kunjungan teknisi ke lokasi Anda untuk area Depok dan sekitarnya.",
     },
     final: {
       title: "Ceritakan kendala perangkat Anda.",
@@ -220,9 +220,13 @@ export const id = {
         name: "Nama badan usaha",
         form: "Bentuk usaha",
         formValue: "Persekutuan Komanditer (CV)",
-        registered: "Terdaftar sejak",
-        field: "Bidang usaha",
-        fieldValue: "Jasa reparasi elektronik",
+        registered: "Pengesahan Kemenkumham (AHU)",
+        nib: "Nomor Induk Berusaha (OSS)",
+        nibValue: "Terbit 18 November 2021",
+        npwp: "NPWP badan usaha",
+        npwpValue: "Terdaftar 18 November 2021",
+        field: "Bidang usaha (KBLI)",
+        fieldValue: "95110 Reparasi Komputer dan Peralatan Sejenisnya; 95120 Reparasi Peralatan Komunikasi",
         address: "Alamat workshop",
       },
       note: "Dokumen legalitas lengkap dapat diberikan kepada calon mitra usaha atas permintaan.",
@@ -239,7 +243,7 @@ export const id = {
     workshop: {
       eyebrow: "Workshop",
       title: "Tempat semua perbaikan dikerjakan.",
-      body: "Pemeriksaan dan perbaikan perangkat dikerjakan di workshop kami di Cilodong. Anda dipersilakan datang langsung untuk konsultasi.",
+      body: "Perbaikan dikerjakan di workshop kami di Cilodong. Untuk area Depok dan sekitarnya, teknisi juga dapat datang ke lokasi. Anda dipersilakan datang langsung untuk konsultasi.",
     },
   },
 
@@ -254,7 +258,7 @@ export const id = {
       title: "Dari keluhan sampai serah terima.",
       steps: [
         { title: "Hubungi kami", text: "Isi formulir permintaan servis atau chat WhatsApp, ceritakan perangkat dan kendalanya." },
-        { title: "Antar atau jemput", text: "Bawa perangkat ke workshop, atau gunakan layanan antar jemput bila tersedia untuk lokasi Anda." },
+        { title: "Antar, jemput, atau panggil", text: "Bawa perangkat ke workshop, gunakan antar jemput, atau jadwalkan kunjungan teknisi untuk area Depok." },
         { title: "Pemeriksaan", text: "Perangkat diperiksa dan didiagnosis untuk menemukan sumber masalah." },
         { title: "Estimasi & persetujuan", text: "Kami jelaskan kerusakan dan estimasi biayanya. Pengerjaan dimulai setelah Anda setuju." },
         { title: "Perbaikan & pengujian", text: "Perangkat diperbaiki lalu diuji ulang untuk memastikan berfungsi normal." },

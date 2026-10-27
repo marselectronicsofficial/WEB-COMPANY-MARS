@@ -33,10 +33,10 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
 
 <header
   data-header
-  class="group/header sticky top-0 z-40 border-b border-white/10 bg-navy-950/95 text-white backdrop-blur-xl transition-[background-color,box-shadow] duration-300 data-[scrolled]:bg-navy-950/95 data-[scrolled]:shadow-[0_10px_30px_-18px_rgba(0,0,0,0.7)]"
+  class="group/header sticky top-0 z-40 border-b border-line/70 bg-white/90 text-ink backdrop-blur-xl transition-[background-color,box-shadow] duration-300 data-[scrolled]:bg-white/95 data-[scrolled]:shadow-[0_10px_30px_-22px_rgba(33,33,97,0.45)]"
 >
-  <div class="container-site flex h-[4.5rem] items-center justify-between gap-4">
-    <Logo href={href("home", lang)} variant="light" label={`${site.brand}, ${t.nav.home}`} />
+  <div class="container-site flex h-[5rem] items-center justify-between gap-4">
+    <Logo href={href("home", lang)} label={`${site.brand}, ${t.nav.home}`} class="h-12 sm:h-14 xl:h-[3.75rem]" />
 
     <nav aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} class="hidden lg:block">
       <ul class="flex items-center gap-0.5">
@@ -49,7 +49,7 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
                   data-dropdown-btn
                   aria-expanded="false"
                   aria-controls="dd-services"
-                  class:list={[navLink, "inline-flex items-center gap-1", page === "services" ? "text-white" : "text-white/75 hover:text-white"]}
+                  class:list={[navLink, "inline-flex items-center gap-1", page === "services" ? "text-blue-700" : "text-body hover:text-blue-700"]}
                 >
                   {t.nav.services}
                   <svg class="size-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -57,17 +57,17 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
                   </svg>
                 </button>
                 <div id="dd-services" data-dropdown-panel class="absolute left-1/2 top-full hidden w-[40rem] -translate-x-1/2 pt-3">
-                  <div class="overflow-hidden rounded-xl border border-white/10 bg-navy-900/98 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
+                  <div class="overflow-hidden rounded-2xl border border-line bg-white p-3 shadow-2xl shadow-navy/15">
                     <ul class="grid grid-cols-2 gap-1">
                       {services.map((s) => (
                         <li>
-                          <a href={serviceHref(s.slug, lang)} class="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-white/[0.06]">
-                            <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-white/[0.07] text-cyan">
+                          <a href={serviceHref(s.slug, lang)} class="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-paper">
+                            <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-mist text-blue-700">
                               <Icon name={s.icon} class="size-[1.15rem]" />
                             </span>
                             <span>
-                              <span class="block text-[0.9rem] font-semibold text-white">{s.name[lang]}</span>
-                              <span class="mt-0.5 block text-[0.78rem] leading-snug text-white/55">
+                              <span class="block text-[0.9rem] font-semibold text-ink">{s.name[lang]}</span>
+                              <span class="mt-0.5 block text-[0.78rem] leading-snug text-muted">
                                 {s.periodic ? x.serviceDetail.periodicBadge : x.serviceDetail.repairBadge}
                               </span>
                             </span>
@@ -75,9 +75,9 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
                         </li>
                       ))}
                     </ul>
-                    <a href={href("services", lang)} class="mt-2 flex items-center justify-between rounded-lg bg-white/[0.05] px-4 py-3 text-[0.88rem] font-medium text-white hover:bg-white/[0.09]">
+                    <a href={href("services", lang)} class="mt-2 flex items-center justify-between rounded-lg bg-mist px-4 py-3 text-[0.88rem] font-semibold text-navy hover:bg-[#e3e8f4]">
                       {x.nav.allServices}
-                      <Icon name="arrow" class="size-4 text-cyan" />
+                      <Icon name="arrow" class="size-4 text-blue-700" />
                     </a>
                   </div>
                 </div>
@@ -87,10 +87,10 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
                 <a
                   href={href(key, lang)}
                   aria-current={page === key ? "page" : undefined}
-                  class:list={[navLink, page === key ? "text-white" : "text-white/75 hover:text-white"]}
+                  class:list={[navLink, page === key ? "text-blue-700" : "text-body hover:text-blue-700"]}
                 >
                   {label(key)}
-                  {page === key && <span class="absolute inset-x-3 -bottom-[1.15rem] h-[2px] bg-cyan" aria-hidden="true" />}
+                  {page === key && <span class="absolute inset-x-3 -bottom-[1.3rem] h-[2px] rounded-full bg-blue" aria-hidden="true" />}
                 </a>
               </li>
             ),
@@ -102,7 +102,7 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
             data-dropdown-btn
             aria-expanded="false"
             aria-controls="dd-help"
-            class:list={[navLink, "inline-flex items-center gap-1", isHelp ? "text-white" : "text-white/75 hover:text-white"]}
+            class:list={[navLink, "inline-flex items-center gap-1", isHelp ? "text-blue-700" : "text-body hover:text-blue-700"]}
           >
             {x.nav.help}
             <svg class="size-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -110,17 +110,17 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
             </svg>
           </button>
           <div id="dd-help" data-dropdown-panel class="absolute right-0 top-full hidden w-[22rem] pt-3">
-            <div class="rounded-xl border border-white/10 bg-navy-900/98 p-2 shadow-2xl shadow-black/40 backdrop-blur-xl">
-              <p class="px-3 pb-1 pt-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-white/45">{x.nav.helpLead}</p>
+            <div class="rounded-2xl border border-line bg-white p-2 shadow-2xl shadow-navy/15">
+              <p class="px-3 pb-1 pt-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">{x.nav.helpLead}</p>
               <ul>
                 {
                   helpItems.map((h) => (
                     <li>
-                      <a href={href(h.key, lang)} class="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-white/[0.06]">
-                        <Icon name={h.icon} class="mt-0.5 size-[1.15rem] shrink-0 text-cyan" />
+                      <a href={href(h.key, lang)} class="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-paper">
+                        <Icon name={h.icon} class="mt-0.5 size-[1.15rem] shrink-0 text-blue-700" />
                         <span>
-                          <span class="block text-[0.9rem] font-semibold text-white">{label(h.key)}</span>
-                          <span class="block text-[0.78rem] text-white/55">{h.desc}</span>
+                          <span class="block text-[0.9rem] font-semibold text-ink">{label(h.key)}</span>
+                          <span class="block text-[0.78rem] text-muted">{h.desc}</span>
                         </span>
                       </a>
                     </li>
@@ -135,7 +135,7 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
 
     <div class="flex items-center gap-2">
       <a
-        class="hidden items-center gap-1.5 rounded-md px-2.5 py-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-white/70 hover:text-white md:inline-flex"
+        class="hidden items-center gap-1.5 rounded-md px-2.5 py-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-muted hover:text-blue-700 md:inline-flex"
         href={switchHref}
         hreflang={other}
         lang={other}
@@ -143,10 +143,10 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
       >
         <Icon name="globe" class="size-4" />{other.toUpperCase()}
       </a>
-      <a href={href("request", lang)} class="btn btn-glow hidden !min-h-10 !py-2 text-[0.9rem] sm:inline-flex">{t.cta.request}</a>
+      <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa-pill hidden !min-h-11 !py-2 text-[0.9rem] sm:inline-flex"><Icon name="whatsapp" />{x.nav.contactUs}<Icon name="arrow" class="size-4" /></a>
       <button
         type="button"
-        class="inline-flex size-11 items-center justify-center rounded-md border border-white/15 text-white lg:hidden"
+        class="inline-flex size-11 items-center justify-center rounded-xl border border-line text-navy lg:hidden"
         aria-controls="mobile-nav"
         aria-expanded="false"
         data-nav-toggle
@@ -160,31 +160,31 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
     </div>
   </div>
 
-  <div id="mobile-nav" class="hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/10 bg-navy-950 lg:hidden" data-nav-panel>
+  <div id="mobile-nav" class="hidden max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-line bg-white lg:hidden" data-nav-panel>
     <nav aria-label={lang === "id" ? "Navigasi seluler" : "Mobile navigation"} class="container-site py-4">
-      <ul class="divide-y divide-white/10">
+      <ul class="divide-y divide-line">
         {
           (["home", ...mainNav] as PageKey[]).map((key) => (
             <li>
               <a
                 href={href(key, lang)}
                 aria-current={page === key ? "page" : undefined}
-                class:list={["flex items-center justify-between py-3.5 text-[1.05rem] font-medium", page === key ? "text-cyan" : "text-white"]}
+                class:list={["flex items-center justify-between py-3.5 text-[1.05rem] font-medium", page === key ? "text-blue-700" : "text-ink"]}
               >
                 {label(key)}
-                <Icon name="arrow" class="size-4 text-white/40" />
+                <Icon name="arrow" class="size-4 text-muted" />
               </a>
             </li>
           ))
         }
       </ul>
-      <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-white/45">{x.nav.help}</p>
+      <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted">{x.nav.help}</p>
       <ul class="mt-3 grid grid-cols-2 gap-2">
         {
           helpItems.map((h) => (
             <li>
-              <a href={href(h.key, lang)} class="flex h-full items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.04] p-3 text-[0.9rem] text-white">
-                <Icon name={h.icon} class="size-4 shrink-0 text-cyan" />
+              <a href={href(h.key, lang)} class="flex h-full items-center gap-2.5 rounded-xl border border-line bg-paper p-3 text-[0.9rem] text-ink">
+                <Icon name={h.icon} class="size-4 shrink-0 text-blue-700" />
                 {label(h.key)}
               </a>
             </li>
@@ -192,9 +192,9 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
         }
       </ul>
       <div class="mt-6 grid gap-2 pb-4">
-        <a href={href("request", lang)} class="btn btn-glow">{t.cta.request}</a>
+        <a href={href("request", lang)} class="btn btn-navy">{t.cta.request}</a>
         <a href={waLink(t.wa.general)} class="btn btn-wa" rel="noopener" target="_blank"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
-        <a href={switchHref} hreflang={other} lang={other} class="btn btn-on-dark" aria-label={t.switchLangLabel}><Icon name="globe" />{t.switchLang}</a>
+        <a href={switchHref} hreflang={other} lang={other} class="btn btn-outline" aria-label={t.switchLangLabel}><Icon name="globe" />{t.switchLang}</a>
       </div>
     </nav>
   </div>

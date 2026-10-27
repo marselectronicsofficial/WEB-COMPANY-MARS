@@ -1,0 +1,49 @@
+---
+import type { Lang } from "@/config/site";
+import { services } from "@/config/services";
+import { useX } from "@/i18n/extra";
+import { serviceHref } from "@/i18n/routes";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const x = useX(lang);
+const tint: Record<string, string> = {
+  "laptop-komputer": "from-[#e6f1fb] to-[#d6e8f8] text-blue-700",
+  smartphone: "from-[#e9ebf8] to-[#dcdff3] text-indigo",
+  tv: "from-[#e3f6fe] to-[#cdeefd] text-[#0379b0]",
+  "rumah-tangga": "from-[#e8f6ea] to-[#d5efd9] text-green-700",
+  ac: "from-[#e3f6fe] to-[#d1effc] text-blue-700",
+  "perangkat-kantor": "from-[#fdf1e1] to-[#fbe4c4] text-[#a05e00]",
+  lainnya: "from-[#fce8f0] to-[#f8d4e2] text-pink-700",
+};
+---
+
+<section class="relative z-10 -mt-px border-y border-line/70 bg-white/80 py-6 backdrop-blur" aria-label={x.strip.label}>
+  <ul class="container-site flex snap-x gap-3 overflow-x-auto pb-1 [scrollbar-width:thin] lg:grid lg:grid-cols-7 lg:overflow-visible" role="list">
+    {
+      services.map((s, i) => {
+        const item = x.strip.items[s.slug];
+        return (
+          <li class:list={["reveal min-w-[10.5rem] snap-start lg:min-w-0", `reveal-d${(i % 4) + 1}`]}>
+            <a href={serviceHref(s.slug, lang)} class="soft-card lift group flex h-full flex-col gap-3 p-4">
+              <span class="flex items-start justify-between">
+                <span class={`inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${tint[s.slug]}`}>
+                  <Icon name={s.icon} class="size-6" />
+                </span>
+                <Icon name="arrow" class="size-4 text-blue-700 opacity-50 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block font-heading text-[0.9rem] font-bold leading-tight text-navy">{item?.name ?? s.name[lang]}</span>
+                <span class="mt-1 block text-[0.74rem] leading-snug text-muted">{item?.text}</span>
+              </span>
+
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

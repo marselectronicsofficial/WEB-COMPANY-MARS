@@ -2,27 +2,22 @@
 import { site } from "@/config/site";
 
 interface Props {
+  /** "dark" = dark text for light backgrounds, "light" = white text for dark backgrounds. */
   variant?: "dark" | "light";
   href: string;
   label: string;
+  class?: string;
 }
-const { variant = "dark", href, label } = Astro.props;
-const text = variant === "light" ? "text-white" : "text-navy";
-const sub = variant === "light" ? "text-white/70" : "text-muted";
+const { variant = "dark", href, label, class: cls = "h-12 sm:h-14" } = Astro.props;
+const src = variant === "light" ? site.logo.srcLight : site.logo.src;
 ---
 
-<a href={href} class="inline-flex items-center gap-3 no-underline" aria-label={label}>
+<a href={href} class="inline-flex shrink-0 items-center no-underline" aria-label={label}>
   {
-    site.logo.src ? (
-      <img src={site.logo.src} alt={site.brand} width={site.logo.width} height={site.logo.height} class="h-10 w-auto" />
+    src ? (
+      <img src={src} alt={site.brand} width={site.logo.width} height={site.logo.height} class={`${cls} w-auto`} decoding="async" />
     ) : (
-      // Text wordmark used only until the official logo file is supplied.
-      <span class="flex flex-col leading-none">
-        <span class={`font-heading text-[1.2rem] font-extrabold tracking-[0.02em] ${text}`}>
-          MARS<span class="font-semibold"> ELECTRONICS</span>
-        </span>
-        <span class={`mt-1 font-mono text-[0.62rem] uppercase tracking-[0.18em] ${sub}`}>{site.legalName}</span>
-      </span>
+      <span class:list={["font-heading text-[1.2rem] font-extrabold", variant === "light" ? "text-white" : "text-navy"]}>{site.brand}</span>
     )
   }
 </a>

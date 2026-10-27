@@ -33,8 +33,8 @@ const jsonLd = graph([
 <BaseLayout lang={lang} page="services" title={s.title} description={s.description} jsonLd={jsonLd}>
   <PageHero lang={lang} title={s.heading} lead={s.lead} crumb={t.nav.services}>
     <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-      <a href={href("request", lang)} class="btn btn-glow">{t.cta.request}<Icon name="arrow" class="size-4" /></a>
-      <a href={href("diagnose", lang)} class="btn btn-on-dark"><Icon name="search" />{x.nav.diagnose}</a>
+      <a href={href("request", lang)} class="btn btn-navy">{t.cta.request}<Icon name="arrow" class="size-4" /></a>
+      <a href={href("diagnose", lang)} class="btn btn-soft"><Icon name="search" />{x.nav.diagnose}</a>
     </div>
   </PageHero>
 

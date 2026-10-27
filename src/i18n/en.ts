@@ -166,7 +166,7 @@ export const en: Dict = {
     location: {
       eyebrow: "Location",
       title: "Visit our workshop.",
-      body: "We recommend bringing your device to the workshop so we can inspect it more quickly and thoroughly.",
+      body: "Visit our workshop in Cilodong, or book a technician visit to your location within Depok and the surrounding area.",
     },
     final: {
       title: "Tell us what's wrong with your device.",
@@ -218,9 +218,13 @@ export const en: Dict = {
         name: "Registered name",
         form: "Legal form",
         formValue: "Limited partnership (CV, Persekutuan Komanditer)",
-        registered: "Registered since",
-        field: "Line of business",
-        fieldValue: "Electronics repair services",
+        registered: "Ministry of Law registration (AHU)",
+        nib: "Business Identification Number (OSS)",
+        nibValue: "Issued 18 November 2021",
+        npwp: "Corporate tax ID (NPWP)",
+        npwpValue: "Registered 18 November 2021",
+        field: "Line of business (KBLI)",
+        fieldValue: "95110 Repair of computers and similar equipment; 95120 Repair of communication equipment",
         address: "Workshop address",
       },
       note: "Full legal documentation is available to prospective business partners on request.",
@@ -237,7 +241,7 @@ export const en: Dict = {
     workshop: {
       eyebrow: "Workshop",
       title: "Where every repair happens.",
-      body: "Device inspections and repairs are carried out at our workshop in Cilodong. You are welcome to visit in person for a consultation.",
+      body: "Repairs are carried out at our workshop in Cilodong, and for Depok and nearby areas a technician can also come to you. You are welcome to visit in person for a consultation.",
     },
   },
 
@@ -252,7 +256,7 @@ export const en: Dict = {
       title: "From first contact to handover.",
       steps: [
         { title: "Get in touch", text: "Submit a service request or message us on WhatsApp describing the device and the issue." },
-        { title: "Drop off or pickup", text: "Bring the device to our workshop, or use pickup and delivery where available for your area." },
+        { title: "Drop off, pickup or visit", text: "Bring the device to our workshop, use pickup and delivery, or book a technician visit within Depok." },
         { title: "Inspection", text: "The device is inspected and diagnosed to find the source of the problem." },
         { title: "Estimate & approval", text: "We explain the fault and the estimated cost. Work starts once you approve." },
         { title: "Repair & testing", text: "The device is repaired and re-tested to confirm it works properly." },
