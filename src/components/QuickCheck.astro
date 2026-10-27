@@ -1,0 +1,176 @@
+---
+import { waLink, type Lang } from "@/config/site";
+import { services } from "@/config/services";
+import { serviceDetails } from "@/config/service-details";
+import { useX } from "@/i18n/extra";
+import { href, serviceHref } from "@/i18n/routes";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+  idPrefix?: string;
+}
+const { lang, idPrefix = "qc" } = Astro.props;
+const x = useX(lang);
+const q = x.quick;
+
+const urgencyStyle = {
+  low: "bg-green/15 text-green-700 ring-green/30",
+  medium: "bg-orange/15 text-[#7d4700] ring-orange/40",
+  high: "bg-pink/12 text-pink-700 ring-pink/35",
+} as const;
+
+const groups = services.map((s) => ({
+  service: s,
+  detail: serviceDetails.find((d) => d.slug === s.slug),
+}));
+
+const requestUrl = (slug: string, label: string) =>
+  `${href("request", lang)}?kategori=${encodeURIComponent(slug)}&kendala=${encodeURIComponent(label)}`;
+---
+
+<div class="overflow-hidden rounded-2xl border border-line bg-white card-shadow" data-quickcheck>
+  <!-- Stepper -->
+  <ol class="grid grid-cols-3 border-b border-line bg-paper text-[0.78rem] sm:text-[0.85rem]" role="list">
+    {
+      [q.step1, q.step2, q.step3].map((label, i) => (
+        <li class="flex items-center gap-2 px-4 py-3.5 sm:px-6" data-qc-step={i}>
+          <span class="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white font-mono text-[0.72rem] text-muted ring-1 ring-line transition-colors data-[active]:bg-navy data-[active]:text-white data-[active]:ring-navy" data-qc-dot>
+            {i + 1}
+          </span>
+          <span class="truncate font-medium text-ink">{label}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="grid lg:grid-cols-[1.05fr_1fr]">
+    <div class="border-b border-line p-5 sm:p-7 lg:border-b-0 lg:border-r">
+      <p id={`${idPrefix}-devices-label`} class="eyebrow">{q.step1}</p>
+      <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-labelledby={`${idPrefix}-devices-label`}>
+        {
+          services.map((s) => (
+            <button
+              type="button"
+              data-qc-device={s.slug}
+              aria-pressed="false"
+              class="group flex flex-col items-start gap-2 rounded-xl border border-line bg-white p-3.5 text-left transition-all hover:border-blue/50 hover:bg-paper aria-pressed:border-blue aria-pressed:bg-mist aria-pressed:ring-2 aria-pressed:ring-blue/20"
+            >
+              <Icon name={s.icon} class="size-5 text-blue-700" />
+              <span class="text-[0.86rem] font-semibold leading-snug text-ink">{s.name[lang].replace(/^Servis /, "").replace(/^Perbaikan /, "")}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="mt-7">
+        <p id={`${idPrefix}-symptoms-label`} class="eyebrow">{q.step2}</p>
+        <p class="mt-3 text-[0.92rem] text-muted" data-qc-empty-symptoms>{q.pickDevice}</p>
+        {
+          groups.map(({ service, detail }) => (
+            <div class="mt-4 hidden flex-wrap gap-2" data-qc-group={service.slug} role="group" aria-labelledby={`${idPrefix}-symptoms-label`}>
+              {detail?.symptoms.map((sym) => (
+                <button
+                  type="button"
+                  data-qc-symptom={`${service.slug}:${sym.key}`}
+                  aria-pressed="false"
+                  class="rounded-full border border-line bg-white px-3.5 py-2 text-[0.86rem] font-medium text-ink transition-colors hover:border-blue/50 aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white"
+                >
+                  {sym.label[lang]}
+                </button>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="relative bg-paper p-5 sm:p-7" aria-live="polite">
+      <div class="flex h-full min-h-[16rem] flex-col items-center justify-center text-center" data-qc-placeholder>
+        <span class="inline-flex size-14 items-center justify-center rounded-2xl bg-white text-blue-700 ring-1 ring-line">
+          <Icon name="search" class="size-7" />
+        </span>
+        <p class="mt-4 max-w-xs text-[0.95rem] text-muted">{q.pickSymptom}</p>
+      </div>
+
+      {
+        groups.map(({ service, detail }) =>
+          detail?.symptoms.map((sym) => {
+            const wa = waLink(
+              `${q.waIntro}\n\n${q.waDevice}: ${service.name[lang]}\n${q.waSymptom}: ${sym.label[lang]}\n`,
+            );
+            return (
+              <article class="hidden" data-qc-result={`${service.slug}:${sym.key}`}>
+                <p class="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted">{service.name[lang]}</p>
+                <h3 class="mt-2 text-[1.45rem] font-bold">{sym.label[lang]}</h3>
+                <span class={`mt-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.8rem] font-semibold ring-1 ${urgencyStyle[sym.urgency]}`}>
+                  <span class="size-1.5 rounded-full bg-current" aria-hidden="true" />
+                  {q.urgency[sym.urgency]}
+                </span>
+                <p class="mt-5 leading-relaxed text-ink">{sym.advice[lang]}</p>
+                <p class="mt-4 flex gap-2 text-[0.82rem] text-muted">
+                  <Icon name="shield" class="mt-0.5 size-4 shrink-0" />
+                  {q.disclaimer}
+                </p>
+                <div class="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                  <a href={requestUrl(service.slug, sym.label[lang])} class="btn btn-primary !min-h-11">{q.toForm}<Icon name="arrow" class="size-4" /></a>
+                  <a href={wa} target="_blank" rel="noopener" class="btn btn-wa !min-h-11"><Icon name="whatsapp" />{q.toWa}</a>
+                </div>
+                <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.88rem]">
+                  <a href={serviceHref(service.slug, lang)} class="link">{service.name[lang]}</a>
+                  <button type="button" class="font-medium text-muted underline underline-offset-4 hover:text-ink" data-qc-reset>{q.reset}</button>
+                </div>
+              </article>
+            );
+          }),
+        )
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-quickcheck]").forEach((root) => {
+    const deviceBtns = root.querySelectorAll<HTMLButtonElement>("[data-qc-device]");
+    const groups = root.querySelectorAll<HTMLElement>("[data-qc-group]");
+    const symptomBtns = root.querySelectorAll<HTMLButtonElement>("[data-qc-symptom]");
+    const results = root.querySelectorAll<HTMLElement>("[data-qc-result]");
+    const placeholder = root.querySelector<HTMLElement>("[data-qc-placeholder]");
+    const emptySym = root.querySelector<HTMLElement>("[data-qc-empty-symptoms]");
+    const dots = root.querySelectorAll<HTMLElement>("[data-qc-dot]");
+
+    const setStep = (n: number) => dots.forEach((d, i) => d.toggleAttribute("data-active", i <= n));
+    const showResult = (key: string | null) => {
+      results.forEach((r) => r.classList.toggle("hidden", r.dataset.qcResult !== key));
+      placeholder?.classList.toggle("hidden", key !== null);
+      placeholder?.classList.toggle("flex", key === null);
+    };
+
+    const selectDevice = (slug: string | null) => {
+      deviceBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.qcDevice === slug)));
+      groups.forEach((g) => {
+        const on = g.dataset.qcGroup === slug;
+        g.classList.toggle("hidden", !on);
+        g.classList.toggle("flex", on);
+      });
+      symptomBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+      emptySym?.classList.toggle("hidden", slug !== null);
+      showResult(null);
+      setStep(slug ? 1 : 0);
+    };
+
+    deviceBtns.forEach((b) => b.addEventListener("click", () => selectDevice(b.dataset.qcDevice ?? null)));
+    symptomBtns.forEach((b) =>
+      b.addEventListener("click", () => {
+        symptomBtns.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+        showResult(b.dataset.qcSymptom ?? null);
+        setStep(2);
+        if (window.matchMedia("(max-width: 1023px)").matches) {
+          root.querySelector(`[data-qc-result="${b.dataset.qcSymptom}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }),
+    );
+    root.querySelectorAll("[data-qc-reset]").forEach((r) => r.addEventListener("click", () => selectDevice(null)));
+    setStep(0);
+  });
+</script>

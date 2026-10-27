@@ -29,14 +29,14 @@ const jsonLd = graph([
 <BaseLayout lang={lang} page="portfolio" title={p.title} description={p.description} jsonLd={jsonLd}>
   <PageHero lang={lang} title={p.heading} lead={p.lead} crumb={t.nav.portfolio} />
 
-  <section class="py-20 lg:py-24">
+  <section class="py-24 lg:py-28">
     <div class="container-site">
       <SectionHead eyebrow={p.cases.eyebrow} title={p.cases.title} />
       <p class="mt-4 flex max-w-3xl gap-2 text-[0.92rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{p.cases.note}</p>
       <ul class="mt-10 grid gap-4 md:grid-cols-2" role="list">
         {
           repairCases.map((c, i) => (
-            <li class="rounded-md border border-line bg-white">
+            <li class="rounded-2xl border border-line bg-white">
               <div class="flex items-center justify-between border-b border-line px-6 py-4">
                 <h3 class="flex items-center gap-2.5 text-[1.1rem] font-bold">
                   <Icon name="phone" class="size-5 text-blue-700" />
@@ -61,7 +61,7 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="border-t border-line bg-paper py-20 lg:py-24">
+  <section class="border-t border-line bg-paper py-24 lg:py-28">
     <div class="container-site">
       <SectionHead eyebrow={t.home.reviews.eyebrow} title={t.home.reviews.title} />
       <div class="mt-10">
@@ -70,7 +70,7 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="py-20 lg:py-24">
+  <section class="py-24 lg:py-28">
     <div class="container-site">
       <SectionHead eyebrow={p.documentation.eyebrow} title={p.documentation.title} />
       <div class="mt-10">

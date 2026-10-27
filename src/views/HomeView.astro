@@ -1,14 +1,24 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site, waLink, type Lang } from "@/config/site";
+import { services } from "@/config/services";
+import { faq } from "@/config/faq";
 import { useT } from "@/i18n";
-import { href } from "@/i18n/routes";
+import { useX } from "@/i18n/extra";
+import { href, serviceHref } from "@/i18n/routes";
 import { graph, organizationSchema, localBusinessSchema } from "@/lib/schema";
-import Icon from "@/components/Icon.astro";
+import Icon, { type IconName } from "@/components/Icon.astro";
 import SectionHead from "@/components/SectionHead.astro";
-import ServiceGrid from "@/components/ServiceGrid.astro";
+import CircuitArt from "@/components/CircuitArt.astro";
+import StatsBand from "@/components/StatsBand.astro";
+import ServiceBento from "@/components/ServiceBento.astro";
+import QuickCheck from "@/components/QuickCheck.astro";
+import ProcessSteps from "@/components/ProcessSteps.astro";
+import ReviewMarquee from "@/components/ReviewMarquee.astro";
 import Timeline from "@/components/Timeline.astro";
-import ReviewList from "@/components/ReviewList.astro";
+import FaqList from "@/components/FaqList.astro";
+import ArticleCard from "@/components/ArticleCard.astro";
 import MapCard from "@/components/MapCard.astro";
 import Gallery from "@/components/Gallery.astro";
 import CtaBand from "@/components/CtaBand.astro";
@@ -18,220 +28,310 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useT(lang);
+const x = useX(lang);
 const h = t.home;
-const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.close.replace(":", "."));
+const rating = site.googleReviews.rating.toLocaleString(lang === "id" ? "id-ID" : "en-US", { minimumFractionDigits: 1 });
+
+const articles = (await getCollection("articles", (a) => a.data.lang === lang))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .slice(0, 3);
+
 const jsonLd = graph([
   organizationSchema(lang),
   localBusinessSchema(lang),
   { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.brand, inLanguage: ["id", "en"] },
 ]);
 
-const facts = [
-  { k: h.factsheet.rows.entity, v: site.legalName },
-  { k: h.factsheet.rows.since, v: String(site.since) },
-  { k: h.factsheet.rows.registered, v: String(site.legalSince) },
-  { k: h.factsheet.rows.workshop, v: h.factsheet.workshopValue },
-  { k: h.factsheet.rows.warranty, v: t.common.warrantyValue },
-  { k: h.factsheet.rows.hours, v: hours },
-];
-const trustIcons = ["search", "shield", "building", "truck"] as const;
+const marqueeWords = services.flatMap((s) => [s.name[lang]]);
+const whyIcons: IconName[] = ["wrench", "search", "doc", "shield"];
+const trioIcons: IconName[] = ["truck", "ac", "shield"];
 ---
 
 <BaseLayout lang={lang} page="home" title={h.title} description={h.description} jsonLd={jsonLd}>
-  <!-- Hero -->
-  <section class="relative overflow-hidden border-b border-line bg-paper">
-    <div class="container-site grid gap-12 pb-14 pt-12 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-16 lg:pb-20 lg:pt-20">
+  <!-- HERO -->
+  <section class="glow-field relative overflow-hidden text-white">
+    <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="container-site relative grid gap-14 pb-16 pt-14 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-10 lg:pb-24 lg:pt-20">
       <div class="min-w-0">
-        <p class="eyebrow">{h.hero.eyebrow}</p>
-        <h1 class="mt-4 break-words text-[2.2rem] font-extrabold sm:text-[3.1rem] lg:text-[3.5rem]">{h.hero.title}</h1>
-        <p class="mt-6 max-w-xl text-[1.08rem] leading-relaxed">{h.hero.lead}</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={href("request", lang)} class="btn btn-primary">{t.cta.request}<Icon name="arrow" class="size-4" /></a>
-          <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+        <p class="reveal pill pill-dark"><span class="live-dot" aria-hidden="true"></span>{x.hero.badge}</p>
+        <h1 class="reveal reveal-d1 mt-7 text-[2.5rem] font-extrabold leading-[1.04] !text-white sm:text-[3.4rem] xl:text-[4.1rem]">
+          {x.hero.titleA} <span class="text-gradient">{x.hero.titleHighlight}</span>{" "}{x.hero.titleB}
+        </h1>
+        <p class="reveal reveal-d2 mt-6 max-w-xl text-[1.1rem] leading-relaxed text-white/75">{x.hero.lead}</p>
+        <div class="reveal reveal-d3 mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href={href("request", lang)} class="btn btn-glow !min-h-[3.25rem] !px-6">{t.cta.request}<Icon name="arrow" class="size-4" /></a>
+          <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-on-dark !min-h-[3.25rem] !px-6"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
         </div>
-        <p class="mt-6 flex items-center gap-2 text-[0.92rem] text-muted">
-          <Icon name="building" class="size-4 shrink-0 text-blue-700" />{h.hero.audience}
-        </p>
-      </div>
-
-      <aside class="min-w-0 overflow-hidden rounded-md border border-line bg-white shadow-[0_1px_0_rgba(20,21,43,0.04),0_18px_40px_-28px_rgba(33,33,97,0.35)]" aria-labelledby="factsheet-title">
-        <div class="flex items-center justify-between bg-navy px-5 py-3.5">
-          <h2 id="factsheet-title" class="font-mono text-[0.75rem] font-medium uppercase tracking-[0.16em] !text-white">{h.factsheet.title}</h2>
-          <div class="brand-rule !w-12" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        </div>
-        <dl class="divide-y divide-line">
+        <ul class="reveal reveal-d4 mt-9 flex flex-wrap gap-x-6 gap-y-3 text-[0.92rem] text-white/80" role="list">
           {
-            facts.map((f) => (
-              <div class="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-3 px-5 py-3.5 text-[0.93rem] sm:grid-cols-[11rem_1fr]">
-                <dt class="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-muted">{f.k}</dt>
-                <dd class="font-medium text-ink">{f.v}</dd>
-              </div>
+            x.hero.chips.map((c) => (
+              <li class="inline-flex items-center gap-2">
+                <span class="inline-flex size-5 items-center justify-center rounded-full bg-cyan/15 text-cyan"><Icon name="check" class="size-3.5" /></span>
+                {c}
+              </li>
             ))
           }
-        </dl>
-        <p class="border-t border-line bg-paper px-5 py-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-blue-700">
-          {site.tagline}
-        </p>
-      </aside>
+        </ul>
+      </div>
+
+      <div class="reveal reveal-d2 relative mx-auto mb-6 w-full max-w-[34rem] lg:mb-0">
+        <CircuitArt label={x.hero.figureLabel} class="w-full drop-shadow-[0_40px_60px_rgba(4,171,249,0.18)]" />
+        <div class="glass float-a absolute -left-3 top-8 rounded-xl px-4 py-3 sm:-left-8">
+          <p class="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/60">{x.hero.cardSince}</p>
+          <p class="mt-1 font-heading text-[1.6rem] font-extrabold leading-none text-white">{site.since}</p>
+        </div>
+        <div class="glass float-b absolute -right-2 top-[62%] rounded-xl px-4 py-3 sm:-right-10">
+          <p class="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/60">{x.hero.cardRating}</p>
+          <p class="mt-1 flex items-center gap-1.5 font-heading text-[1.6rem] font-extrabold leading-none text-white">
+            {rating}<Icon name="star" class="size-5 fill-current text-orange" />
+          </p>
+        </div>
+        <div class="glass float-c absolute -bottom-10 left-6 flex items-center gap-3 rounded-xl px-4 py-3 sm:-bottom-8 sm:-left-6">
+          <span class="inline-flex size-9 items-center justify-center rounded-lg bg-green/20 text-green"><Icon name="shield" class="size-5" /></span>
+          <span>
+            <span class="block font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/60">{x.hero.cardWarranty}</span>
+            <span class="block font-semibold text-white">{x.hero.cardWarrantyValue}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service keyword marquee -->
+    <div class="relative border-t border-white/10 bg-white/[0.02] py-5">
+      <div class="marquee">
+        {
+          [0, 1].map((copy) => (
+            <ul class="marquee-track items-center [--gap:2.5rem] [--speed:38s]" role="list" aria-hidden={copy === 1 ? "true" : undefined}>
+              {[...marqueeWords, ...marqueeWords].map((w) => (
+                <li class="flex shrink-0 items-center gap-10 font-heading text-[1.05rem] font-semibold text-white/55">
+                  {w}
+                  <span class="size-1.5 rounded-full bg-cyan/70" aria-hidden="true" />
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
     </div>
   </section>
 
-  <!-- Trust highlights -->
-  <section aria-label={lang === "id" ? "Keunggulan utama" : "Key highlights"} class="border-b border-line">
-    <ul class="container-site grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4" role="list">
-      {
-        h.trust.map((item, i) => (
-          <li class="flex gap-4 py-7 sm:px-2 lg:px-5 lg:first:pl-0">
-            <Icon name={trustIcons[i]} class="mt-0.5 size-6 shrink-0 text-blue-700" />
-            <div>
-              <h2 class="text-[1rem] font-bold">{item.title}</h2>
-              <p class="mt-1.5 text-[0.9rem] leading-relaxed text-muted">{item.text}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <StatsBand lang={lang} />
 
-  <!-- About -->
-  <section class="py-20 lg:py-24">
-    <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-      <SectionHead eyebrow={h.about.eyebrow} title={h.about.title} />
+  <!-- ABOUT -->
+  <section class="relative overflow-hidden py-24 lg:py-28">
+    <div class="grid-lines-light pointer-events-none absolute inset-x-0 top-0 h-80" aria-hidden="true"></div>
+    <div class="container-site relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
       <div>
-        <div class="prose-site text-[1.05rem] leading-relaxed">
+        <SectionHead eyebrow={h.about.eyebrow.replace(/^\d+ · /, "")} title={h.about.title} />
+        <figure class="reveal reveal-d2 relative mt-10 overflow-hidden rounded-2xl bg-navy p-8 text-white">
+          <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
+          <svg class="relative size-9 text-cyan" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 18v-5.5C4 8.9 6 6.5 9.5 6l.6 1.6C8.2 8.2 7.4 9.5 7.3 11H10v7H4Zm9.5 0v-5.5c0-3.6 2-6 5.5-6.5l.6 1.6c-1.9.6-2.7 1.9-2.8 3.4h2.7v7h-6Z" /></svg>
+          <blockquote class="relative mt-4 font-heading text-[1.55rem] font-bold leading-snug text-white">{x.why.quote}</blockquote>
+          <figcaption class="relative mt-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-white/55">{x.why.quoteBy}</figcaption>
+        </figure>
+      </div>
+      <div class="reveal reveal-d1">
+        <div class="prose-site text-[1.08rem] leading-relaxed">
           {h.about.body.map((p) => <p>{p}</p>)}
         </div>
-        <a href={href("about", lang)} class="link mt-6 inline-flex items-center gap-1.5 font-medium">
-          {t.cta.profile}<Icon name="arrow" class="size-4" />
-        </a>
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2" role="list">
+          {
+            h.why.items.map((item, i) => (
+              <li class="spot lift rounded-2xl border border-line bg-white p-6">
+                <span class="inline-flex size-11 items-center justify-center rounded-xl bg-mist text-blue-700"><Icon name={whyIcons[i]} class="size-5" /></span>
+                <h3 class="mt-4 text-[1.05rem] font-bold">{item.title}</h3>
+                <p class="mt-1.5 text-[0.92rem] leading-relaxed">{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <a href={href("about", lang)} class="link mt-8 inline-flex items-center gap-1.5 font-semibold">{t.cta.profile}<Icon name="arrow" class="size-4" /></a>
       </div>
     </div>
   </section>
 
-  <!-- Services -->
-  <section class="bg-paper py-20 lg:py-24">
+  <!-- SERVICES BENTO -->
+  <section class="bg-paper py-24 lg:py-28">
     <div class="container-site">
       <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <SectionHead eyebrow={h.services.eyebrow} title={h.services.title} lead={h.services.lead} />
-        <a href={href("services", lang)} class="btn btn-outline shrink-0">{t.cta.services}<Icon name="arrow" class="size-4" /></a>
+        <SectionHead eyebrow={x.bento.eyebrow} title={x.bento.title} lead={x.bento.lead} />
+        <a href={href("services", lang)} class="reveal btn btn-outline shrink-0">{t.cta.services}<Icon name="arrow" class="size-4" /></a>
       </div>
-      <div class="mt-10">
-        <ServiceGrid lang={lang} />
+      <div class="mt-12">
+        <ServiceBento lang={lang} />
       </div>
-      <p class="mt-6 flex gap-2 text-[0.92rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{t.common.priceNote}</p>
+      <p class="reveal mt-6 flex gap-2 text-[0.92rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{t.common.priceNote}</p>
     </div>
   </section>
 
-  <!-- Why Mars -->
-  <section class="py-20 lg:py-24">
-    <div class="container-site">
-      <SectionHead eyebrow={h.why.eyebrow} title={h.why.title} />
-      <ol class="mt-12 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-2" role="list">
-        {
-          h.why.items.map((item, i) => (
-            <li class="bg-white p-7 sm:p-8">
-              <span class="font-mono text-[0.8rem] text-blue-700">{String(i + 1).padStart(2, "0")}</span>
-              <h3 class="mt-3 text-[1.2rem] font-bold">{item.title}</h3>
-              <p class="mt-2 leading-relaxed">{item.text}</p>
-            </li>
-          ))
-        }
-      </ol>
+  <!-- QUICK CHECK -->
+  <section class="relative py-24 lg:py-28" id="diagnosa">
+    <div class="grid-lines-light pointer-events-none absolute inset-x-0 top-0 h-96" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <SectionHead eyebrow={x.quick.eyebrow} title={x.quick.title} lead={x.quick.lead} />
+      <div class="reveal mt-12">
+        <QuickCheck lang={lang} idPrefix="home-qc" />
+      </div>
     </div>
   </section>
 
-  <!-- Corporate -->
-  <section class="bg-grid-dark py-20 text-white lg:py-24">
-    <div class="container-site grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+  <!-- PROCESS -->
+  <section class="glow-field relative overflow-hidden py-24 text-white lg:py-28">
+    <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <SectionHead eyebrow={x.process.eyebrow} title={x.process.title} tone="dark" />
+      <div class="mt-14">
+        <ProcessSteps lang={lang} tone="dark" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CORPORATE -->
+  <section class="py-24 lg:py-28">
+    <div class="container-site grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
       <div>
-        <SectionHead eyebrow={h.corporate.eyebrow} title={h.corporate.title} tone="dark" />
-        <p class="mt-5 max-w-xl leading-relaxed text-white/80">{h.corporate.body}</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={href("corporate", lang)} class="btn bg-white !text-navy hover:bg-mist">{t.nav.corporate}<Icon name="arrow" class="size-4" /></a>
-          <a href={waLink(t.wa.corporate)} target="_blank" rel="noopener" class="btn btn-on-dark"><Icon name="whatsapp" />{t.cta.corporate}</a>
+        <SectionHead eyebrow={h.corporate.eyebrow.replace(/^\d+ · /, "")} title={h.corporate.title} lead={h.corporate.body} />
+        <ul class="reveal reveal-d1 mt-8 flex flex-wrap gap-2" role="list">
+          {
+            t.corporate.who.items.map((w) => (
+              <li class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[0.88rem] font-medium text-ink">
+                <Icon name="building" class="size-4 text-blue-700" />
+                {w}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="reveal reveal-d2 mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href={href("corporate", lang)} class="btn btn-primary">{t.nav.corporate}<Icon name="arrow" class="size-4" /></a>
+          <a href={waLink(t.wa.corporate)} target="_blank" rel="noopener" class="btn btn-outline"><Icon name="whatsapp" />{t.cta.corporate}</a>
         </div>
       </div>
-      <ul class="grid gap-3 sm:grid-cols-2" role="list">
-        {
-          h.corporate.points.map((p) => (
-            <li class="flex gap-3 rounded-md border border-white/15 bg-white/[0.04] p-5 text-[0.98rem]">
-              <Icon name="check" class="mt-0.5 size-5 shrink-0 text-cyan" />
-              {p}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- Documentation -->
-  <section class="py-20 lg:py-24">
-    <div class="container-site">
-      <SectionHead eyebrow={h.documentation.eyebrow} title={h.documentation.title} />
-      <div class="mt-10">
-        <Gallery lang={lang} emptyText={h.documentation.empty} limit={6} />
+      <div class="reveal reveal-d2 spot spot-dark relative overflow-hidden rounded-3xl bg-navy-950 p-7 text-white sm:p-9">
+        <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="relative">
+          <p class="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-cyan">{site.legalName}</p>
+          <ul class="mt-6 space-y-3" role="list">
+            {
+              h.corporate.points.map((p, i) => (
+                <li class="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                  <span class="font-mono text-[0.78rem] text-cyan">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="font-medium text-white">{p}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-6 flex gap-2.5 border-t border-white/10 pt-5 text-[0.88rem] text-white/65">
+            <Icon name="building" class="mt-0.5 size-4 shrink-0 text-cyan" />
+            {t.corporate.experience.text}
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Journey -->
-  <section class="border-t border-line bg-paper py-20 lg:py-24">
-    <div class="container-site">
-      <SectionHead eyebrow={h.journey.eyebrow} title={h.journey.title} />
+  <!-- TESTIMONIALS -->
+  <section class="glow-field relative overflow-hidden py-24 lg:py-28">
+    <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="container-site relative">
+      <SectionHead eyebrow={x.testimonials.eyebrow} title={x.testimonials.title} tone="dark" />
       <div class="mt-12">
+        <ReviewMarquee lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY + DOCUMENTATION -->
+  <section class="py-24 lg:py-28">
+    <div class="container-site">
+      <SectionHead eyebrow={h.journey.eyebrow.replace(/^\d+ · /, "")} title={h.journey.title} />
+      <div class="reveal mt-14">
         <Timeline lang={lang} />
       </div>
+      {
+        site.gallery.length > 0 && (
+          <div class="reveal mt-16">
+            <Gallery lang={lang} emptyText={h.documentation.empty} limit={6} />
+          </div>
+        )
+      }
     </div>
   </section>
 
-  <!-- Reviews -->
-  <section class="py-20 lg:py-24">
+  <!-- PICKUP / AC / WARRANTY -->
+  <section class="bg-paper py-24 lg:py-28">
     <div class="container-site">
-      <SectionHead eyebrow={h.reviews.eyebrow} title={h.reviews.title} />
-      <div class="mt-10">
-        <ReviewList lang={lang} limit={4} />
+      <SectionHead eyebrow={x.support.eyebrow} title={x.support.title} />
+    </div>
+    <div class="container-site mt-12 grid gap-5 lg:grid-cols-3">
+      {
+        [
+          { ...h.pickup, link: waLink(t.wa.pickup), linkLabel: t.cta.pickup, ext: true },
+          { ...h.ac, link: serviceHref("ac", lang), linkLabel: t.common.readMore, ext: false },
+          { ...h.warranty, link: href("warranty", lang), linkLabel: h.warranty.link, ext: false },
+        ].map((card, i) => (
+          <article
+            class:list={[
+              "reveal spot lift relative flex flex-col overflow-hidden rounded-2xl border p-7 sm:p-8",
+              `reveal-d${i + 1}`,
+              i === 2 ? "spot-dark border-navy bg-navy text-white/80" : "border-line bg-white",
+            ]}
+          >
+            <span class:list={["inline-flex size-12 items-center justify-center rounded-xl", i === 2 ? "bg-white/10 text-cyan" : "bg-mist text-blue-700"]}>
+              <Icon name={trioIcons[i]} class="size-6" />
+            </span>
+            <p class:list={["eyebrow mt-6", i === 2 && "!text-cyan"]}>{card.eyebrow}</p>
+            <h2 class:list={["mt-2 text-[1.35rem] font-bold", i === 2 && "!text-white"]}>{card.title}</h2>
+            <p class="mt-3 flex-1 leading-relaxed">{card.body}</p>
+            <a
+              href={card.link}
+              target={card.ext ? "_blank" : undefined}
+              rel={card.ext ? "noopener" : undefined}
+              class:list={["mt-6 inline-flex items-center gap-1.5 font-semibold underline underline-offset-4", i === 2 ? "text-white hover:text-cyan" : "text-blue-700"]}
+            >
+              {card.linkLabel}<Icon name="arrow" class="size-4" />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- FAQ + ARTICLES -->
+  <section class="py-24 lg:py-28">
+    <div class="container-site grid gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+      <div>
+        <SectionHead eyebrow={x.faqTeaser.eyebrow} title={x.faqTeaser.title} />
+        <a href={href("faq", lang)} class="reveal link mt-6 inline-flex items-center gap-1.5 font-semibold">{x.faqTeaser.all}<Icon name="arrow" class="size-4" /></a>
+      </div>
+      <div class="reveal">
+        <FaqList lang={lang} items={faq.slice(0, 5)} openFirst />
       </div>
     </div>
+
+    {
+      articles.length > 0 && (
+        <div class="container-site mt-24">
+          <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHead eyebrow={x.articlesTeaser.eyebrow} title={x.articlesTeaser.title} />
+            <a href={href("articles", lang)} class="reveal btn btn-outline shrink-0">{x.articlesTeaser.all}<Icon name="arrow" class="size-4" /></a>
+          </div>
+          <ul class="mt-12 grid gap-5 md:grid-cols-3" role="list">
+            {articles.map((a, i) => (
+              <li class:list={["reveal", `reveal-d${i + 1}`]}>
+                <ArticleCard lang={lang} article={a.data} index={i} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
   </section>
 
-  <!-- Pickup / AC / Warranty -->
-  <section class="border-t border-line bg-paper py-20 lg:py-24">
-    <div class="container-site grid gap-5 lg:grid-cols-3">
-      <article class="flex flex-col rounded-md border border-line bg-white p-7">
-        <Icon name="truck" class="size-7 text-blue-700" />
-        <p class="eyebrow mt-5">{h.pickup.eyebrow}</p>
-        <h2 class="mt-2 text-[1.3rem] font-bold">{h.pickup.title}</h2>
-        <p class="mt-3 flex-1 leading-relaxed">{h.pickup.body}</p>
-        <a href={waLink(t.wa.pickup)} target="_blank" rel="noopener" class="link mt-5 inline-flex items-center gap-1.5 font-medium">
-          {t.cta.pickup}<Icon name="arrow" class="size-4" />
-        </a>
-      </article>
-      <article class="flex flex-col rounded-md border border-line bg-white p-7">
-        <Icon name="ac" class="size-7 text-blue-700" />
-        <p class="eyebrow mt-5">{h.ac.eyebrow}</p>
-        <h2 class="mt-2 text-[1.3rem] font-bold">{h.ac.title}</h2>
-        <p class="mt-3 flex-1 leading-relaxed">{h.ac.body}</p>
-        <a href={`${href("services", lang)}#ac`} class="link mt-5 inline-flex items-center gap-1.5 font-medium">
-          {t.common.readMore}<Icon name="arrow" class="size-4" />
-        </a>
-      </article>
-      <article class="flex flex-col rounded-md border border-navy bg-navy p-7 text-white">
-        <Icon name="shield" class="size-7 text-cyan" />
-        <p class="eyebrow mt-5 !text-cyan">{h.warranty.eyebrow}</p>
-        <h2 class="mt-2 text-[1.3rem] font-bold !text-white">{h.warranty.title}</h2>
-        <p class="mt-3 flex-1 leading-relaxed text-white/80">{h.warranty.body}</p>
-        <a href={href("warranty", lang)} class="mt-5 inline-flex items-center gap-1.5 font-medium text-white underline underline-offset-4 hover:text-cyan">
-          {h.warranty.link}<Icon name="arrow" class="size-4" />
-        </a>
-      </article>
-    </div>
-  </section>
-
-  <!-- Location -->
-  <section class="py-20 lg:py-24">
+  <!-- LOCATION -->
+  <section class="bg-paper py-24 lg:py-28">
     <div class="container-site">
       <SectionHead eyebrow={h.location.eyebrow} title={h.location.title} lead={h.location.body} />
-      <div class="mt-10">
+      <div class="reveal mt-12">
         <MapCard lang={lang} />
       </div>
     </div>

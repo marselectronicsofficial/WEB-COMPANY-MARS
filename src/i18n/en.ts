@@ -64,7 +64,7 @@ export const en: Dict = {
 
   footer: {
     about:
-      "An electronics repair company in Cilodong, Depok, serving individuals, businesses and institutions since 2011.",
+      "An electronics repair company in Cilodong, Depok. Trusted by customers since 2011 and now open to partnerships with companies and institutions.",
     company: "Company",
     services: "Services",
     contact: "Contact",
@@ -237,7 +237,7 @@ export const en: Dict = {
     workshop: {
       eyebrow: "Workshop",
       title: "Where every repair happens.",
-      body: "All inspections and repairs take place at our workshop in Cilodong. You are welcome to visit in person for a consultation.",
+      body: "Device inspections and repairs are carried out at our workshop in Cilodong. You are welcome to visit in person for a consultation.",
     },
   },
 
@@ -424,7 +424,7 @@ export const en: Dict = {
     method: "Service method",
     methods: { workshop: "Visit the workshop", pickup: "Pickup & delivery" },
     pickupAddress: "Pickup address",
-    pickupHint: "Pickup availability and any charges will be confirmed by our team.",
+    pickupHint: "Pickup availability and any charges will be confirmed with you on WhatsApp.",
     attachment: "Photo of the device or damage (optional)",
     attachmentHint: "JPG, PNG, WEBP or PDF, up to 5 MB.",
     consent: "I agree that Mars Electronics may use this information to follow up on my service request.",

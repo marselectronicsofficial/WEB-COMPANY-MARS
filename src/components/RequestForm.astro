@@ -173,6 +173,15 @@ const req = `<span class="font-normal text-muted">(${f.required})</span>`;
   const form = document.querySelector<HTMLFormElement>("[data-request-form]");
   if (form) {
     const categories = services.map((s) => s.slug);
+
+    // Prefill from links such as ?kategori=tv&kendala=Mati%20total (Quick Check, service pages).
+    const params = new URLSearchParams(window.location.search);
+    const preCat = params.get("kategori");
+    const preIssue = params.get("kendala");
+    const catSelect = form.querySelector<HTMLSelectElement>("#category");
+    const problemBox = form.querySelector<HTMLTextAreaElement>("#problem");
+    if (preCat && catSelect && categories.includes(preCat)) catSelect.value = preCat;
+    if (preIssue && problemBox && !problemBox.value) problemBox.value = `${preIssue.slice(0, 120)}. `;
     const started = form.querySelector<HTMLInputElement>("[data-started-at]");
     if (started) started.value = String(Date.now());
 

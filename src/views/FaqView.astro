@@ -1,0 +1,70 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site, waLink, type Lang } from "@/config/site";
+import { faq, type FaqItem } from "@/config/faq";
+import { useT } from "@/i18n";
+import { useX } from "@/i18n/extra";
+import { href } from "@/i18n/routes";
+import { graph, breadcrumbSchema } from "@/lib/schema";
+import PageHero from "@/components/PageHero.astro";
+import FaqList from "@/components/FaqList.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const x = useX(lang);
+const f = x.faqPage;
+const groups = Object.keys(f.groups) as FaqItem["group"][];
+const jsonLd = graph([
+  {
+    "@type": "FAQPage",
+    mainEntity: faq.map((it) => ({ "@type": "Question", name: it.q[lang], acceptedAnswer: { "@type": "Answer", text: it.a[lang] } })),
+  },
+  breadcrumbSchema([
+    { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
+    { name: x.nav.faq, url: new URL(href("faq", lang), site.url).href },
+  ]),
+]);
+---
+
+<BaseLayout lang={lang} page="faq" title={f.title} description={f.description} jsonLd={jsonLd}>
+  <PageHero lang={lang} title={f.heading} lead={f.lead} crumb={x.nav.faq}>
+    <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa mt-9"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+  </PageHero>
+
+  <section class="py-24">
+    <div class="container-site grid gap-12 lg:grid-cols-[15rem_1fr] lg:gap-16">
+      <nav aria-label={x.nav.faq} class="lg:sticky lg:top-28 lg:self-start">
+        <ul class="flex flex-wrap gap-2 lg:flex-col lg:gap-1" role="list">
+          {
+            groups.map((g) => (
+              <li>
+                <a href={`#faq-${g}`} class="block rounded-lg px-3.5 py-2.5 text-[0.93rem] font-medium text-ink ring-1 ring-line hover:bg-paper lg:ring-0">
+                  {f.groups[g]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="space-y-14">
+        {
+          groups.map((g) => (
+            <section id={`faq-${g}`} class="reveal scroll-mt-28" aria-labelledby={`faq-${g}-title`}>
+              <h2 id={`faq-${g}-title`} class="text-[1.6rem] font-extrabold">{f.groups[g]}</h2>
+              <div class="mt-6">
+                <FaqList lang={lang} items={faq.filter((it) => it.group === g)} />
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>

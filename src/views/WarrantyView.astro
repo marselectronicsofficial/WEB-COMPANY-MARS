@@ -25,10 +25,10 @@ const jsonLd = graph([
 <BaseLayout lang={lang} page="warranty" title={w.title} description={w.description} jsonLd={jsonLd}>
   <PageHero lang={lang} title={w.heading} lead={w.lead} crumb={t.nav.warranty} />
 
-  <section class="py-20 lg:py-24">
+  <section class="py-24 lg:py-28">
     <div class="container-site">
       <p class="eyebrow">{w.overview.eyebrow}</p>
-      <dl class="mt-6 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-3">
+      <dl class="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
         {
           w.overview.items.map((item, i) => (
             <div class:list={["p-7", i === 0 ? "bg-navy text-white" : "bg-white"]}>
@@ -45,13 +45,13 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="border-t border-line bg-paper py-20 lg:py-24">
+  <section class="border-t border-line bg-paper py-24 lg:py-28">
     <div class="container-site">
       <SectionHead title={w.process.eyebrow} />
       <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">
         {
           w.process.steps.map((step, i) => (
-            <li class="rounded-md border border-line bg-white p-6">
+            <li class="rounded-2xl border border-line bg-white p-6">
               <span class="font-mono text-[0.8rem] text-blue-700">{String(i + 1).padStart(2, "0")}</span>
               <h3 class="mt-3 text-[1.1rem] font-bold">{step.title}</h3>
               <p class="mt-2 text-[0.95rem] leading-relaxed">{step.text}</p>
@@ -63,10 +63,10 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="py-20 lg:py-24">
+  <section class="py-24 lg:py-28">
     <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
       <SectionHead eyebrow={w.terms.eyebrow} title={w.terms.title} lead={w.terms.intro} />
-      <ol class="divide-y divide-line rounded-md border border-line" role="list">
+      <ol class="divide-y divide-line rounded-2xl border border-line bg-white" role="list">
         {
           w.terms.items.map((term, i) => (
             <li class="flex gap-4 p-5">

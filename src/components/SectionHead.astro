@@ -6,15 +6,23 @@ interface Props {
   tone?: "light" | "dark";
   level?: "h2" | "h3";
   id?: string;
+  center?: boolean;
 }
-const { eyebrow, title, lead, tone = "light", level = "h2", id } = Astro.props;
+const { eyebrow, title, lead, tone = "light", level = "h2", id, center = false } = Astro.props;
 const Tag = level;
 ---
 
-<div class="max-w-2xl">
-  {eyebrow && <p class:list={["eyebrow", tone === "dark" && "!text-cyan"]}>{eyebrow}</p>}
-  <Tag id={id} class:list={["mt-3 text-[1.85rem] font-bold sm:text-[2.25rem]", tone === "dark" && "!text-white"]}>
+<div class:list={["reveal max-w-2xl", center && "mx-auto text-center"]}>
+  {
+    eyebrow && (
+      <p class:list={["eyebrow inline-flex items-center gap-2", tone === "dark" && "!text-cyan"]}>
+        <span class:list={["h-px w-6", tone === "dark" ? "bg-cyan" : "bg-blue"]} aria-hidden="true" />
+        {eyebrow}
+      </p>
+    )
+  }
+  <Tag id={id} class:list={["mt-3 text-[1.95rem] font-extrabold sm:text-[2.5rem]", tone === "dark" && "!text-white"]}>
     {title}
   </Tag>
-  {lead && <p class:list={["mt-4 text-[1.05rem] leading-relaxed", tone === "dark" ? "text-white/75" : "text-body"]}>{lead}</p>}
+  {lead && <p class:list={["mt-4 text-[1.05rem] leading-relaxed", tone === "dark" ? "text-white/70" : "text-body"]}>{lead}</p>}
 </div>

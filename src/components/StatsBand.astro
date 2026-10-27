@@ -1,0 +1,33 @@
+---
+import type { Lang } from "@/config/site";
+import { useX } from "@/i18n/extra";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const x = useX(lang);
+const fmt = (v: number, d = 0) =>
+  v.toLocaleString(lang === "en" ? "en-US" : "id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+---
+
+<section aria-label={x.stats.eyebrow} class="relative border-b border-line bg-white">
+  <div class="container-site">
+    <dl class="grid grid-cols-2 divide-line lg:grid-cols-4 lg:divide-x">
+      {
+        x.stats.items.map((s, i) => (
+          <div class:list={["reveal flex flex-col py-8 sm:py-10 lg:px-8 lg:first:pl-0", `reveal-d${i + 1}`, i < 2 && "border-b border-line lg:border-b-0"]}>
+            <dt class="order-2 mt-2 text-[0.95rem] font-semibold text-ink">{s.label}</dt>
+            <dd class="order-1 font-heading text-[2.6rem] font-extrabold leading-none tracking-tight text-navy sm:text-[3.2rem]">
+              <span data-count={s.value} data-decimals={"decimals" in s ? s.decimals : 0}>
+                {fmt(s.value, "decimals" in s ? s.decimals : 0)}
+              </span>
+              <span class="text-blue">{s.suffix}</span>
+            </dd>
+            <dd class="order-3 mt-1 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-muted">{s.note}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

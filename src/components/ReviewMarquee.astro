@@ -1,0 +1,54 @@
+---
+import { site, type Lang } from "@/config/site";
+import { reviews } from "@/config/track-record";
+import { useT } from "@/i18n";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const rating = site.googleReviews.rating.toLocaleString(lang === "id" ? "id-ID" : "en-US", { minimumFractionDigits: 1 });
+const rowA = reviews.slice(0, 3);
+const rowB = reviews.slice(3);
+const rows = [rowA, rowB.length ? rowB : rowA];
+---
+
+<div class="grid gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-center">
+  <div class="reveal">
+    <p class="font-heading text-[4.5rem] font-extrabold leading-none text-white">{rating}</p>
+    <div class="mt-3 flex gap-1 text-orange" aria-hidden="true">
+      {Array.from({ length: 5 }).map(() => <Icon name="star" class="size-5 fill-current" />)}
+    </div>
+    <p class="mt-3 font-medium text-white">{t.common.reviewsLabel(rating, site.googleReviews.count)}</p>
+    <p class="mt-3 text-[0.85rem] leading-relaxed text-white/55">{t.home.reviews.note}</p>
+    <a href={site.social.googleMaps} target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-1.5 text-[0.92rem] font-medium text-cyan underline underline-offset-4 hover:text-white">
+      {t.home.reviews.seeAll}<Icon name="arrow" class="size-4" />
+    </a>
+  </div>
+
+  <div class="min-w-0 space-y-4">
+    {
+      rows.map((row, r) => (
+        <div class:list={["marquee", r === 1 && "marquee-reverse"]}>
+          {[0, 1].map((copy) => (
+            <ul class="marquee-track [--gap:1rem] [--speed:55s]" role="list" aria-hidden={copy === 1 ? "true" : undefined}>
+              {row.map((rv) => (
+                <li class="glass w-[19rem] shrink-0 rounded-2xl p-5 sm:w-[22rem]">
+                  <span class="font-heading text-[2rem] leading-none text-cyan/70" aria-hidden="true">&ldquo;</span>
+                  <blockquote class="-mt-2 text-[0.95rem] leading-relaxed text-white/85">{lang === "en" ? rv.translation : rv.quote}</blockquote>
+                  <p class="mt-4 flex items-center gap-2.5 text-[0.82rem]">
+                    <span class="inline-flex size-7 items-center justify-center rounded-full bg-white/10 font-semibold text-white">{rv.author.charAt(0).toUpperCase()}</span>
+                    <span class="font-semibold text-white">{rv.author}</span>
+                    <span class="text-white/45">Google Maps</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

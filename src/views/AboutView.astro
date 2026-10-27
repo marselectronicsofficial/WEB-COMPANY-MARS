@@ -38,7 +38,7 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
 <BaseLayout lang={lang} page="about" title={a.title} description={a.description} jsonLd={jsonLd}>
   <PageHero lang={lang} title={a.heading} lead={a.lead} crumb={t.nav.about} />
 
-  <section class="py-20 lg:py-24">
+  <section class="py-24 lg:py-28">
     <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
       <div>
         <p class="eyebrow">{a.overview.eyebrow}</p>
@@ -51,7 +51,7 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
     </div>
   </section>
 
-  <section class="border-t border-line bg-paper py-20 lg:py-24">
+  <section class="border-t border-line bg-paper py-24 lg:py-28">
     <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
       <SectionHead eyebrow={a.story.eyebrow} title={a.story.title} />
       <div class="prose-site text-[1.05rem] leading-relaxed">
@@ -66,17 +66,17 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
     </div>
   </section>
 
-  <section class="py-20 lg:py-24" aria-label={a.owner.eyebrow}>
+  <section class="py-24 lg:py-28" aria-label={a.owner.eyebrow}>
     <div class="container-site">
       <OwnerProfile lang={lang} />
     </div>
   </section>
 
-  <section class="border-t border-line bg-paper py-20 lg:py-24">
+  <section class="border-t border-line bg-paper py-24 lg:py-28">
     <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
       <SectionHead eyebrow={a.legal.eyebrow} title={a.legal.title} />
       <div>
-        <dl class="divide-y divide-line overflow-hidden rounded-md border border-line bg-white">
+        <dl class="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
           {
             legalRows.map((r) => (
               <div class="grid gap-1 px-5 py-4 sm:grid-cols-[12rem_1fr] sm:gap-4">
@@ -91,13 +91,13 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
     </div>
   </section>
 
-  <section class="py-20 lg:py-24">
+  <section class="py-24 lg:py-28">
     <div class="container-site">
       <SectionHead eyebrow={a.values.eyebrow} title={a.values.title} />
       <ul class="mt-10 grid gap-5 md:grid-cols-3" role="list">
         {
           a.values.items.map((v, i) => (
-            <li class="rounded-md border border-line p-7">
+            <li class="spot lift rounded-2xl border border-line p-7">
               <span class={`block h-1 w-10 ${valueColors[i]}`} aria-hidden="true" />
               <h3 class="mt-5 text-[1.3rem] font-bold">{v.title}</h3>
               <p class="mt-2 leading-relaxed">{v.text}</p>
@@ -108,7 +108,7 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
     </div>
   </section>
 
-  <section class="border-t border-line bg-paper py-20 lg:py-24">
+  <section class="border-t border-line bg-paper py-24 lg:py-28">
     <div class="container-site">
       <SectionHead eyebrow={a.workshop.eyebrow} title={a.workshop.title} lead={a.workshop.body} />
       <div class="mt-10">

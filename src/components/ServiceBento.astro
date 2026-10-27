@@ -1,0 +1,124 @@
+---
+import { waLink, type Lang } from "@/config/site";
+import { services } from "@/config/services";
+import { serviceDetails } from "@/config/service-details";
+import { useX } from "@/i18n/extra";
+import { serviceHref } from "@/i18n/routes";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const x = useX(lang);
+
+// Bento layout: featured tiles span wider on large screens.
+const span: Record<string, string> = {
+  tv: "lg:col-span-2 lg:row-span-2",
+  ac: "lg:col-span-2",
+  smartphone: "lg:col-span-2",
+  "laptop-komputer": "lg:col-span-2",
+  "rumah-tangga": "lg:col-span-2",
+  "perangkat-kantor": "lg:col-span-2",
+  lainnya: "sm:col-span-2 lg:col-span-4",
+};
+const order = ["tv", "laptop-komputer", "smartphone", "ac", "rumah-tangga", "perangkat-kantor", "lainnya"];
+const list = order.map((slug) => services.find((s) => s.slug === slug)!).filter(Boolean);
+---
+
+<ul class="grid gap-4 sm:grid-cols-2 lg:auto-rows-[minmax(12.5rem,auto)] lg:grid-cols-6" role="list">
+  {
+    list.map((s, i) => {
+      const featured = s.slug === "tv";
+      const detail = serviceDetails.find((d) => d.slug === s.slug);
+      const symptoms = detail?.symptoms.slice(0, featured ? 5 : 3) ?? [];
+      return (
+        <li class:list={["reveal", `reveal-d${(i % 4) + 1}`, span[s.slug]]}>
+          <article
+            class:list={[
+              "spot lift group relative flex h-full flex-col overflow-hidden rounded-2xl border p-6 sm:p-7",
+              featured ? "spot-dark border-white/10 bg-navy-950 text-white/75" : "border-line bg-white",
+            ]}
+          >
+            {featured && (
+              <svg class="pointer-events-none absolute bottom-6 right-6 hidden h-48 w-64 lg:block xl:h-56 xl:w-72" viewBox="0 0 320 240" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="tv-screen" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#1a74c2" stop-opacity="0.55" />
+                    <stop offset="1" stop-color="#04abf9" stop-opacity="0.08" />
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(255,255,255,0.12)" stroke-width="1.5"><path d="M0 60 H70 M0 110 H70 M0 160 H70" /></g>
+                <g stroke="#04abf9" stroke-width="2" stroke-linecap="round">
+                  <path class="trace-flow" d="M0 60 H70" /><path class="trace-flow d1" d="M0 110 H70" /><path class="trace-flow d2" d="M0 160 H70" />
+                </g>
+                <rect x="70" y="30" width="230" height="150" rx="12" fill="#0f1040" stroke="rgba(4,171,249,0.55)" stroke-width="1.5" />
+                <rect x="82" y="42" width="206" height="126" rx="6" fill="url(#tv-screen)" />
+                <path d="M96 140 l30 -36 l24 22 l34 -44 l40 58" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="248" cy="70" r="10" fill="rgba(255,255,255,0.25)" />
+                <path d="M160 180 v22 M130 206 h60" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="round" />
+                <circle cx="280" cy="172" r="3" fill="#3cb34b" class="led" />
+              </svg>
+            )}
+            <div class="flex items-start justify-between gap-4">
+              <span
+                class:list={[
+                  "inline-flex size-12 items-center justify-center rounded-xl",
+                  featured ? "bg-white/[0.08] text-cyan ring-1 ring-white/15" : "bg-mist text-blue-700",
+                ]}
+              >
+                <Icon name={s.icon} class="size-6" />
+              </span>
+              <span
+                class:list={[
+                  "rounded-full px-2.5 py-1 font-mono text-[0.66rem] uppercase tracking-[0.1em]",
+                  s.periodic
+                    ? "bg-green/12 text-green-700"
+                    : featured
+                      ? "bg-white/[0.07] text-white/60"
+                      : "bg-paper text-muted",
+                ]}
+              >
+                {s.periodic ? x.serviceDetail.periodicBadge : x.serviceDetail.repairBadge}
+              </span>
+            </div>
+            <h3 class:list={["mt-6 font-bold", featured ? "text-[1.7rem] !text-white sm:text-[2rem]" : "text-[1.2rem]"]}>{s.name[lang]}</h3>
+            <p class:list={["mt-2 leading-relaxed", featured ? "max-w-md text-[1rem]" : "text-[0.94rem]"]}>{s.summary[lang]}</p>
+            {symptoms.length > 0 && (
+              <ul class="mt-5 flex flex-wrap gap-1.5" role="list">
+                {symptoms.map((sym) => (
+                  <li
+                    class:list={[
+                      "rounded-md px-2.5 py-1 text-[0.78rem]",
+                      featured ? "bg-white/[0.06] text-white/80 ring-1 ring-white/10" : "bg-paper text-body",
+                    ]}
+                  >
+                    {sym.label[lang]}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div class="mt-auto flex items-center gap-4 pt-6">
+              <a
+                href={serviceHref(s.slug, lang)}
+                class:list={[
+                  "inline-flex items-center gap-1.5 text-[0.92rem] font-semibold after:absolute after:inset-0",
+                  featured ? "text-cyan" : "text-blue-700",
+                ]}
+              >
+                {x.bento.detail}
+                <span class="sr-only">: {s.name[lang]}</span>
+                <Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" />
+              </a>
+              {s.slug === "lainnya" && (
+                <a href={waLink(`${s.name[lang]}: `)} target="_blank" rel="noopener" class="relative z-10 text-[0.88rem] font-medium text-green-700 underline underline-offset-4">
+                  {x.bento.consult}
+                </a>
+              )}
+            </div>
+          </article>
+        </li>
+      );
+    })
+  }
+</ul>

@@ -1,0 +1,125 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site, type Lang } from "@/config/site";
+import { services } from "@/config/services";
+import { useT } from "@/i18n";
+import { useX } from "@/i18n/extra";
+import { href, articleHref, serviceHref, type AltPaths } from "@/i18n/routes";
+import { graph, breadcrumbSchema } from "@/lib/schema";
+import PageHero from "@/components/PageHero.astro";
+import ArticleCard from "@/components/ArticleCard.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<"articles">;
+}
+const { lang, entry } = Astro.props;
+const t = useT(lang);
+const x = useX(lang);
+const a = x.articlesPage;
+const { Content } = await render(entry);
+const d = entry.data;
+
+const all = await getCollection("articles");
+const sibling = all.find((e) => e.data.translationKey === d.translationKey && e.data.lang !== lang);
+const alt: AltPaths =
+  lang === "id"
+    ? { id: articleHref(d.slug, "id"), en: sibling ? articleHref(sibling.data.slug, "en") : href("articles", "en") }
+    : { en: articleHref(d.slug, "en"), id: sibling ? articleHref(sibling.data.slug, "id") : href("articles", "id") };
+const more = all
+  .filter((e) => e.data.lang === lang && e.data.slug !== d.slug)
+  .sort((p, q) => q.data.publishedAt.getTime() - p.data.publishedAt.getTime())
+  .slice(0, 3);
+const svc = services.find((s) => s.slug === d.service);
+const date = d.publishedAt.toLocaleDateString(lang === "en" ? "en-GB" : "id-ID", { day: "numeric", month: "long", year: "numeric" });
+const url = new URL(articleHref(d.slug, lang), site.url).href;
+
+const jsonLd = graph([
+  {
+    "@type": "Article",
+    headline: d.title,
+    description: d.description,
+    inLanguage: lang,
+    datePublished: d.publishedAt.toISOString().slice(0, 10),
+    mainEntityOfPage: url,
+    author: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.brand },
+    publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.brand },
+    image: `${site.url}/og-default.png`,
+  },
+  breadcrumbSchema([
+    { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
+    { name: x.nav.articles, url: new URL(href("articles", lang), site.url).href },
+    { name: d.title, url },
+  ]),
+]);
+---
+
+<BaseLayout lang={lang} page="articles" alt={alt} title={`${d.title} | ${site.brand}`} description={d.description} jsonLd={jsonLd} ogType="article">
+  <PageHero lang={lang} title={d.title} lead={d.description} crumb={d.category} parent={{ label: x.nav.articles, href: href("articles", lang) }}>
+    <p class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-white/60">
+      <span>{a.published} <time datetime={d.publishedAt.toISOString().slice(0, 10)}>{date}</time></span>
+      <span>{x.articlesTeaser.minutes(d.readingMinutes)}</span>
+      <span>{site.brand}</span>
+    </p>
+  </PageHero>
+
+  <section class="py-20">
+    <div class="container-site grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
+      <article class="article-body max-w-[44rem]">
+        <Content />
+      </article>
+      <aside class="space-y-5 lg:sticky lg:top-28 lg:self-start">
+        {
+          svc && (
+            <a href={serviceHref(svc.slug, lang)} class="spot lift group block rounded-2xl border border-line bg-white p-6">
+              <span class="inline-flex size-11 items-center justify-center rounded-xl bg-mist text-blue-700"><Icon name={svc.icon} class="size-5" /></span>
+              <p class="mt-4 font-bold text-ink">{svc.name[lang]}</p>
+              <p class="mt-1 text-[0.88rem] text-muted">{svc.periodic ? x.serviceDetail.periodicBadge : x.serviceDetail.repairBadge}</p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-blue-700">
+                {x.bento.detail}<Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </a>
+          )
+        }
+        <a href={href("diagnose", lang)} class="spot spot-dark group block overflow-hidden rounded-2xl bg-navy-950 p-6 text-white/70">
+          <Icon name="search" class="size-6 text-cyan" />
+          <p class="mt-4 font-bold text-white">{x.nav.diagnose}</p>
+          <p class="mt-1 text-[0.88rem]">{x.nav.diagnoseDesc}</p>
+        </a>
+        {
+          sibling && (
+            <a href={alt[lang === "id" ? "en" : "id"]} hreflang={lang === "id" ? "en" : "id"} class="inline-flex items-center gap-2 text-[0.9rem] font-medium text-blue-700 underline underline-offset-4">
+              <Icon name="globe" class="size-4" />
+              {a.otherLang}
+            </a>
+          )
+        }
+      </aside>
+    </div>
+  </section>
+
+  {
+    more.length > 0 && (
+      <section class="border-t border-line bg-paper py-20">
+        <div class="container-site">
+          <div class="flex items-end justify-between gap-6">
+            <h2 class="text-[1.8rem] font-extrabold">{x.articlesTeaser.title}</h2>
+            <a href={href("articles", lang)} class="link hidden font-semibold sm:inline-flex">{a.back}</a>
+          </div>
+          <ul class="mt-10 grid gap-5 md:grid-cols-3" role="list">
+            {more.map((e, i) => (
+              <li class="reveal">
+                <ArticleCard lang={lang} article={e.data} index={i + 1} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand lang={lang} title={a.ctaTitle} body={a.ctaBody} />
+</BaseLayout>

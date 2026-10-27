@@ -8,23 +8,52 @@ interface Props {
   title: string;
   lead: string;
   crumb: string;
+  /** Optional middle breadcrumb, e.g. Services > TV */
+  parent?: { label: string; href: string };
+  eyebrow?: string;
 }
-const { lang, title, lead, crumb } = Astro.props;
+const { lang, title, lead, crumb, parent, eyebrow } = Astro.props;
 const t = useT(lang);
 ---
 
-<section class="bg-grid-dark text-white">
-  <div class="container-site pb-14 pt-10 sm:pb-20 sm:pt-14">
-    <nav aria-label="Breadcrumb">
-      <ol class="flex flex-wrap items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-white/60">
+<section class="glow-field relative overflow-hidden text-white">
+  <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <!-- Decorative traces -->
+  <svg class="pointer-events-none absolute -right-10 top-0 hidden h-full w-[38rem] opacity-60 md:block" viewBox="0 0 600 400" fill="none" aria-hidden="true">
+    <g stroke="rgba(255,255,255,0.12)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M600 60 H420 V140 H300" /><path d="M600 120 H470 V220 H360" /><path d="M600 260 H500 V320 H380" /><path d="M600 340 H440 V380" />
+    </g>
+    <g stroke="#04abf9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path class="trace-flow" d="M600 60 H420 V140 H300" /><path class="trace-flow d1" d="M600 120 H470 V220 H360" />
+      <path class="trace-flow d2" d="M600 260 H500 V320 H380" /><path class="trace-flow d3" d="M600 340 H440 V380" />
+    </g>
+    <g fill="#0c0c2e" stroke="#04abf9" stroke-width="1.6">
+      <circle cx="300" cy="140" r="5" /><circle cx="360" cy="220" r="5" /><circle cx="380" cy="320" r="5" /><circle cx="440" cy="380" r="5" />
+    </g>
+  </svg>
+
+  <div class="container-site relative pb-16 pt-12 sm:pb-24 sm:pt-16">
+    <nav aria-label="Breadcrumb" class="reveal">
+      <ol class="flex flex-wrap items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-white/55">
         <li><a class="hover:text-white" href={href("home", lang)}>{t.common.breadcrumbHome}</a></li>
+        {
+          parent && (
+            <>
+              <li aria-hidden="true">/</li>
+              <li><a class="hover:text-white" href={parent.href}>{parent.label}</a></li>
+            </>
+          )
+        }
         <li aria-hidden="true">/</li>
-        <li aria-current="page" class="text-white">{crumb}</li>
+        <li aria-current="page" class="text-cyan">{crumb}</li>
       </ol>
     </nav>
-    <h1 class="mt-6 max-w-3xl text-[2.25rem] font-bold !text-white sm:text-[3rem]">{title}</h1>
-    <p class="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-white/80">{lead}</p>
-    <div class="brand-rule mt-8" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <slot />
+    {eyebrow && <p class="reveal mt-6 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-cyan">{eyebrow}</p>}
+    <h1 class="reveal reveal-d1 mt-5 max-w-3xl text-[2.35rem] font-extrabold !text-white sm:text-[3.25rem] lg:text-[3.6rem]">{title}</h1>
+    <p class="reveal reveal-d2 mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-white/75">{lead}</p>
+    <div class="brand-rule reveal reveal-d3 mt-8" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="reveal reveal-d3">
+      <slot />
+    </div>
   </div>
 </section>

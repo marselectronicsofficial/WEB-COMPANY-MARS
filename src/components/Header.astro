@@ -1,76 +1,152 @@
 ---
 import { site, waLink, type Lang } from "@/config/site";
+import { services } from "@/config/services";
 import { useT } from "@/i18n";
-import { href, navOrder, type PageKey } from "@/i18n/routes";
+import { useX } from "@/i18n/extra";
+import { href, serviceHref, mainNav, helpNav, type PageKey, type AltPaths } from "@/i18n/routes";
 import Logo from "./Logo.astro";
-import Icon from "./Icon.astro";
+import Icon, { type IconName } from "./Icon.astro";
 
 interface Props {
   lang: Lang;
   page: PageKey | null;
+  alt: AltPaths;
 }
-const { lang, page } = Astro.props;
+const { lang, page, alt } = Astro.props;
 const t = useT(lang);
+const x = useX(lang);
 const other: Lang = lang === "id" ? "en" : "id";
-const switchHref = href(page ?? "home", other);
-const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.close.replace(":", "."));
+const switchHref = alt[other];
+
+const label = (k: PageKey): string =>
+  k in t.nav ? t.nav[k as keyof typeof t.nav] : x.nav[k as keyof typeof x.nav];
+
+const helpItems: { key: PageKey; icon: IconName; desc: string }[] = [
+  { key: "diagnose", icon: "search", desc: x.nav.diagnoseDesc },
+  { key: "status", icon: "clock", desc: x.nav.statusDesc },
+  { key: "warranty", icon: "shield", desc: x.nav.warrantyDesc },
+  { key: "faq", icon: "doc", desc: x.nav.faqDesc },
+];
+const isHelp = page !== null && helpNav.includes(page);
+const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transition-colors";
 ---
 
-<aside class="hidden bg-navy-900 text-[0.8rem] text-white/80 md:block" aria-label={lang === "id" ? "Info kontak" : "Contact info"}>
-  <div class="container-site flex h-9 items-center justify-between gap-6">
-    <div class="flex items-center gap-6">
-      <span class="inline-flex items-center gap-1.5"><Icon name="clock" class="size-3.5" />{t.common.hours}: {hours}</span>
-      <span class="inline-flex items-center gap-1.5"><Icon name="pin" class="size-3.5" />Cilodong, Depok</span>
-    </div>
-    <div class="flex items-center gap-6">
-      <a class="inline-flex items-center gap-1.5 hover:text-white" href={`mailto:${site.contact.email}`}>
-        <Icon name="mail" class="size-3.5" />{site.contact.email}
-      </a>
+<header
+  data-header
+  class="group/header sticky top-0 z-40 border-b border-white/10 bg-navy-950/95 text-white backdrop-blur-xl transition-[background-color,box-shadow] duration-300 data-[scrolled]:bg-navy-950/95 data-[scrolled]:shadow-[0_10px_30px_-18px_rgba(0,0,0,0.7)]"
+>
+  <div class="container-site flex h-[4.5rem] items-center justify-between gap-4">
+    <Logo href={href("home", lang)} variant="light" label={`${site.brand}, ${t.nav.home}`} />
+
+    <nav aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} class="hidden lg:block">
+      <ul class="flex items-center gap-0.5">
+        {
+          mainNav.map((key) =>
+            key === "services" ? (
+              <li class="relative" data-dropdown>
+                <button
+                  type="button"
+                  data-dropdown-btn
+                  aria-expanded="false"
+                  aria-controls="dd-services"
+                  class:list={[navLink, "inline-flex items-center gap-1", page === "services" ? "text-white" : "text-white/75 hover:text-white"]}
+                >
+                  {t.nav.services}
+                  <svg class="size-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <div id="dd-services" data-dropdown-panel class="absolute left-1/2 top-full hidden w-[40rem] -translate-x-1/2 pt-3">
+                  <div class="overflow-hidden rounded-xl border border-white/10 bg-navy-900/98 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
+                    <ul class="grid grid-cols-2 gap-1">
+                      {services.map((s) => (
+                        <li>
+                          <a href={serviceHref(s.slug, lang)} class="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-white/[0.06]">
+                            <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-white/[0.07] text-cyan">
+                              <Icon name={s.icon} class="size-[1.15rem]" />
+                            </span>
+                            <span>
+                              <span class="block text-[0.9rem] font-semibold text-white">{s.name[lang]}</span>
+                              <span class="mt-0.5 block text-[0.78rem] leading-snug text-white/55">
+                                {s.periodic ? x.serviceDetail.periodicBadge : x.serviceDetail.repairBadge}
+                              </span>
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <a href={href("services", lang)} class="mt-2 flex items-center justify-between rounded-lg bg-white/[0.05] px-4 py-3 text-[0.88rem] font-medium text-white hover:bg-white/[0.09]">
+                      {x.nav.allServices}
+                      <Icon name="arrow" class="size-4 text-cyan" />
+                    </a>
+                  </div>
+                </div>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href={href(key, lang)}
+                  aria-current={page === key ? "page" : undefined}
+                  class:list={[navLink, page === key ? "text-white" : "text-white/75 hover:text-white"]}
+                >
+                  {label(key)}
+                  {page === key && <span class="absolute inset-x-3 -bottom-[1.15rem] h-[2px] bg-cyan" aria-hidden="true" />}
+                </a>
+              </li>
+            ),
+          )
+        }
+        <li class="relative" data-dropdown>
+          <button
+            type="button"
+            data-dropdown-btn
+            aria-expanded="false"
+            aria-controls="dd-help"
+            class:list={[navLink, "inline-flex items-center gap-1", isHelp ? "text-white" : "text-white/75 hover:text-white"]}
+          >
+            {x.nav.help}
+            <svg class="size-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div id="dd-help" data-dropdown-panel class="absolute right-0 top-full hidden w-[22rem] pt-3">
+            <div class="rounded-xl border border-white/10 bg-navy-900/98 p-2 shadow-2xl shadow-black/40 backdrop-blur-xl">
+              <p class="px-3 pb-1 pt-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-white/45">{x.nav.helpLead}</p>
+              <ul>
+                {
+                  helpItems.map((h) => (
+                    <li>
+                      <a href={href(h.key, lang)} class="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-white/[0.06]">
+                        <Icon name={h.icon} class="mt-0.5 size-[1.15rem] shrink-0 text-cyan" />
+                        <span>
+                          <span class="block text-[0.9rem] font-semibold text-white">{label(h.key)}</span>
+                          <span class="block text-[0.78rem] text-white/55">{h.desc}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
       <a
-        class="inline-flex items-center gap-1.5 font-medium text-white hover:text-cyan"
+        class="hidden items-center gap-1.5 rounded-md px-2.5 py-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-white/70 hover:text-white md:inline-flex"
         href={switchHref}
         hreflang={other}
         lang={other}
         aria-label={t.switchLangLabel}
       >
-        <Icon name="globe" class="size-3.5" />{t.switchLang}
+        <Icon name="globe" class="size-4" />{other.toUpperCase()}
       </a>
-    </div>
-  </div>
-</aside>
-
-<header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-  <div class="container-site flex h-[4.25rem] items-center justify-between gap-6">
-    <Logo href={href("home", lang)} label={`${site.brand}, ${t.nav.home}`} />
-
-    <nav aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} class="hidden lg:block">
-      <ul class="flex items-center gap-1">
-        {
-          navOrder.slice(1).map((key) => (
-            <li>
-              <a
-                href={href(key, lang)}
-                aria-current={page === key ? "page" : undefined}
-                class:list={[
-                  "relative rounded px-3 py-2 text-[0.93rem] font-medium transition-colors",
-                  page === key ? "text-navy" : "text-body hover:text-blue-700",
-                  page === key &&
-                    "after:absolute after:inset-x-3 after:-bottom-[0.9rem] after:h-[3px] after:bg-blue",
-                ]}
-              >
-                {t.nav[key]}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <div class="flex items-center gap-2">
-      <a href={href("request", lang)} class="btn btn-primary hidden !min-h-10 !py-2 sm:inline-flex">{t.cta.request}</a>
+      <a href={href("request", lang)} class="btn btn-glow hidden !min-h-10 !py-2 text-[0.9rem] sm:inline-flex">{t.cta.request}</a>
       <button
         type="button"
-        class="inline-flex size-11 items-center justify-center rounded-md border border-line text-ink lg:hidden"
+        class="inline-flex size-11 items-center justify-center rounded-md border border-white/15 text-white lg:hidden"
         aria-controls="mobile-nav"
         aria-expanded="false"
         data-nav-toggle
@@ -78,62 +154,48 @@ const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.
         data-label-close={t.closeMenu}
         aria-label={t.menu}
       >
-        <Icon name="menu" class="size-6" />
+        <span data-icon-open><Icon name="menu" class="size-6" /></span>
+        <span data-icon-close class="hidden"><Icon name="close" class="size-6" /></span>
       </button>
     </div>
   </div>
 
-  <div id="mobile-nav" class="hidden max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-line bg-white lg:hidden" data-nav-panel>
-    <nav aria-label={lang === "id" ? "Navigasi seluler" : "Mobile navigation"} class="container-site py-3">
-      <ul class="divide-y divide-line">
+  <div id="mobile-nav" class="hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-white/10 bg-navy-950 lg:hidden" data-nav-panel>
+    <nav aria-label={lang === "id" ? "Navigasi seluler" : "Mobile navigation"} class="container-site py-4">
+      <ul class="divide-y divide-white/10">
         {
-          navOrder.map((key) => (
+          (["home", ...mainNav] as PageKey[]).map((key) => (
             <li>
               <a
                 href={href(key, lang)}
                 aria-current={page === key ? "page" : undefined}
-                class:list={[
-                  "flex items-center justify-between py-3.5 text-[1.05rem] font-medium",
-                  page === key ? "text-blue-700" : "text-ink",
-                ]}
+                class:list={["flex items-center justify-between py-3.5 text-[1.05rem] font-medium", page === key ? "text-cyan" : "text-white"]}
               >
-                {t.nav[key]}
-                <Icon name="arrow" class="size-4 text-muted" />
+                {label(key)}
+                <Icon name="arrow" class="size-4 text-white/40" />
               </a>
             </li>
           ))
         }
       </ul>
-      <div class="mt-4 grid gap-2 pb-2">
-        <a href={href("request", lang)} class="btn btn-primary">{t.cta.request}</a>
-        <a href={waLink(t.wa.general)} class="btn btn-wa" rel="noopener" target="_blank">
-          <Icon name="whatsapp" />{t.cta.whatsapp}
-        </a>
-        <a href={switchHref} hreflang={other} lang={other} class="btn btn-outline" aria-label={t.switchLangLabel}>
-          <Icon name="globe" />{t.switchLang}
-        </a>
+      <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-white/45">{x.nav.help}</p>
+      <ul class="mt-3 grid grid-cols-2 gap-2">
+        {
+          helpItems.map((h) => (
+            <li>
+              <a href={href(h.key, lang)} class="flex h-full items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.04] p-3 text-[0.9rem] text-white">
+                <Icon name={h.icon} class="size-4 shrink-0 text-cyan" />
+                {label(h.key)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-6 grid gap-2 pb-4">
+        <a href={href("request", lang)} class="btn btn-glow">{t.cta.request}</a>
+        <a href={waLink(t.wa.general)} class="btn btn-wa" rel="noopener" target="_blank"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+        <a href={switchHref} hreflang={other} lang={other} class="btn btn-on-dark" aria-label={t.switchLangLabel}><Icon name="globe" />{t.switchLang}</a>
       </div>
     </nav>
   </div>
 </header>
-
-<script>
-  const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
-  const panel = document.querySelector<HTMLElement>("[data-nav-panel]");
-  if (toggle && panel) {
-    const setOpen = (open: boolean) => {
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? "");
-      panel.classList.toggle("hidden", !open);
-      document.documentElement.classList.toggle("overflow-hidden", open);
-    };
-    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-    window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && setOpen(false));
-  }
-</script>

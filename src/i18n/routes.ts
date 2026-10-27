@@ -8,7 +8,11 @@ export type PageKey =
   | "portfolio"
   | "warranty"
   | "contact"
-  | "request";
+  | "request"
+  | "diagnose"
+  | "status"
+  | "faq"
+  | "articles";
 
 const paths: Record<PageKey, Record<Lang, string>> = {
   home: { id: "/", en: "/en/" },
@@ -19,6 +23,10 @@ const paths: Record<PageKey, Record<Lang, string>> = {
   warranty: { id: "/garansi/", en: "/en/warranty/" },
   contact: { id: "/kontak/", en: "/en/contact/" },
   request: { id: "/permintaan-servis/", en: "/en/request-service/" },
+  diagnose: { id: "/diagnosa/", en: "/en/quick-check/" },
+  status: { id: "/cek-status/", en: "/en/check-status/" },
+  faq: { id: "/faq/", en: "/en/faq/" },
+  articles: { id: "/artikel/", en: "/en/articles/" },
 };
 
 export const pageKeys = Object.keys(paths) as PageKey[];
@@ -27,12 +35,20 @@ export function href(page: PageKey, lang: Lang): string {
   return paths[page][lang];
 }
 
-export const navOrder: PageKey[] = [
-  "home",
-  "about",
-  "services",
-  "corporate",
-  "portfolio",
-  "warranty",
-  "contact",
-];
+export function serviceHref(slug: string, lang: Lang): string {
+  return `${paths.services[lang]}${slug}/`;
+}
+
+export function articleHref(slug: string, lang: Lang): string {
+  return `${paths.articles[lang]}${slug}/`;
+}
+
+/** Alternate-language paths for a page; detail pages pass their own. */
+export type AltPaths = Record<Lang, string>;
+
+export function altFor(page: PageKey): AltPaths {
+  return { id: paths[page].id, en: paths[page].en };
+}
+
+export const mainNav: PageKey[] = ["about", "services", "corporate", "portfolio", "articles", "contact"];
+export const helpNav: PageKey[] = ["diagnose", "status", "warranty", "faq"];

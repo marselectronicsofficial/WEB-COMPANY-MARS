@@ -1,0 +1,198 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site, waLink, type Lang } from "@/config/site";
+import { services } from "@/config/services";
+import { serviceDetails } from "@/config/service-details";
+import { useT } from "@/i18n";
+import { useX } from "@/i18n/extra";
+import { href, serviceHref, articleHref } from "@/i18n/routes";
+import { graph, localBusinessSchema, breadcrumbSchema } from "@/lib/schema";
+import PageHero from "@/components/PageHero.astro";
+import SectionHead from "@/components/SectionHead.astro";
+import FaqList from "@/components/FaqList.astro";
+import ProcessSteps from "@/components/ProcessSteps.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+const { lang, slug } = Astro.props;
+const t = useT(lang);
+const x = useX(lang);
+const sd = x.serviceDetail;
+const service = services.find((s) => s.slug === slug)!;
+const detail = serviceDetails.find((d) => d.slug === slug)!;
+const others = services.filter((s) => s.slug !== slug);
+
+const article = (await getCollection("articles", (a) => a.data.lang === lang && a.data.service === slug))[0];
+
+const urgencyStyle = {
+  low: "bg-green/12 text-green-700",
+  medium: "bg-orange/15 text-[#7d4700]",
+  high: "bg-pink/12 text-pink-700",
+} as const;
+
+const pageUrl = new URL(serviceHref(slug, lang), site.url).href;
+const jsonLd = graph([
+  {
+    "@type": "Service",
+    "@id": `${pageUrl}#service`,
+    name: service.name[lang],
+    description: detail.intro[lang],
+    serviceType: service.name.en,
+    provider: { "@id": `${site.url}/#localbusiness` },
+    areaServed: { "@type": "City", name: "Depok" },
+    url: pageUrl,
+  },
+  localBusinessSchema(lang),
+  {
+    "@type": "FAQPage",
+    mainEntity: detail.faq.map((f) => ({
+      "@type": "Question",
+      name: f.q[lang],
+      acceptedAnswer: { "@type": "Answer", text: f.a[lang] },
+    })),
+  },
+  breadcrumbSchema([
+    { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
+    { name: t.nav.services, url: new URL(href("services", lang), site.url).href },
+    { name: service.name[lang], url: pageUrl },
+  ]),
+]);
+const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
+---
+
+<BaseLayout
+  lang={lang}
+  page="services"
+  alt={{ id: serviceHref(slug, "id"), en: serviceHref(slug, "en") }}
+  title={`${service.name[lang]} ${sd.titleSuffix}`}
+  description={detail.intro[lang].slice(0, 160)}
+  jsonLd={jsonLd}
+>
+  <PageHero
+    lang={lang}
+    title={service.name[lang]}
+    lead={detail.intro[lang]}
+    crumb={service.name[lang]}
+    parent={{ label: t.nav.services, href: href("services", lang) }}
+    eyebrow={service.periodic ? sd.periodicBadge : sd.repairBadge}
+  >
+    <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+      <a href={`${href("request", lang)}?kategori=${slug}`} class="btn btn-glow">{sd.cta}<Icon name="arrow" class="size-4" /></a>
+      <a href={waLink(waMsg)} target="_blank" rel="noopener" class="btn btn-on-dark"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+    </div>
+  </PageHero>
+
+  <!-- Symptoms -->
+  <section class="py-24 lg:py-28">
+    <div class="container-site">
+      <SectionHead eyebrow={sd.symptomsEyebrow} title={sd.symptomsTitle} />
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
+        {
+          detail.symptoms.map((sym, i) => (
+            <li class:list={["reveal spot lift flex flex-col rounded-2xl border border-line bg-white p-6", `reveal-d${(i % 3) + 1}`]}>
+              <span class={`self-start rounded-full px-2.5 py-1 text-[0.72rem] font-semibold ${urgencyStyle[sym.urgency]}`}>{x.quick.urgency[sym.urgency]}</span>
+              <h3 class="mt-3 text-[1.1rem] font-bold">{sym.label[lang]}</h3>
+              <p class="mt-3 text-[0.94rem] leading-relaxed">{sym.advice[lang]}</p>
+              <a href={`${href("request", lang)}?kategori=${slug}&kendala=${encodeURIComponent(sym.label[lang])}`} class="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.88rem] font-semibold text-blue-700">
+                {sd.cta}<Icon name="arrow" class="size-4" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="reveal mt-6 flex gap-2 text-[0.88rem] text-muted"><Icon name="shield" class="mt-0.5 size-4 shrink-0" />{x.quick.disclaimer}</p>
+    </div>
+  </section>
+
+  <!-- Checks + tips -->
+  <section class="bg-paper py-24 lg:py-28">
+    <div class="container-site grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+      <div class="reveal spot spot-dark relative overflow-hidden rounded-3xl bg-navy-950 p-7 text-white/75 sm:p-10">
+        <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="relative">
+          <p class="eyebrow !text-cyan">{sd.checksEyebrow}</p>
+          <h2 class="mt-3 text-[1.8rem] font-extrabold !text-white">{sd.checksTitle}</h2>
+          <ol class="mt-8 space-y-3" role="list">
+            {
+              detail.checks[lang].map((c, i) => (
+                <li class="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+                  <span class="font-mono text-[0.78rem] text-cyan">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="text-white">{c}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+      <div class="reveal reveal-d1 rounded-3xl border border-line bg-white p-7 sm:p-10">
+        <p class="eyebrow">{sd.tipsEyebrow}</p>
+        <ul class="mt-6 space-y-5" role="list">
+          {
+            detail.tips[lang].map((tip) => (
+              <li class="flex gap-3.5">
+                <span class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-green/12 text-green-700"><Icon name="check" class="size-4" /></span>
+                <span class="leading-relaxed text-ink">{tip}</span>
+              </li>
+            ))
+          }
+        </ul>
+        {
+          article && (
+            <a href={articleHref(article.data.slug, lang)} class="group mt-8 flex items-center gap-4 rounded-2xl border border-line bg-paper p-4 hover:border-blue/40">
+              <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-navy text-cyan"><Icon name="doc" class="size-5" /></span>
+              <span class="min-w-0">
+                <span class="block font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">{sd.relatedArticle}</span>
+                <span class="mt-0.5 block font-semibold leading-snug text-ink group-hover:text-blue-700">{article.data.title}</span>
+              </span>
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="py-24 lg:py-28">
+    <div class="container-site">
+      <SectionHead eyebrow={x.process.eyebrow} title={x.process.title} />
+      <div class="mt-14">
+        <ProcessSteps lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-paper py-24 lg:py-28">
+    <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+      <SectionHead eyebrow={sd.faqEyebrow} title={service.name[lang]} lead={t.common.priceNote} />
+      <div class="reveal"><FaqList lang={lang} items={detail.faq} openFirst /></div>
+    </div>
+  </section>
+
+  <!-- Related -->
+  <section class="py-24 lg:py-28">
+    <div class="container-site">
+      <SectionHead title={sd.related} />
+      <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="list">
+        {
+          others.map((s) => (
+            <li class="reveal">
+              <a href={serviceHref(s.slug, lang)} class="spot lift group flex items-center gap-4 rounded-2xl border border-line bg-white p-5">
+                <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-mist text-blue-700"><Icon name={s.icon} class="size-5" /></span>
+                <span class="font-semibold text-ink">{s.name[lang]}</span>
+                <Icon name="arrow" class="ml-auto size-4 text-muted transition-transform group-hover:translate-x-1" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} waMessage={waMsg} />
+</BaseLayout>

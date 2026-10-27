@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site, type Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import { useX } from "@/i18n/extra";
+import { href } from "@/i18n/routes";
+import { graph, breadcrumbSchema } from "@/lib/schema";
+import PageHero from "@/components/PageHero.astro";
+import ArticleCard from "@/components/ArticleCard.astro";
+import CtaBand from "@/components/CtaBand.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const x = useX(lang);
+const a = x.articlesPage;
+const items = (await getCollection("articles", (e) => e.data.lang === lang)).sort(
+  (p, q) => q.data.publishedAt.getTime() - p.data.publishedAt.getTime(),
+);
+const jsonLd = graph([
+  breadcrumbSchema([
+    { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
+    { name: x.nav.articles, url: new URL(href("articles", lang), site.url).href },
+  ]),
+]);
+---
+
+<BaseLayout lang={lang} page="articles" title={a.title} description={a.description} jsonLd={jsonLd}>
+  <PageHero lang={lang} title={a.heading} lead={a.lead} crumb={x.nav.articles} />
+
+  <section class="py-24">
+    <div class="container-site">
+      <h2 class="sr-only">{a.heading}</h2>
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="list">
+        {
+          items.map((e, i) => (
+            <li class:list={["reveal", `reveal-d${(i % 3) + 1}`]}>
+              <ArticleCard lang={lang} article={e.data} index={i} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={a.ctaTitle} body={a.ctaBody} />
+</BaseLayout>

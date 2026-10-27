@@ -1,0 +1,127 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { site, waLink, type Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import { useX } from "@/i18n/extra";
+import { href } from "@/i18n/routes";
+import { graph, breadcrumbSchema } from "@/lib/schema";
+import PageHero from "@/components/PageHero.astro";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const x = useX(lang);
+const s = x.statusPage;
+const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.close.replace(":", "."));
+const jsonLd = graph([
+  breadcrumbSchema([
+    { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
+    { name: x.nav.status, url: new URL(href("status", lang), site.url).href },
+  ]),
+]);
+const req = `<span class="font-normal text-muted">(${t.form.required})</span>`;
+---
+
+<BaseLayout lang={lang} page="status" title={s.title} description={s.description} jsonLd={jsonLd}>
+  <PageHero lang={lang} title={s.heading} lead={s.lead} crumb={x.nav.status} />
+
+  <section class="relative -mt-10 pb-24 sm:-mt-14">
+    <div class="container-site grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <form
+        class="reveal card-shadow rounded-3xl border border-line bg-white p-6 sm:p-10"
+        data-status-form
+        data-wa={waLink("").split("?")[0]}
+        data-intro={s.waIntro}
+        data-l-receipt={s.receipt}
+        data-l-name={s.name}
+        data-l-device={s.device}
+        data-l-date={s.date}
+        novalidate
+      >
+        <div class="flex items-center gap-4">
+          <span class="inline-flex size-12 items-center justify-center rounded-xl bg-navy text-cyan"><Icon name="clock" class="size-6" /></span>
+          <p class="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted">{site.legalName}</p>
+        </div>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label for="receipt" class="field-label">{s.receipt}</label>
+            <input id="receipt" name="receipt" class="field font-mono uppercase tracking-wider" maxlength="40" autocomplete="off" aria-describedby="receipt-hint" />
+            <p id="receipt-hint" class="hint">{s.receiptHint}</p>
+          </div>
+          <div>
+            <label for="owner" class="field-label">{s.name} <Fragment set:html={req} /></label>
+            <input id="owner" name="owner" class="field" required maxlength="80" autocomplete="name" aria-describedby="owner-error" />
+            <p id="owner-error" class="hint !text-pink-700 hidden" data-err="owner">{s.errName}</p>
+          </div>
+          <div>
+            <label for="date" class="field-label">{s.date}</label>
+            <input id="date" name="date" type="date" class="field" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="device" class="field-label">{s.device} <Fragment set:html={req} /></label>
+            <input id="device" name="device" class="field" required maxlength="120" placeholder={s.devicePlaceholder} aria-describedby="device-error" />
+            <p id="device-error" class="hint !text-pink-700 hidden" data-err="device">{s.errDevice}</p>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-wa mt-8 w-full sm:w-auto"><Icon name="whatsapp" />{s.submit}</button>
+        <noscript><a href={waLink(s.waIntro)} class="link mt-4 block">{s.submit}</a></noscript>
+        <p class="mt-5 flex gap-2 text-[0.85rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{s.note}</p>
+      </form>
+
+      <aside class="reveal reveal-d1 space-y-5">
+        <div class="spot spot-dark relative overflow-hidden rounded-3xl bg-navy-950 p-7 text-white/75 sm:p-8">
+          <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
+          <div class="relative">
+            <h2 class="text-[1.25rem] font-bold !text-white">{s.sideTitle}</h2>
+            <ul class="mt-5 space-y-4" role="list">
+              {
+                s.side.map((line) => (
+                  <li class="flex gap-3 text-[0.94rem] leading-relaxed">
+                    <Icon name="check" class="mt-1 size-4 shrink-0 text-cyan" />
+                    {line}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+        <div class="rounded-3xl border border-line bg-white p-7">
+          <p class="flex items-center gap-2 font-semibold text-ink"><Icon name="clock" class="size-4 text-blue-700" />{hours}</p>
+          <p class="mt-3 flex items-center gap-2 text-ink"><Icon name="whatsapp" class="size-4 text-green-700" />{site.contact.phoneDisplay}</p>
+          <a href={href("warranty", lang)} class="link mt-5 inline-flex items-center gap-1.5 text-[0.92rem] font-semibold">{t.nav.warranty}<Icon name="arrow" class="size-4" /></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-status-form]");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | null)?.value.trim() ?? "";
+    const missing = (["owner", "device"] as const).filter((n) => v(n).length < 2);
+    form.querySelectorAll<HTMLElement>("[data-err]").forEach((el) => {
+      const bad = missing.includes(el.dataset.err as "owner" | "device");
+      el.classList.toggle("hidden", !bad);
+      form.querySelector(`[name="${el.dataset.err}"]`)?.setAttribute("aria-invalid", String(bad));
+    });
+    if (missing.length) {
+      (form.elements.namedItem(missing[0]) as HTMLElement).focus();
+      return;
+    }
+    const d = form.dataset;
+    const lines = [
+      d.intro ?? "",
+      "",
+      v("receipt") && `${d.lReceipt}: ${v("receipt").toUpperCase()}`,
+      `${d.lName}: ${v("owner")}`,
+      `${d.lDevice}: ${v("device")}`,
+      v("date") && `${d.lDate}: ${v("date")}`,
+    ].filter(Boolean);
+    window.open(`${d.wa}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+  });
+</script>

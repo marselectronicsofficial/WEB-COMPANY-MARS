@@ -66,7 +66,7 @@ export const id = {
 
   footer: {
     about:
-      "Perusahaan jasa perbaikan elektronik di Cilodong, Depok. Melayani pelanggan perorangan, perusahaan dan institusi sejak 2011.",
+      "Perusahaan jasa perbaikan elektronik di Cilodong, Depok. Dipercaya pelanggan sejak 2011, kini terbuka untuk kerja sama dengan perusahaan dan institusi.",
     company: "Perusahaan",
     services: "Layanan",
     contact: "Kontak",
@@ -239,7 +239,7 @@ export const id = {
     workshop: {
       eyebrow: "Workshop",
       title: "Tempat semua perbaikan dikerjakan.",
-      body: "Seluruh pemeriksaan dan perbaikan dilakukan di workshop kami di Cilodong. Anda dipersilakan datang langsung untuk konsultasi.",
+      body: "Pemeriksaan dan perbaikan perangkat dikerjakan di workshop kami di Cilodong. Anda dipersilakan datang langsung untuk konsultasi.",
     },
   },
 
@@ -283,7 +283,7 @@ export const id = {
       "Kami belum memiliki kontrak perawatan jangka panjang dengan perusahaan, dan kami lebih memilih mengatakannya terus terang. Yang kami tawarkan adalah pengalaman teknis sejak 2011, proses kerja yang jelas, dan keseriusan untuk membangun kerja sama yang baik.",
     ],
     who: {
-      eyebrow: "Siapa yang kami layani",
+      eyebrow: "Siapa yang bisa kami layani",
       items: ["Perusahaan & kantor", "Sekolah", "Kampus", "Hotel", "Fasilitas kesehatan", "Institusi & organisasi"],
     },
     available: {
@@ -426,7 +426,7 @@ export const id = {
     method: "Metode servis",
     methods: { workshop: "Datang ke workshop", pickup: "Antar jemput" },
     pickupAddress: "Alamat penjemputan",
-    pickupHint: "Ketersediaan dan biaya antar jemput dikonfirmasi oleh tim kami.",
+    pickupHint: "Ketersediaan dan biaya antar jemput kami konfirmasi lewat WhatsApp.",
     attachment: "Foto perangkat atau kerusakan (opsional)",
     attachmentHint: "JPG, PNG, WEBP atau PDF, maksimal 5 MB.",
     consent: "Saya setuju data ini digunakan Mars Electronics untuk menindaklanjuti permintaan servis saya.",

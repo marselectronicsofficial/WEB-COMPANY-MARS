@@ -2,7 +2,7 @@
 import "@/styles/global.css";
 import type { Lang } from "@/config/site";
 import { useT, locales } from "@/i18n";
-import type { PageKey } from "@/i18n/routes";
+import { altFor, type PageKey, type AltPaths } from "@/i18n/routes";
 import Seo from "@/components/Seo.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -11,14 +11,19 @@ import MobileActions from "@/components/MobileActions.astro";
 interface Props {
   lang: Lang;
   page: PageKey | null;
+  /** Alternate-language paths; defaults to the page key's paths. */
+  alt?: AltPaths;
   title: string;
   description: string;
   jsonLd?: object;
   noindex?: boolean;
+  ogType?: "website" | "article";
 }
 
-const { lang, page, title, description, jsonLd, noindex } = Astro.props;
+const { lang, page, alt, title, description, jsonLd, noindex, ogType } = Astro.props;
 const t = useT(lang);
+const paths: AltPaths | null = alt ?? (page ? altFor(page) : null);
+const navAlt: AltPaths = paths ?? altFor("home");
 ---
 
 <!doctype html>
@@ -26,13 +31,13 @@ const t = useT(lang);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#212161" />
+    <meta name="theme-color" content="#0c0c2e" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <Seo lang={lang} page={page} title={title} description={description} jsonLd={jsonLd} noindex={noindex} />
+    <Seo lang={lang} alt={paths} title={title} description={description} jsonLd={jsonLd} noindex={noindex} ogType={ogType} />
   </head>
   <body class="min-h-dvh bg-white antialiased">
     <a
@@ -41,11 +46,14 @@ const t = useT(lang);
     >
       {t.skipToContent}
     </a>
-    <Header lang={lang} page={page} />
+    <Header lang={lang} page={page} alt={navAlt} />
     <main id="main" tabindex="-1" class="outline-none">
       <slot />
     </main>
     <Footer lang={lang} />
     <MobileActions lang={lang} hideRequest={page === "request"} />
+    <script>
+      import "@/scripts/ui";
+    </script>
   </body>
 </html>

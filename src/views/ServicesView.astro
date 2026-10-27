@@ -2,11 +2,14 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site, waLink, type Lang } from "@/config/site";
 import { useT } from "@/i18n";
-import { href } from "@/i18n/routes";
+import { useX } from "@/i18n/extra";
+import { href, serviceHref } from "@/i18n/routes";
 import { graph, localBusinessSchema, servicesSchema, breadcrumbSchema } from "@/lib/schema";
 import PageHero from "@/components/PageHero.astro";
 import SectionHead from "@/components/SectionHead.astro";
-import ServiceGrid from "@/components/ServiceGrid.astro";
+import ServiceBento from "@/components/ServiceBento.astro";
+import ProcessSteps from "@/components/ProcessSteps.astro";
+import QuickCheck from "@/components/QuickCheck.astro";
 import CtaBand from "@/components/CtaBand.astro";
 import Icon from "@/components/Icon.astro";
 
@@ -15,6 +18,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useT(lang);
+const x = useX(lang);
 const s = t.services;
 const jsonLd = graph([
   localBusinessSchema(lang),
@@ -27,47 +31,45 @@ const jsonLd = graph([
 ---
 
 <BaseLayout lang={lang} page="services" title={s.title} description={s.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} title={s.heading} lead={s.lead} crumb={t.nav.services} />
+  <PageHero lang={lang} title={s.heading} lead={s.lead} crumb={t.nav.services}>
+    <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+      <a href={href("request", lang)} class="btn btn-glow">{t.cta.request}<Icon name="arrow" class="size-4" /></a>
+      <a href={href("diagnose", lang)} class="btn btn-on-dark"><Icon name="search" />{x.nav.diagnose}</a>
+    </div>
+  </PageHero>
 
-  <section class="py-20 lg:py-24" aria-labelledby="service-list-title">
+  <section class="bg-paper py-24 lg:py-28" aria-labelledby="service-list-title">
     <div class="container-site">
-      <h2 id="service-list-title" class="sr-only">{s.heading}</h2>
-      <ServiceGrid lang={lang} detailed />
+      <SectionHead eyebrow={x.bento.eyebrow} title={x.bento.title} lead={x.bento.lead} id="service-list-title" />
+      <div class="mt-12"><ServiceBento lang={lang} /></div>
+      <p class="reveal mt-6 flex gap-2 text-[0.92rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{t.common.priceNote}</p>
     </div>
   </section>
 
-  <section class="border-t border-line bg-paper py-20 lg:py-24">
+  <section class="py-24 lg:py-28">
     <div class="container-site">
       <SectionHead eyebrow={s.process.eyebrow} title={s.process.title} />
-      <ol class="mt-12 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-3" role="list">
-        {
-          s.process.steps.map((step, i) => (
-            <li class="bg-white p-6 sm:p-7">
-              <span class="inline-flex size-9 items-center justify-center rounded-full bg-navy font-mono text-[0.85rem] font-medium text-white">
-                {i + 1}
-              </span>
-              <h3 class="mt-4 text-[1.1rem] font-bold">{step.title}</h3>
-              <p class="mt-2 text-[0.95rem] leading-relaxed">{step.text}</p>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="mt-14"><ProcessSteps lang={lang} /></div>
     </div>
   </section>
 
-  <section class="py-20 lg:py-24" aria-labelledby="ac-title">
-    <div class="container-site grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-      <div>
-        <p class="eyebrow">{t.home.ac.eyebrow}</p>
-        <h2 id="ac-title" class="mt-3 text-[1.85rem] font-bold sm:text-[2.25rem]">{s.acTitle}</h2>
-        <p class="mt-4 max-w-xl leading-relaxed">{s.acBody}</p>
-        <a href={waLink(t.wa.ac)} target="_blank" rel="noopener" class="btn btn-wa mt-7"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+  <section class="glow-field relative overflow-hidden py-24 text-white lg:py-28" aria-labelledby="ac-title">
+    <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="container-site relative grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+      <div class="reveal">
+        <p class="eyebrow !text-cyan">{t.home.ac.eyebrow}</p>
+        <h2 id="ac-title" class="mt-3 text-[2rem] font-extrabold !text-white sm:text-[2.5rem]">{s.acTitle}</h2>
+        <p class="mt-4 max-w-xl leading-relaxed text-white/75">{s.acBody}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={serviceHref("ac", lang)} class="btn btn-glow">{x.bento.detail}<Icon name="arrow" class="size-4" /></a>
+          <a href={waLink(t.wa.ac)} target="_blank" rel="noopener" class="btn btn-wa"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+        </div>
       </div>
       <ul class="grid gap-3 sm:grid-cols-2" role="list">
         {
-          s.acList.map((item) => (
-            <li class="flex items-center gap-3 rounded-md border border-line bg-paper p-5 font-medium text-ink">
-              <Icon name="check" class="size-5 shrink-0 text-green-700" />
+          s.acList.map((item, i) => (
+            <li class:list={["reveal glass flex items-center gap-3 rounded-2xl p-5 font-medium text-white", `reveal-d${i + 1}`]}>
+              <span class="inline-flex size-9 items-center justify-center rounded-lg bg-cyan/15 text-cyan"><Icon name="check" class="size-4" /></span>
               {item}
             </li>
           ))
@@ -76,18 +78,27 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="border-t border-line bg-paper py-20 lg:py-24">
+  <section class="py-24 lg:py-28">
+    <div class="container-site">
+      <SectionHead eyebrow={x.quick.eyebrow} title={x.quick.title} lead={x.quick.lead} />
+      <div class="reveal mt-12"><QuickCheck lang={lang} idPrefix="svc-qc" /></div>
+    </div>
+  </section>
+
+  <section class="bg-paper py-24 lg:py-28">
     <div class="container-site grid gap-5 lg:grid-cols-2">
-      <article class="rounded-md border border-line bg-white p-7 sm:p-8">
-        <p class="eyebrow">{s.pricing.eyebrow}</p>
-        <h2 class="mt-3 text-[1.5rem] font-bold">{s.pricing.title}</h2>
+      <article class="reveal spot lift rounded-2xl border border-line bg-white p-7 sm:p-9">
+        <span class="inline-flex size-12 items-center justify-center rounded-xl bg-mist text-blue-700"><Icon name="doc" class="size-6" /></span>
+        <p class="eyebrow mt-6">{s.pricing.eyebrow}</p>
+        <h2 class="mt-2 text-[1.5rem] font-bold">{s.pricing.title}</h2>
         <p class="mt-3 leading-relaxed">{s.pricing.body}</p>
       </article>
-      <article class="rounded-md border border-navy bg-navy p-7 text-white sm:p-8">
-        <p class="eyebrow !text-cyan">{t.home.warranty.eyebrow}</p>
-        <h2 class="mt-3 text-[1.5rem] font-bold !text-white">{t.home.warranty.title}</h2>
-        <p class="mt-3 leading-relaxed text-white/80">{t.home.warranty.body}</p>
-        <a href={href("warranty", lang)} class="mt-5 inline-flex items-center gap-1.5 font-medium text-white underline underline-offset-4 hover:text-cyan">
+      <article class="reveal reveal-d1 spot spot-dark rounded-2xl border border-navy bg-navy p-7 text-white/80 sm:p-9">
+        <span class="inline-flex size-12 items-center justify-center rounded-xl bg-white/10 text-cyan"><Icon name="shield" class="size-6" /></span>
+        <p class="eyebrow mt-6 !text-cyan">{t.home.warranty.eyebrow}</p>
+        <h2 class="mt-2 text-[1.5rem] font-bold !text-white">{t.home.warranty.title}</h2>
+        <p class="mt-3 leading-relaxed">{t.home.warranty.body}</p>
+        <a href={href("warranty", lang)} class="mt-6 inline-flex items-center gap-1.5 font-semibold text-white underline underline-offset-4 hover:text-cyan">
           {t.home.warranty.link}<Icon name="arrow" class="size-4" />
         </a>
       </article>

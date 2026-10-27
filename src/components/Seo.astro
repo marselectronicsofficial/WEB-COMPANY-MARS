@@ -1,23 +1,24 @@
 ---
 import { site, type Lang } from "@/config/site";
-import { href, type PageKey } from "@/i18n/routes";
+import type { AltPaths } from "@/i18n/routes";
 import { locales } from "@/i18n";
 
 interface Props {
   lang: Lang;
-  page: PageKey | null;
+  alt: AltPaths | null;
   title: string;
   description: string;
   jsonLd?: object;
   noindex?: boolean;
+  ogType?: "website" | "article";
 }
 
-const { lang, page, title, description, jsonLd, noindex = false } = Astro.props;
-const canonical = page ? new URL(href(page, lang), site.url).href : new URL(Astro.url.pathname, site.url).href;
-const alternates = page
-  ? (["id", "en"] as Lang[]).map((l) => ({ hreflang: locales[l].hreflang, href: new URL(href(page, l), site.url).href }))
+const { lang, alt, title, description, jsonLd, noindex = false, ogType = "website" } = Astro.props;
+const canonical = alt ? new URL(alt[lang], site.url).href : new URL(Astro.url.pathname, site.url).href;
+const alternates = alt
+  ? (["id", "en"] as Lang[]).map((l) => ({ hreflang: locales[l].hreflang, href: new URL(alt[l], site.url).href }))
   : [];
-const xDefault = page ? new URL(href(page, "id"), site.url).href : null;
+const xDefault = alt ? new URL(alt.id, site.url).href : null;
 const ogImage = new URL("/og-default.png", site.url).href;
 ---
 
@@ -28,7 +29,7 @@ const ogImage = new URL("/og-default.png", site.url).href;
 {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={site.brand} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

@@ -1,0 +1,34 @@
+---
+import type { Lang } from "@/config/site";
+
+interface Props {
+  lang: Lang;
+  items: { q: { id: string; en: string }; a: { id: string; en: string } }[];
+  tone?: "light" | "dark";
+  openFirst?: boolean;
+}
+const { lang, items, tone = "light", openFirst = false } = Astro.props;
+const dark = tone === "dark";
+---
+
+<div class:list={["divide-y overflow-hidden rounded-2xl border", dark ? "divide-white/10 border-white/10" : "divide-line border-line bg-white"]}>
+  {
+    items.map((it, i) => (
+      <details class="acc group" open={openFirst && i === 0}>
+        <summary class:list={["flex items-start justify-between gap-6 px-5 py-5 sm:px-7", dark ? "hover:bg-white/[0.03]" : "hover:bg-paper"]}>
+          <span class:list={["text-[1.02rem] font-semibold", dark ? "text-white" : "text-ink"]}>{it.q[lang]}</span>
+          <span
+            class:list={[
+              "acc-icon mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full",
+              dark ? "bg-white/10 text-cyan" : "bg-mist text-blue-700",
+            ]}
+            aria-hidden="true"
+          >
+            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+          </span>
+        </summary>
+        <div class:list={["px-5 pb-6 pr-14 leading-relaxed sm:px-7", dark ? "text-white/70" : ""]}>{it.a[lang]}</div>
+      </details>
+    ))
+  }
+</div>
