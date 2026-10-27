@@ -82,6 +82,11 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
             </div>
           )
         }
+        {
+          site.photos.hero && site.photos.sample && (
+            <span class="absolute right-4 top-4 rounded-full bg-orange px-3 py-1 text-[0.75rem] font-bold text-navy shadow">{m.sample}</span>
+          )
+        }
         <blockquote class="absolute -bottom-10 left-4 right-4 rounded-2xl bg-white p-6 shadow-[0_24px_60px_-28px_rgba(22,22,74,0.45)] ring-1 ring-line sm:left-8 sm:right-auto sm:max-w-[23rem] lg:-left-10">
           <p class="font-heading text-[1.18rem] font-bold leading-snug text-navy">&ldquo;{m.hero.quote}&rdquo;</p>
           <footer class="mt-3 text-[0.85rem] text-muted">{m.hero.quoteBy}</footer>
@@ -219,6 +224,7 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
           width={960}
           height={1200}
           tone="dark"
+          spec={m.owner.photoSpec}
         />
       </figure>
       <div>
@@ -279,7 +285,17 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
           <a href={href("faq", lang)} class="link font-medium">{m.visit.faq}</a>
         </div>
       </div>
-      <div class="mt-12">
+      {
+        site.photos.storefront && (
+          <figure class="relative mt-12 overflow-hidden rounded-[1.75rem]">
+            <img src={site.photos.storefront} alt={m.visit.storeAlt} width="1600" height="830" loading="lazy" decoding="async" class="aspect-[16/7] w-full object-cover" />
+            {site.photos.sample && (
+              <span class="absolute right-4 top-4 rounded-full bg-orange px-3 py-1 text-[0.75rem] font-bold text-navy shadow">{m.sample}</span>
+            )}
+          </figure>
+        )
+      }
+      <div class="mt-8">
         <MapCard lang={lang} />
       </div>
     </div>

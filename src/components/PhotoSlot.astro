@@ -14,8 +14,10 @@ interface Props {
   height?: number;
   eager?: boolean;
   tone?: "light" | "dark";
+  /** Shown under the label: what kind of photo belongs here. */
+  spec?: string;
 }
-const { src, alt, label, ratio = "landscape", width = 1200, height = 900, eager = false, tone = "light" } = Astro.props;
+const { src, alt, label, ratio = "landscape", width = 1200, height = 900, eager = false, tone = "light", spec } = Astro.props;
 const aspect = { portrait: "aspect-[4/5]", landscape: "aspect-[4/3]", square: "aspect-square" }[ratio];
 ---
 
@@ -35,13 +37,14 @@ const aspect = { portrait: "aspect-[4/5]", landscape: "aspect-[4/3]", square: "a
       class:list={[
         aspect,
         "relative flex w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-dashed",
-        tone === "dark" ? "border-white/25 bg-white/[0.04] text-white/60" : "border-[#c3c8d8] bg-paper text-muted",
+        tone === "dark" ? "border-white/25 bg-white/[0.04] text-white/75" : "border-[#c3c8d8] bg-paper text-muted",
       ]}
       role="img"
       aria-label={`${alt}. ${label}`}
     >
       <Icon name="doc" class:list={["size-8", tone === "dark" ? "text-white/40" : "text-[#9aa1b8]"]} />
       <span class="font-mono text-[0.72rem] uppercase tracking-[0.14em]">{label}</span>
+      {spec && <span class="max-w-[16rem] px-6 text-center text-[0.85rem] leading-relaxed">{spec}</span>}
     </div>
   )
 }

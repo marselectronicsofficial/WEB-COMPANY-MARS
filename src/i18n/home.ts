@@ -80,7 +80,8 @@ const id = {
       "Ia juga berpengalaman melatih teknisi elektronik. Bekal itu yang sekarang dipakai untuk membangun kembali tim Mars Electronics.",
     ],
     role: "Direktur Utama, CV Mars Electronics",
-    photoPending: "Foto Pak Hartoyo menyusul",
+    photoPending: "Foto direktur",
+    photoSpec: "Potret Pak Hartoyo setengah badan, di meja servis atau depan toko. Rasio 4:5, minimal 960×1200 px.",
     link: "Profil lengkap perusahaan",
   },
   corporate: {
@@ -101,7 +102,9 @@ const id = {
     title: "Kami di Jl. Tole Iskandar, Cilodong.",
     lead: "Datang langsung membuat pemeriksaan lebih cepat. Kalau tidak sempat, perangkat bisa dijemput atau teknisi datang untuk area Depok.",
     faq: "Pertanyaan yang sering diajukan",
+    storeAlt: "Tampak depan workshop Mars Electronics di Cilodong, Depok",
   },
+  sample: "Foto contoh dari mockup",
 };
 
 const en: typeof id = {
@@ -179,7 +182,8 @@ const en: typeof id = {
       "He also has experience training electronics technicians, which is what the company is now drawing on to rebuild its team.",
     ],
     role: "Managing Director, CV Mars Electronics",
-    photoPending: "Photo of Mr Hartoyo coming soon",
+    photoPending: "Director photo",
+    photoSpec: "Half-length portrait of Mr Hartoyo at the repair bench or shopfront. 4:5 ratio, at least 960×1200 px.",
     link: "Full company profile",
   },
   corporate: {
@@ -200,7 +204,9 @@ const en: typeof id = {
     title: "Find us on Jl. Tole Iskandar, Cilodong.",
     lead: "Coming in person makes the inspection quicker. If you can't, we can collect the device or send a technician within Depok.",
     faq: "Frequently asked questions",
+    storeAlt: "Front of the Mars Electronics workshop in Cilodong, Depok",
   },
+  sample: "Sample photo from mockup",
 };
 
 export function useHome(lang: Lang) {

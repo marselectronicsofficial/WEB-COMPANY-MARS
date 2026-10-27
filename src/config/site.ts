@@ -88,8 +88,11 @@ export const site = {
    * Until then the layout shows a branded panel, never stock or AI imagery.
    */
   photos: {
-    hero: null as string | null, // e.g. "/images/hero-teknisi.webp" (landscape, at least 1600px wide)
-    storefront: null as string | null, // e.g. "/images/toko.webp" (landscape, at least 1200px wide)
+    // TEMPORARY: crops from the client's mockup, shown with a visible "contoh" badge.
+    // Replace with real photos and set `sample` to false before going live.
+    hero: "/images/sample/hero-teknisi-contoh.webp" as string | null, // real: portrait 6:7, at least 1200x1400
+    storefront: "/images/sample/toko-contoh.webp" as string | null, // real: landscape 16:9, at least 1600x900
+    sample: true,
   },
 
   onsite: {
