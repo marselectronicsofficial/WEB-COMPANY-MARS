@@ -66,7 +66,7 @@ const id = {
     marker: "Cara kerja",
     title: "Diperiksa dulu, dikerjakan setelah Anda setuju.",
     steps: [
-      { title: "Ceritakan keluhannya", text: "Lewat WhatsApp atau formulir. Bawa ke workshop, minta dijemput, atau panggil teknisi untuk area Depok." },
+      { title: "Ceritakan keluhannya", text: "Chat lewat WhatsApp. Bawa ke workshop, minta dijemput, atau panggil teknisi untuk area Depok." },
       { title: "Kami periksa", text: "Perangkat didiagnosis untuk menemukan sumber masalahnya, bukan sekadar gejalanya." },
       { title: "Anda yang memutuskan", text: "Kerusakan dan biayanya kami jelaskan. Tidak ada pengerjaan tanpa persetujuan Anda." },
       { title: "Diuji, lalu bergaransi", text: "Perangkat diuji ulang sebelum diserahkan dan dilindungi garansi 1 bulan." },
@@ -168,7 +168,7 @@ const en: typeof id = {
     marker: "How it works",
     title: "Inspected first, repaired once you agree.",
     steps: [
-      { title: "Tell us the problem", text: "On WhatsApp or through the form. Bring it in, have it collected, or book a technician visit within Depok." },
+      { title: "Tell us the problem", text: "Message us on WhatsApp. Bring it in, have it collected, or book a technician visit within Depok." },
       { title: "We inspect it", text: "The device is diagnosed to find the cause of the fault, not just the symptom." },
       { title: "You decide", text: "We explain the fault and the cost. Nothing is repaired without your approval." },
       { title: "Tested, then guaranteed", text: "Your device is re-tested before handover and covered by a one-month warranty." },

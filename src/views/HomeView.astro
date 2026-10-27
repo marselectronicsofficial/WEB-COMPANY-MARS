@@ -116,7 +116,7 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
         <p class="max-w-md text-[1.05rem] leading-relaxed lg:justify-self-end">{m.story.lead}</p>
       </div>
 
-      <ol class="mt-16 grid gap-x-10 gap-y-14 md:grid-cols-3" role="list">
+      <ol class="mt-16 grid gap-y-14 lg:grid-cols-3 lg:gap-x-10" role="list">
         {
           m.story.items.map((s, i) => (
             <li class="relative flex flex-col">
@@ -189,11 +189,11 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
       <Marker color="pink">{m.process.marker}</Marker>
       <h2 class="mt-5 max-w-2xl text-[2.1rem] font-extrabold leading-[1.08] !text-navy sm:text-[2.6rem]">{m.process.title}</h2>
       <div class="relative mt-16">
-      <span aria-hidden="true" class="pointer-events-none absolute left-[0.6rem] top-3 h-[calc(100%-1.5rem)] w-[3px] bg-navy/10 md:left-0 md:top-[0.6rem] md:h-[3px] md:w-full"></span>
-      <ol class="relative grid gap-12 md:grid-cols-4 md:gap-8" role="list">
+      <span aria-hidden="true" class="pointer-events-none absolute left-[0.6rem] top-3 h-[calc(100%-1.5rem)] w-[3px] bg-navy/10 lg:left-0 lg:top-[0.6rem] lg:h-[3px] lg:w-full"></span>
+      <ol class="relative grid gap-12 lg:grid-cols-4 lg:gap-8" role="list">
         {
           m.process.steps.map((step, i) => (
-            <li class="relative pl-10 md:pl-0 md:pt-10">
+            <li class="relative pl-10 lg:pl-0 lg:pt-10">
               <span class="absolute left-0 top-0 inline-flex size-[1.4rem] items-center justify-center rounded-full bg-white ring-[3px] ring-navy" aria-hidden="true">
                 <span class:list={["size-2 rounded-full", stepColors[i]]}></span>
               </span>

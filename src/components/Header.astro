@@ -38,7 +38,7 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
   <div class="container-site flex h-[5rem] items-center justify-between gap-4">
     <Logo href={href("home", lang)} label={`${site.brand}, ${t.nav.home}`} class="h-12 sm:h-14 xl:h-[3.75rem]" />
 
-    <nav aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} class="hidden lg:block">
+    <nav aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} class="hidden xl:block">
       <ul class="flex items-center gap-0.5">
         {
           mainNav.map((key) =>
@@ -146,7 +146,7 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
       <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa-pill hidden !min-h-11 !py-2 text-[0.9rem] sm:inline-flex"><Icon name="whatsapp" />{x.nav.contactUs}<Icon name="arrow" class="size-4" /></a>
       <button
         type="button"
-        class="inline-flex size-11 items-center justify-center rounded-xl border border-line text-navy lg:hidden"
+        class="inline-flex size-11 items-center justify-center rounded-xl border border-line text-navy xl:hidden"
         aria-controls="mobile-nav"
         aria-expanded="false"
         data-nav-toggle
@@ -160,7 +160,7 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
     </div>
   </div>
 
-  <div id="mobile-nav" class="hidden max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-line bg-white lg:hidden" data-nav-panel>
+  <div id="mobile-nav" class="hidden max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-line bg-white xl:hidden" data-nav-panel>
     <nav aria-label={lang === "id" ? "Navigasi seluler" : "Mobile navigation"} class="container-site py-4">
       <ul class="divide-y divide-line">
         {

@@ -144,5 +144,5 @@ if (toggle && panel) {
       toggle.focus();
     }
   });
-  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && setOpen(false));
+  window.matchMedia("(min-width: 1280px)").addEventListener("change", (e) => e.matches && setOpen(false));
 }
