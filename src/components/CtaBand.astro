@@ -30,7 +30,6 @@ const x = useX(lang);
         <h2 id="cta-band-title" class="mt-6 text-[2rem] font-extrabold !text-white sm:text-[2.6rem]">{title ?? x.footerCta.title}</h2>
         <p class="mt-4 text-[1.05rem] text-white/75">{body ?? x.footerCta.body}</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={href("request", lang)} class="btn btn-glow">{t.cta.request}<Icon name="arrow" class="size-4" /></a>
           <a href={waLink(waMessage ?? t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
         </div>
       </div>

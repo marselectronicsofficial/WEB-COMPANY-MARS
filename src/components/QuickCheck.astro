@@ -25,8 +25,6 @@ const groups = services.map((s) => ({
   detail: serviceDetails.find((d) => d.slug === s.slug),
 }));
 
-const requestUrl = (slug: string, label: string) =>
-  `${href("request", lang)}?kategori=${encodeURIComponent(slug)}&kendala=${encodeURIComponent(label)}`;
 ---
 
 <div class="overflow-hidden rounded-2xl border border-line bg-white card-shadow" data-quickcheck>
@@ -113,7 +111,6 @@ const requestUrl = (slug: string, label: string) =>
                   {q.disclaimer}
                 </p>
                 <div class="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                  <a href={requestUrl(service.slug, sym.label[lang])} class="btn btn-primary !min-h-11">{q.toForm}<Icon name="arrow" class="size-4" /></a>
                   <a href={wa} target="_blank" rel="noopener" class="btn btn-wa !min-h-11"><Icon name="whatsapp" />{q.toWa}</a>
                 </div>
                 <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.88rem]">
