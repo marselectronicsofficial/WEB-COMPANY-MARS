@@ -1,8 +1,8 @@
 ---
-import { waLink, type Lang } from "@/config/site";
+/** Closing band: flat navy, one message, one WhatsApp action (same as the homepage owner band). */
+import { site, waLink, type Lang } from "@/config/site";
 import { useT } from "@/i18n";
 import { useX } from "@/i18n/extra";
-import { href } from "@/i18n/routes";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -16,23 +16,15 @@ const t = useT(lang);
 const x = useX(lang);
 ---
 
-<section class="bg-white py-16 sm:py-20" aria-labelledby="cta-band-title">
-  <div class="container-site">
-    <div class="reveal glow-field relative overflow-hidden rounded-3xl px-6 py-12 text-white sm:px-12 sm:py-16">
-      <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
-      <svg class="pointer-events-none absolute -right-8 bottom-0 hidden h-full w-96 opacity-70 md:block" viewBox="0 0 300 260" fill="none" aria-hidden="true">
-        <g stroke="rgba(255,255,255,0.12)" stroke-width="1.5"><path d="M300 40 H200 V120 H120" /><path d="M300 150 H230 V220 H150" /></g>
-        <g stroke="#04abf9" stroke-width="2"><path class="trace-flow" d="M300 40 H200 V120 H120" /><path class="trace-flow d2" d="M300 150 H230 V220 H150" /></g>
-        <g fill="#0c0c2e" stroke="#04abf9" stroke-width="1.5"><circle cx="120" cy="120" r="5" /><circle cx="150" cy="220" r="5" /></g>
-      </svg>
-      <div class="relative max-w-2xl">
-        <div class="brand-rule" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <h2 id="cta-band-title" class="mt-6 text-[2rem] font-extrabold !text-white sm:text-[2.6rem]">{title ?? x.footerCta.title}</h2>
-        <p class="mt-4 text-[1.05rem] text-white/75">{body ?? x.footerCta.body}</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={waLink(waMessage ?? t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
-        </div>
-      </div>
+<section class="bg-navy py-20 text-white/80 sm:py-24" aria-labelledby="cta-band-title">
+  <div class="container-site grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
+    <div class="max-w-2xl">
+      <p class="eyebrow eyebrow-dark">{site.brand} · {site.address.district}, {site.address.city.replace("Kota ", "")}</p>
+      <h2 id="cta-band-title" class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-white sm:text-[2.6rem]">{title ?? x.footerCta.title}</h2>
+      <p class="mt-5 text-[1.05rem] leading-relaxed text-white/75">{body ?? x.footerCta.body}</p>
     </div>
+    <a href={waLink(waMessage ?? t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa !min-h-[3.4rem] self-start !px-7 text-[1.02rem] lg:self-auto">
+      <Icon name="whatsapp" class="size-5" />{t.cta.whatsapp}
+    </a>
   </div>
 </section>

@@ -18,7 +18,7 @@ const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.
 const companyLinks: PageKey[] = ["about", "corporate", "portfolio", "articles", "contact"];
 const helpLinks: PageKey[] = ["diagnose", "status", "warranty", "faq", "request"];
 const label = (k: PageKey) => (k in t.nav ? t.nav[k as keyof typeof t.nav] : x.nav[k as keyof typeof x.nav]);
-const heading = "font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-white/45";
+const heading = "font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-white/65";
 ---
 
 <footer class="relative overflow-hidden bg-navy-950 text-white/70">
@@ -65,7 +65,7 @@ const heading = "font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em]
             <Icon name="instagram" label="Instagram" />
           </a>
           <a href={site.social.googleMaps} target="_blank" rel="noopener" class="inline-flex size-10 items-center justify-center rounded-lg border border-white/15 hover:border-cyan hover:text-white">
-            <Icon name="pin" label="Google Maps" />
+            <Icon name="googlemaps" label="Google Maps" />
           </a>
         </div>
       </div>

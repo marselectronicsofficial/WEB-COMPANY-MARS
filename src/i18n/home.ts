@@ -7,7 +7,7 @@ import type { Lang } from "@/config/site";
  */
 const id = {
   meta: {
-    title: "Mars Electronics | Bengkel Servis Elektronik di Cilodong, Depok sejak 2011",
+    title: "Servis Elektronik Depok: TV, Laptop, HP & AC | Mars Electronics",
     description:
       "Bengkel servis elektronik milik CV Mars Electronics di Cilodong, Depok. Laptop, HP, TV, alat rumah tangga dan AC diperiksa dulu, harga disepakati, baru dikerjakan. Garansi 1 bulan.",
   },
@@ -109,7 +109,7 @@ const id = {
 
 const en: typeof id = {
   meta: {
-    title: "Mars Electronics | Electronics Repair Workshop in Cilodong, Depok since 2011",
+    title: "Electronics Repair in Depok: TV, Laptop, Phone & AC | Mars Electronics",
     description:
       "The electronics repair workshop of CV Mars Electronics in Cilodong, Depok. Laptops, phones, TVs, home appliances and air conditioners are inspected first, the cost is agreed, then the work begins. One-month warranty.",
   },

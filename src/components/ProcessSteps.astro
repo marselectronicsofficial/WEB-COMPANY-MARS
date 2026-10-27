@@ -1,7 +1,7 @@
 ---
+/** Service steps on one circuit trace, the same pattern as the homepage process section. */
 import type { Lang } from "@/config/site";
 import { useT } from "@/i18n";
-import Icon, { type IconName } from "./Icon.astro";
 
 interface Props {
   lang: Lang;
@@ -9,38 +9,32 @@ interface Props {
 }
 const { lang, tone = "light" } = Astro.props;
 const t = useT(lang);
-const icons: IconName[] = ["whatsapp", "truck", "search", "doc", "wrench", "shield"];
 const dark = tone === "dark";
+const colors = ["bg-cyan", "bg-green", "bg-orange", "bg-pink", "bg-blue", "bg-cyan"];
+const steps = t.services.process.steps;
 ---
 
-<div class="relative" data-progress>
-  <!-- Horizontal rail (desktop) -->
-  <div class:list={["absolute left-0 right-0 top-7 hidden h-[2px] lg:block", dark ? "bg-white/10" : "bg-line"]} aria-hidden="true">
-    <div class="progress-line h-full bg-gradient-to-r from-cyan via-blue to-green"></div>
-  </div>
-  <!-- Vertical rail (mobile) -->
-  <div class:list={["absolute bottom-6 left-7 top-6 w-[2px] lg:hidden", dark ? "bg-white/10" : "bg-line"]} aria-hidden="true">
-    <div class="progress-line-v h-full w-full bg-gradient-to-b from-cyan via-blue to-green"></div>
-  </div>
-  <ol class="relative grid gap-8 lg:grid-cols-6 lg:gap-5" role="list">
+<div class="relative">
+  <span
+    aria-hidden="true"
+    class:list={[
+      "pointer-events-none absolute left-[0.6rem] top-3 h-[calc(100%-1.5rem)] w-[3px] lg:left-0 lg:top-[0.6rem] lg:h-[3px] lg:w-full",
+      dark ? "bg-white/15" : "bg-navy/10",
+    ]}
+  ></span>
+  <ol class:list={["relative grid gap-12 lg:gap-6", steps.length > 4 ? "lg:grid-cols-6" : "lg:grid-cols-4"]} role="list">
     {
-      t.services.process.steps.map((step, i) => (
-        <li class:list={["reveal flex gap-5 lg:flex-col lg:gap-0", `reveal-d${(i % 4) + 1}`]}>
+      steps.map((step, i) => (
+        <li class="relative pl-10 lg:pl-0 lg:pt-10">
           <span
-            class:list={[
-              "relative z-10 inline-flex size-14 shrink-0 items-center justify-center rounded-2xl ring-4",
-              dark ? "bg-navy text-cyan ring-navy-950" : "bg-white text-blue-700 ring-white shadow-[0_8px_24px_-12px_rgba(33,33,97,0.45)] border border-line",
-            ]}
+            class:list={["absolute left-0 top-0 inline-flex size-[1.4rem] items-center justify-center rounded-full ring-[3px]", dark ? "bg-navy ring-white" : "bg-white ring-navy"]}
+            aria-hidden="true"
           >
-            <Icon name={icons[i]} class="size-6" />
+            <span class:list={["size-2 rounded-full", colors[i % colors.length]]}></span>
           </span>
-          <div class="lg:mt-5">
-            <p class:list={["font-mono text-[0.72rem] uppercase tracking-[0.12em]", dark ? "text-cyan" : "text-blue-700"]}>
-              {String(i + 1).padStart(2, "0")}
-            </p>
-            <h3 class:list={["mt-1.5 text-[1.08rem] font-bold", dark && "!text-white"]}>{step.title}</h3>
-            <p class:list={["mt-1.5 text-[0.92rem] leading-relaxed", dark ? "text-white/65" : ""]}>{step.text}</p>
-          </div>
+          <p class:list={["font-mono text-[0.78rem]", dark ? "text-white/60" : "text-muted"]}>{String(i + 1).padStart(2, "0")}</p>
+          <h3 class:list={["mt-2 text-[1.1rem] font-bold", dark ? "!text-white" : "!text-navy"]}>{step.title}</h3>
+          <p class:list={["mt-2 text-[0.94rem] leading-relaxed", dark && "text-white/70"]}>{step.text}</p>
         </li>
       ))
     }

@@ -1,0 +1,48 @@
+---
+/** Editorial service list (hairline rows, symptom line, arrow). Used on the homepage and the services page. */
+import type { Lang } from "@/config/site";
+import { services } from "@/config/services";
+import { serviceDetails } from "@/config/service-details";
+import { useHome } from "@/i18n/home";
+import { serviceHref } from "@/i18n/routes";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+  /** Slug to leave out, e.g. the service page currently open. */
+  exclude?: string;
+  compact?: boolean;
+}
+const { lang, exclude, compact = false } = Astro.props;
+const m = useHome(lang);
+const order = ["laptop-komputer", "smartphone", "tv", "rumah-tangga", "ac", "perangkat-kantor", "lainnya"];
+const rows = order
+  .filter((slug) => slug !== exclude)
+  .map((slug) => ({ s: services.find((x) => x.slug === slug)!, d: serviceDetails.find((x) => x.slug === slug) }))
+  .filter((r) => r.s);
+---
+
+<ul class="border-t border-navy/15" role="list">
+  {
+    rows.map(({ s, d }) => (
+      <li class="group relative border-b border-navy/15">
+        <a href={serviceHref(s.slug, lang)} class:list={["grid gap-2 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8", compact ? "py-5" : "py-7"]}>
+          <span>
+            <span class="flex flex-wrap items-center gap-3">
+              <span class:list={["font-heading font-bold text-navy transition-colors group-hover:text-blue-700", compact ? "text-[1.15rem]" : "text-[1.35rem] sm:text-[1.5rem]"]}>{s.name[lang]}</span>
+              {s.periodic && <span class="rounded-full bg-[#e3f4e6] px-2.5 py-0.5 text-[0.75rem] font-semibold text-[#1b6c2f]">{m.services.periodic}</span>}
+            </span>
+            {!compact && (
+              <span class="mt-2 block text-[0.95rem] leading-relaxed text-muted">
+                {(d?.symptoms ?? []).slice(0, 4).map((x) => x.label[lang]).join(" · ") || s.summary[lang]}
+              </span>
+            )}
+          </span>
+          <span class="hidden size-11 items-center justify-center rounded-full border border-navy/20 text-navy transition-colors group-hover:border-navy group-hover:bg-navy group-hover:text-white sm:inline-flex" aria-hidden="true">
+            <Icon name="arrow" class="size-4" />
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

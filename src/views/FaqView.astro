@@ -7,6 +7,7 @@ import { useX } from "@/i18n/extra";
 import { href } from "@/i18n/routes";
 import { graph, breadcrumbSchema } from "@/lib/schema";
 import PageHero from "@/components/PageHero.astro";
+import { kicker } from "@/i18n/kickers";
 import FaqList from "@/components/FaqList.astro";
 import CtaBand from "@/components/CtaBand.astro";
 import Icon from "@/components/Icon.astro";
@@ -32,18 +33,18 @@ const jsonLd = graph([
 ---
 
 <BaseLayout lang={lang} page="faq" title={f.title} description={f.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} title={f.heading} lead={f.lead} crumb={x.nav.faq}>
-    <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa mt-9"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+  <PageHero lang={lang} eyebrow={kicker("faq", lang)} color="blue" title={f.heading} lead={f.lead} crumb={x.nav.faq}>
+    <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa mt-9 !min-h-[3.4rem] !px-7 text-[1.02rem]"><Icon name="whatsapp" class="size-5" />{t.cta.whatsapp}</a>
   </PageHero>
 
-  <section class="py-24">
+  <section class="py-24 lg:py-32">
     <div class="container-site grid gap-12 lg:grid-cols-[15rem_1fr] lg:gap-16">
       <nav aria-label={x.nav.faq} class="lg:sticky lg:top-28 lg:self-start">
         <ul class="flex flex-wrap gap-2 lg:flex-col lg:gap-1" role="list">
           {
             groups.map((g) => (
               <li>
-                <a href={`#faq-${g}`} class="block rounded-lg px-3.5 py-2.5 text-[0.93rem] font-medium text-ink ring-1 ring-line hover:bg-paper lg:ring-0">
+                <a href={`#faq-${g}`} class="block rounded-full px-4 py-2 text-[0.93rem] font-medium text-navy ring-1 ring-navy/15 hover:bg-section lg:rounded-none lg:border-l-2 lg:border-navy/15 lg:px-4 lg:ring-0 lg:hover:border-navy lg:hover:bg-transparent">
                   {f.groups[g]}
                 </a>
               </li>
@@ -54,9 +55,9 @@ const jsonLd = graph([
       <div class="space-y-14">
         {
           groups.map((g) => (
-            <section id={`faq-${g}`} class="reveal scroll-mt-28" aria-labelledby={`faq-${g}-title`}>
-              <h2 id={`faq-${g}-title`} class="text-[1.6rem] font-extrabold">{f.groups[g]}</h2>
-              <div class="mt-6">
+            <section id={`faq-${g}`} class="scroll-mt-28" aria-labelledby={`faq-${g}-title`}>
+              <h2 id={`faq-${g}-title`} class="text-[1.9rem] font-extrabold !text-navy">{f.groups[g]}</h2>
+              <div class="mt-4">
                 <FaqList lang={lang} items={faq.filter((it) => it.group === g)} />
               </div>
             </section>

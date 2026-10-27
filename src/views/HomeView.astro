@@ -6,16 +6,15 @@
  */
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site, waLink, type Lang } from "@/config/site";
-import { services } from "@/config/services";
-import { serviceDetails } from "@/config/service-details";
 import { useT } from "@/i18n";
 import { useHome } from "@/i18n/home";
-import { href, serviceHref } from "@/i18n/routes";
+import { href } from "@/i18n/routes";
 import { graph, organizationSchema, localBusinessSchema } from "@/lib/schema";
 import Icon from "@/components/Icon.astro";
 import Marker from "@/components/Marker.astro";
 import PhotoSlot from "@/components/PhotoSlot.astro";
 import MapCard from "@/components/MapCard.astro";
+import ServiceList from "@/components/ServiceList.astro";
 
 interface Props {
   lang: Lang;
@@ -27,13 +26,8 @@ const m = useHome(lang);
 const jsonLd = graph([
   organizationSchema(lang),
   localBusinessSchema(lang),
-  { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.brand, inLanguage: ["id", "en"] },
 ]);
 
-const order = ["laptop-komputer", "smartphone", "tv", "rumah-tangga", "ac", "perangkat-kantor", "lainnya"];
-const rows = order
-  .map((slug) => ({ s: services.find((x) => x.slug === slug)!, d: serviceDetails.find((x) => x.slug === slug) }))
-  .filter((r) => r.s);
 const stepColors = ["bg-cyan", "bg-green", "bg-orange", "bg-pink"];
 const storyRing = ["border-cyan", "border-green", "border-orange"];
 ---
@@ -158,28 +152,7 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
         </a>
       </div>
 
-      <ul class="border-t border-navy/15" role="list">
-        {
-          rows.map(({ s, d }) => (
-            <li class="group relative border-b border-navy/15">
-              <a href={serviceHref(s.slug, lang)} class="grid gap-2 py-7 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
-                <span>
-                  <span class="flex flex-wrap items-center gap-3">
-                    <span class="font-heading text-[1.35rem] font-bold text-navy transition-colors group-hover:text-blue-700 sm:text-[1.5rem]">{s.name[lang]}</span>
-                    {s.periodic && <span class="rounded-full bg-[#e3f4e6] px-2.5 py-0.5 text-[0.75rem] font-semibold text-[#1b6c2f]">{m.services.periodic}</span>}
-                  </span>
-                  <span class="mt-2 block text-[0.95rem] leading-relaxed text-muted">
-                    {(d?.symptoms ?? []).slice(0, 4).map((x) => x.label[lang]).join(" · ") || s.summary[lang]}
-                  </span>
-                </span>
-                <span class="hidden size-11 items-center justify-center rounded-full border border-navy/20 text-navy transition-colors group-hover:border-navy group-hover:bg-navy group-hover:text-white sm:inline-flex" aria-hidden="true">
-                  <Icon name="arrow" class="size-4" />
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <ServiceList lang={lang} />
     </div>
   </section>
 

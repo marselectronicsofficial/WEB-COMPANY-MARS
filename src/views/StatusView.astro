@@ -6,6 +6,7 @@ import { useX } from "@/i18n/extra";
 import { href } from "@/i18n/routes";
 import { graph, breadcrumbSchema } from "@/lib/schema";
 import PageHero from "@/components/PageHero.astro";
+import { kicker } from "@/i18n/kickers";
 import Icon from "@/components/Icon.astro";
 
 interface Props {
@@ -26,12 +27,12 @@ const req = `<span class="font-normal text-muted">(${t.form.required})</span>`;
 ---
 
 <BaseLayout lang={lang} page="status" title={s.title} description={s.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} title={s.heading} lead={s.lead} crumb={x.nav.status} />
+  <PageHero lang={lang} eyebrow={kicker("status", lang)} color="blue" title={s.heading} lead={s.lead} crumb={x.nav.status} />
 
-  <section class="relative -mt-10 pb-24 sm:-mt-14">
+  <section class="relative py-16 lg:py-20">
     <div class="container-site grid gap-6 lg:grid-cols-[1.4fr_1fr]">
       <form
-        class="reveal card-shadow min-w-0 rounded-3xl border border-line bg-white p-5 sm:p-10"
+        class="card-shadow min-w-0 rounded-3xl border border-line bg-white p-5 sm:p-10"
         data-status-form
         data-wa={waLink("").split("?")[0]}
         data-intro={s.waIntro}
@@ -71,7 +72,7 @@ const req = `<span class="font-normal text-muted">(${t.form.required})</span>`;
         <p class="mt-5 flex gap-2 text-[0.85rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{s.note}</p>
       </form>
 
-      <aside class="reveal reveal-d1 min-w-0 space-y-5">
+      <aside class="min-w-0 space-y-5">
         <div class="spot spot-dark relative overflow-hidden rounded-3xl bg-navy-950 p-7 text-white/75 sm:p-8">
           <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
           <div class="relative">

@@ -7,6 +7,7 @@ import { useX } from "@/i18n/extra";
 import { href } from "@/i18n/routes";
 import { graph, breadcrumbSchema } from "@/lib/schema";
 import PageHero from "@/components/PageHero.astro";
+import { kicker } from "@/i18n/kickers";
 import ArticleCard from "@/components/ArticleCard.astro";
 import CtaBand from "@/components/CtaBand.astro";
 
@@ -29,15 +30,15 @@ const jsonLd = graph([
 ---
 
 <BaseLayout lang={lang} page="articles" title={a.title} description={a.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} title={a.heading} lead={a.lead} crumb={x.nav.articles} />
+  <PageHero lang={lang} eyebrow={kicker("articles", lang)} color="orange" title={a.heading} lead={a.lead} crumb={x.nav.articles} />
 
-  <section class="py-24">
+  <section class="py-24 lg:py-32">
     <div class="container-site">
       <h2 class="sr-only">{a.heading}</h2>
-      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="list">
+      <ul class="grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3" role="list">
         {
           items.map((e, i) => (
-            <li class:list={["reveal", `reveal-d${(i % 3) + 1}`]}>
+            <li class:list={[""]}>
               <ArticleCard lang={lang} article={e.data} index={i} />
             </li>
           ))

@@ -16,16 +16,16 @@ const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.
   <div class="p-6 sm:p-8">
     <dl class="space-y-5">
       <div>
-        <dt class="eyebrow flex items-center gap-2"><Icon name="pin" class="size-4" />{t.common.address}</dt>
+        <dt class="flex items-center gap-2 text-[0.85rem] font-semibold text-muted"><Icon name="pin" class="size-4" />{t.common.address}</dt>
         <dd class="mt-2 text-ink">{fullAddress()}</dd>
         <dd class="mt-1 font-mono text-[0.78rem] text-muted">Plus Code {site.address.plusCode}</dd>
       </div>
       <div>
-        <dt class="eyebrow flex items-center gap-2"><Icon name="clock" class="size-4" />{t.common.hours}</dt>
+        <dt class="flex items-center gap-2 text-[0.85rem] font-semibold text-muted"><Icon name="clock" class="size-4" />{t.common.hours}</dt>
         <dd class="mt-2 text-ink">{hours}</dd>
       </div>
       <div>
-        <dt class="eyebrow flex items-center gap-2"><Icon name="whatsapp" class="size-4" />{t.common.whatsapp}</dt>
+        <dt class="flex items-center gap-2 text-[0.85rem] font-semibold text-muted"><Icon name="whatsapp" class="size-4" />{t.common.whatsapp}</dt>
         <dd class="mt-2 text-ink">{site.contact.phoneDisplay}</dd>
       </div>
     </dl>

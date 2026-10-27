@@ -1,4 +1,8 @@
 ---
+/**
+ * Inner-page hero in the homepage language: breadcrumb, circuit-node marker,
+ * a large navy headline and one lead paragraph. No decorative art.
+ */
 import type { Lang } from "@/config/site";
 import { useT } from "@/i18n";
 import { href } from "@/i18n/routes";
@@ -11,30 +15,16 @@ interface Props {
   /** Optional middle breadcrumb, e.g. Services > TV */
   parent?: { label: string; href: string };
   eyebrow?: string;
+  color?: "cyan" | "green" | "orange" | "pink" | "blue";
 }
-const { lang, title, lead, crumb, parent, eyebrow } = Astro.props;
+const { lang, title, lead, crumb, parent, eyebrow, color = "cyan" } = Astro.props;
 const t = useT(lang);
+const node = color === "cyan" ? "" : `eyebrow-${color}`;
 ---
 
-<section class="hero-light relative overflow-hidden border-b border-line/70">
-  <!-- Decorative circuit traces in brand colours -->
-  <svg class="pointer-events-none absolute -right-10 top-0 hidden h-full w-[36rem] md:block" viewBox="0 0 600 400" fill="none" aria-hidden="true">
-    <g stroke="rgba(33,33,97,0.08)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M600 60 H420 V140 H300" /><path d="M600 120 H470 V220 H360" /><path d="M600 260 H500 V320 H380" /><path d="M600 340 H440 V380" />
-    </g>
-    <g stroke="#04abf9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
-      <path class="trace-flow" d="M600 60 H420 V140 H300" /><path class="trace-flow d1" d="M600 120 H470 V220 H360" />
-      <path class="trace-flow d2" d="M600 260 H500 V320 H380" /><path class="trace-flow d3" d="M600 340 H440 V380" />
-    </g>
-    <g fill="#fff" stroke-width="2.2">
-      <circle cx="300" cy="140" r="6" stroke="#1a74c2" /><circle cx="360" cy="220" r="6" stroke="#3cb34b" />
-      <circle cx="380" cy="320" r="6" stroke="#f39616" /><circle cx="440" cy="380" r="6" stroke="#e1286f" />
-    </g>
-  </svg>
-  <img src="/brand/icon-800.webp" alt="" width="800" height="964" class="pointer-events-none absolute -right-16 -top-10 hidden w-[20rem] opacity-[0.07] lg:block" aria-hidden="true" />
-
-  <div class="container-site relative pb-14 pt-10 sm:pb-20 sm:pt-14">
-    <nav aria-label="Breadcrumb" class="reveal">
+<section class="hero-light relative overflow-hidden border-b border-line">
+  <div class="container-site relative pb-16 pt-10 sm:pb-24 sm:pt-14">
+    <nav aria-label="Breadcrumb">
       <ol class="flex flex-wrap items-center gap-2 text-[0.85rem] text-muted">
         <li><a class="hover:text-blue-700" href={href("home", lang)}>{t.common.breadcrumbHome}</a></li>
         {
@@ -46,15 +36,12 @@ const t = useT(lang);
           )
         }
         <li aria-hidden="true">/</li>
-        <li aria-current="page" class="font-semibold text-blue-700">{crumb}</li>
+        <li aria-current="page" class="font-medium text-navy">{crumb}</li>
       </ol>
     </nav>
-    {eyebrow && <p class="reveal pill-light mt-6">{eyebrow}</p>}
-    <h1 class="reveal reveal-d1 mt-5 max-w-3xl text-[2.35rem] font-extrabold text-navy sm:text-[3.1rem] lg:text-[3.5rem]">{title}</h1>
-    <p class="reveal reveal-d2 mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-body">{lead}</p>
-    <div class="brand-rule reveal reveal-d3 mt-8" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="reveal reveal-d3">
-      <slot />
-    </div>
+    <p class:list={["eyebrow mt-10", node]}>{eyebrow ?? crumb}</p>
+    <h1 class="mt-6 max-w-4xl text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.03em] !text-navy sm:text-[3.4rem] xl:text-[4rem]">{title}</h1>
+    <p class="mt-6 max-w-2xl text-[1.1rem] leading-relaxed text-body">{lead}</p>
+    <slot />
   </div>
 </section>

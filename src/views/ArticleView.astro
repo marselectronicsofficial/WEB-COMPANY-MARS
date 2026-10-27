@@ -59,39 +59,46 @@ const jsonLd = graph([
 
 <BaseLayout lang={lang} page="articles" alt={alt} title={`${d.title} | ${site.brand}`} description={d.description} jsonLd={jsonLd} ogType="article">
   <PageHero lang={lang} title={d.title} lead={d.description} crumb={d.category} parent={{ label: x.nav.articles, href: href("articles", lang) }}>
-    <p class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-muted">
+    <p class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9rem] text-muted">
       <span>{a.published} <time datetime={d.publishedAt.toISOString().slice(0, 10)}>{date}</time></span>
       <span>{x.articlesTeaser.minutes(d.readingMinutes)}</span>
       <span>{site.brand}</span>
     </p>
   </PageHero>
 
-  <section class="py-20">
+  <section class="py-20 lg:py-24">
     <div class="container-site grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
       <article class="article-body max-w-[44rem]">
         <Content />
       </article>
-      <aside class="space-y-5 lg:sticky lg:top-28 lg:self-start">
-        {
-          svc && (
-            <a href={serviceHref(svc.slug, lang)} class="spot lift group block rounded-2xl border border-line bg-white p-6">
-              <span class="inline-flex size-11 items-center justify-center rounded-xl bg-mist text-blue-700"><Icon name={svc.icon} class="size-5" /></span>
-              <p class="mt-4 font-bold text-ink">{svc.name[lang]}</p>
-              <p class="mt-1 text-[0.88rem] text-muted">{svc.periodic ? x.serviceDetail.periodicBadge : x.serviceDetail.repairBadge}</p>
-              <span class="mt-4 inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-blue-700">
-                {x.bento.detail}<Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" />
+      <aside class="lg:sticky lg:top-28 lg:self-start">
+        <ul class="border-t border-navy/15" role="list">
+          {
+            svc && (
+              <li class="border-b border-navy/15">
+                <a href={serviceHref(svc.slug, lang)} class="group flex items-center gap-4 py-5">
+                  <span class="min-w-0">
+                    <span class="block text-[0.82rem] text-muted">{svc.periodic ? x.serviceDetail.periodicBadge : x.serviceDetail.repairBadge}</span>
+                    <span class="mt-0.5 block font-heading text-[1.1rem] font-bold text-navy group-hover:text-blue-700">{svc.name[lang]}</span>
+                  </span>
+                  <Icon name="arrow" class="ml-auto size-4 shrink-0 text-navy" />
+                </a>
+              </li>
+            )
+          }
+          <li class="border-b border-navy/15">
+            <a href={href("diagnose", lang)} class="group flex items-center gap-4 py-5">
+              <span class="min-w-0">
+                <span class="block text-[0.82rem] text-muted">{x.nav.diagnoseDesc}</span>
+                <span class="mt-0.5 block font-heading text-[1.1rem] font-bold text-navy group-hover:text-blue-700">{x.nav.diagnose}</span>
               </span>
+              <Icon name="arrow" class="ml-auto size-4 shrink-0 text-navy" />
             </a>
-          )
-        }
-        <a href={href("diagnose", lang)} class="spot spot-dark group block overflow-hidden rounded-2xl bg-navy-950 p-6 text-white/70">
-          <Icon name="search" class="size-6 text-cyan" />
-          <p class="mt-4 font-bold text-white">{x.nav.diagnose}</p>
-          <p class="mt-1 text-[0.88rem]">{x.nav.diagnoseDesc}</p>
-        </a>
+          </li>
+        </ul>
         {
           sibling && (
-            <a href={alt[lang === "id" ? "en" : "id"]} hreflang={lang === "id" ? "en" : "id"} class="inline-flex items-center gap-2 text-[0.9rem] font-medium text-blue-700 underline underline-offset-4">
+            <a href={alt[lang === "id" ? "en" : "id"]} hreflang={lang === "id" ? "en" : "id"} class="mt-6 inline-flex items-center gap-2 text-[0.9rem] font-medium text-blue-700 underline underline-offset-4">
               <Icon name="globe" class="size-4" />
               {a.otherLang}
             </a>
@@ -103,15 +110,15 @@ const jsonLd = graph([
 
   {
     more.length > 0 && (
-      <section class="border-t border-line bg-paper py-20">
+      <section class="bg-section py-24 lg:py-28">
         <div class="container-site">
           <div class="flex items-end justify-between gap-6">
-            <h2 class="text-[1.8rem] font-extrabold">{x.articlesTeaser.title}</h2>
+            <h2 class="text-[2.1rem] font-extrabold leading-[1.08] !text-navy">{x.articlesTeaser.title}</h2>
             <a href={href("articles", lang)} class="link hidden font-semibold sm:inline-flex">{a.back}</a>
           </div>
-          <ul class="mt-10 grid gap-5 md:grid-cols-3" role="list">
+          <ul class="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-3" role="list">
             {more.map((e, i) => (
-              <li class="reveal">
+              <li >
                 <ArticleCard lang={lang} article={e.data} index={i + 1} />
               </li>
             ))}

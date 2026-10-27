@@ -1,6 +1,8 @@
 ---
+/** Director profile on a flat navy band, matching the homepage owner section. */
 import { site, type Lang } from "@/config/site";
 import { useT } from "@/i18n";
+import { useHome } from "@/i18n/home";
 import PhotoSlot from "./PhotoSlot.astro";
 import Icon from "./Icon.astro";
 
@@ -9,34 +11,34 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useT(lang);
+const m = useHome(lang);
 ---
 
-<div class="grid gap-10 md:grid-cols-[minmax(0,20rem)_1fr] md:items-start lg:gap-16">
-  <figure class="max-w-[20rem]">
+<div class="grid gap-12 md:grid-cols-[minmax(0,22rem)_1fr] md:items-center lg:gap-20">
+  <figure class="max-w-[22rem]">
     <PhotoSlot
       src={site.owner.photo}
       alt={`${site.owner.name}, ${site.owner.role[lang]} ${site.legalName}`}
-      label={t.common.photoPending}
+      label={m.owner.photoPending}
       ratio="portrait"
       width={960}
       height={1200}
+      tone="dark"
+      spec={m.owner.photoSpec}
     />
-    <figcaption class="mt-4 border-l-2 border-blue pl-4">
-      <span class="block font-heading text-[1.25rem] font-bold text-ink">{site.owner.name}</span>
-      <span class="block text-[0.92rem] text-muted">{site.owner.role[lang]}, {site.legalName}</span>
-    </figcaption>
   </figure>
   <div>
-    <p class="eyebrow">{t.about.owner.eyebrow}</p>
-    <h2 class="mt-3 text-[1.85rem] font-bold sm:text-[2.25rem]">{site.owner.name}</h2>
-    <div class="prose-site mt-5 max-w-2xl text-[1.02rem] leading-relaxed">
+    <p class="eyebrow eyebrow-dark">{t.about.owner.eyebrow}</p>
+    <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-white sm:text-[2.6rem]">{site.owner.name}</h2>
+    <p class="mt-2 text-white/65">{site.owner.role[lang]}, {site.legalName}</p>
+    <div class="prose-site mt-6 max-w-xl text-[1.06rem] leading-relaxed text-white/80">
       {t.about.owner.bio.map((p) => <p>{p}</p>)}
     </div>
-    <ul class="mt-7 grid gap-3 sm:grid-cols-3" role="list">
+    <ul class="mt-8 max-w-xl border-t border-white/15" role="list">
       {
         t.about.owner.strengths.map((s) => (
-          <li class="flex gap-2.5 rounded-md border border-line p-4 text-[0.92rem] text-ink">
-            <Icon name="check" class="mt-0.5 size-4 shrink-0 text-green-700" />
+          <li class="flex gap-4 border-b border-white/15 py-4 text-white">
+            <Icon name="check" class="mt-1 size-4 shrink-0 text-cyan" />
             {s}
           </li>
         ))

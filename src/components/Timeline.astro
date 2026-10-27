@@ -1,4 +1,5 @@
 ---
+/** Company milestones on one trace, same node pattern as the homepage process. */
 import type { Lang } from "@/config/site";
 import { useT } from "@/i18n";
 
@@ -7,36 +8,21 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useT(lang);
-const last = t.timeline.length - 1;
+const colors = ["bg-green", "bg-orange", "bg-cyan"];
 ---
 
-<div class="relative" data-progress>
-  <div class="absolute left-0 right-0 top-[1.15rem] hidden h-[2px] bg-line md:block" aria-hidden="true">
-    <div class="progress-line h-full bg-gradient-to-r from-navy via-blue to-cyan"></div>
-  </div>
-  <ol class="relative grid gap-5 md:grid-cols-3" role="list">
+<div class="relative">
+  <span aria-hidden="true" class="pointer-events-none absolute left-[0.6rem] top-3 h-[calc(100%-1.5rem)] w-[3px] bg-navy/10 md:left-0 md:top-[0.6rem] md:h-[3px] md:w-full"></span>
+  <ol class="relative grid gap-12 md:grid-cols-3 md:gap-10" role="list">
     {
       t.timeline.map((item, i) => (
-        <li class="relative">
-          <span
-            class:list={[
-              "relative z-10 hidden size-9 items-center justify-center rounded-full ring-8 ring-white md:inline-flex",
-              i === last ? "bg-cyan" : "bg-navy",
-            ]}
-            aria-hidden="true"
-          >
-            <span class="size-2.5 rounded-full bg-white" />
+        <li class="relative pl-10 md:pl-0 md:pt-10">
+          <span class="absolute left-0 top-0 inline-flex size-[1.4rem] items-center justify-center rounded-full bg-white ring-[3px] ring-navy" aria-hidden="true">
+            <span class:list={["size-2 rounded-full", colors[i % colors.length]]}></span>
           </span>
-          <div
-            class:list={[
-              "spot lift mt-0 rounded-2xl border p-6 md:mt-6 sm:p-7",
-              i === last ? "spot-dark border-navy bg-navy-950 text-white/75" : "border-line bg-white",
-            ]}
-          >
-            <p class:list={["font-heading text-[2.6rem] font-extrabold leading-none tracking-tight", i === last ? "text-cyan" : "text-navy"]}>{item.year}</p>
-            <h3 class:list={["mt-4 text-[1.15rem] font-bold", i === last && "!text-white"]}>{item.title}</h3>
-            <p class="mt-2 text-[0.95rem] leading-relaxed">{item.text}</p>
-          </div>
+          <p class="font-heading text-[2.6rem] font-extrabold leading-none tracking-tight text-navy">{item.year}</p>
+          <h3 class="mt-4 text-[1.15rem] font-bold !text-navy">{item.title}</h3>
+          <p class="mt-2 max-w-sm text-[0.96rem] leading-relaxed">{item.text}</p>
         </li>
       ))
     }

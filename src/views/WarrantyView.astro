@@ -5,8 +5,10 @@ import { useT } from "@/i18n";
 import { href } from "@/i18n/routes";
 import { graph, breadcrumbSchema } from "@/lib/schema";
 import PageHero from "@/components/PageHero.astro";
+import { kicker } from "@/i18n/kickers";
 import SectionHead from "@/components/SectionHead.astro";
 import Icon from "@/components/Icon.astro";
+import CtaBand from "@/components/CtaBand.astro";
 
 interface Props {
   lang: Lang;
@@ -23,54 +25,54 @@ const jsonLd = graph([
 ---
 
 <BaseLayout lang={lang} page="warranty" title={w.title} description={w.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} title={w.heading} lead={w.lead} crumb={t.nav.warranty} />
+  <PageHero lang={lang} eyebrow={kicker("warranty", lang)} color="green" title={w.heading} lead={w.lead} crumb={t.nav.warranty} />
 
-  <section class="py-24 lg:py-28">
+  <!-- Key facts: same quiet row as the homepage proof strip -->
+  <section aria-label={w.overview.eyebrow} class="border-b border-line bg-white">
+    <dl class="container-site grid gap-y-8 py-10 md:grid-cols-3 lg:py-14">
+      {
+        w.overview.items.map((item, i) => (
+          <div class:list={["flex flex-col gap-2 md:px-8", i > 0 && "md:border-l md:border-line", i === 0 && "md:pl-0"]}>
+            <dt class="order-2 text-[0.92rem] text-muted">{item.label}</dt>
+            <dd class="order-1 font-heading text-[1.5rem] font-extrabold leading-tight text-navy">{item.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="bg-section py-24 lg:py-32">
     <div class="container-site">
-      <p class="eyebrow">{w.overview.eyebrow}</p>
-      <dl class="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
-        {
-          w.overview.items.map((item, i) => (
-            <div class:list={["p-7", i === 0 ? "bg-navy text-white" : "bg-white"]}>
-              <dt class:list={["font-mono text-[0.75rem] uppercase tracking-[0.1em]", i === 0 ? "text-cyan" : "text-muted"]}>
-                {item.label}
-              </dt>
-              <dd class:list={["mt-3 font-heading text-[1.35rem] font-bold leading-snug", i === 0 ? "text-white" : "text-ink"]}>
-                {item.value}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
+      <SectionHead eyebrow={w.process.eyebrow} title={lang === "id" ? "Cara mengajukan klaim." : "How to make a claim."} color="pink" />
+      <div class="relative mt-16">
+        <span aria-hidden="true" class="pointer-events-none absolute left-[0.6rem] top-3 h-[calc(100%-1.5rem)] w-[3px] bg-navy/10 lg:left-0 lg:top-[0.6rem] lg:h-[3px] lg:w-full"></span>
+        <ol class="relative grid gap-12 lg:grid-cols-4 lg:gap-8" role="list">
+          {
+            w.process.steps.map((step, i) => (
+              <li class="relative pl-10 lg:pl-0 lg:pt-10">
+                <span class="absolute left-0 top-0 inline-flex size-[1.4rem] items-center justify-center rounded-full bg-white ring-[3px] ring-navy" aria-hidden="true">
+                  <span class:list={["size-2 rounded-full", ["bg-cyan", "bg-green", "bg-orange", "bg-pink"][i % 4]]}></span>
+                </span>
+                <p class="font-mono text-[0.78rem] text-muted">{String(i + 1).padStart(2, "0")}</p>
+                <h3 class="mt-2 text-[1.15rem] font-bold !text-navy">{step.title}</h3>
+                <p class="mt-2 text-[0.96rem] leading-relaxed">{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <a href={waLink(t.wa.warranty)} target="_blank" rel="noopener" class="btn btn-wa mt-14 !min-h-[3.4rem] !px-7 text-[1.02rem]"><Icon name="whatsapp" class="size-5" />{t.cta.whatsapp}</a>
     </div>
   </section>
 
-  <section class="border-t border-line bg-paper py-24 lg:py-28">
-    <div class="container-site">
-      <SectionHead title={w.process.eyebrow} />
-      <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">
-        {
-          w.process.steps.map((step, i) => (
-            <li class="rounded-2xl border border-line bg-white p-6">
-              <span class="font-mono text-[0.8rem] text-blue-700">{String(i + 1).padStart(2, "0")}</span>
-              <h3 class="mt-3 text-[1.1rem] font-bold">{step.title}</h3>
-              <p class="mt-2 text-[0.95rem] leading-relaxed">{step.text}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <a href={waLink(t.wa.warranty)} target="_blank" rel="noopener" class="btn btn-wa mt-8"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
-    </div>
-  </section>
-
-  <section class="py-24 lg:py-28">
-    <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-      <SectionHead eyebrow={w.terms.eyebrow} title={w.terms.title} lead={w.terms.intro} />
-      <ol class="divide-y divide-line rounded-2xl border border-line bg-white" role="list">
+  <section class="py-24 lg:py-32">
+    <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+      <SectionHead eyebrow={w.terms.eyebrow} title={w.terms.title} lead={w.terms.intro} color="blue" />
+      <ol class="border-t border-navy/15" role="list">
         {
           w.terms.items.map((term, i) => (
-            <li class="flex gap-4 p-5">
-              <span class="font-mono text-[0.8rem] text-muted">{i + 1}.</span>
+            <li class="flex gap-5 border-b border-navy/15 py-5">
+              <span class="font-mono text-[0.8rem] text-muted">{String(i + 1).padStart(2, "0")}</span>
               <span class="leading-relaxed text-ink">{term}</span>
             </li>
           ))
@@ -78,4 +80,5 @@ const jsonLd = graph([
       </ol>
     </div>
   </section>
+  <CtaBand lang={lang} waMessage={t.wa.warranty} />
 </BaseLayout>

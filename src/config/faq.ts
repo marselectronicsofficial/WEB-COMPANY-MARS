@@ -39,6 +39,30 @@ export const faq: FaqItem[] = [
     },
   },
   {
+    group: "umum",
+    q: { id: "Perangkat apa saja yang bisa diperbaiki di Mars Electronics?", en: "Which devices does Mars Electronics repair?" },
+    a: {
+      id: "Laptop dan komputer, smartphone dan perangkat komunikasi, TV LED dan LCD serta perangkat audio-video, elektronik rumah tangga, AC (termasuk cuci dan servis berkala), dan perangkat elektronik kantor. Untuk perangkat lain, tanyakan dulu lewat WhatsApp.",
+      en: "Laptops and computers, smartphones and communication devices, LED and LCD TVs and audio-visual equipment, home appliances, air conditioners (including cleaning and periodic servicing) and office electronics. For anything else, ask us on WhatsApp first.",
+    },
+  },
+  {
+    group: "umum",
+    q: { id: "Apakah teknisi bisa datang ke rumah atau kantor?", en: "Can a technician come to my home or office?" },
+    a: {
+      id: "Bisa, untuk area Depok. Jadwal dan biaya kunjungan kami konfirmasi lebih dulu lewat WhatsApp.",
+      en: "Yes, within Depok. We confirm the visit schedule and charges with you on WhatsApp first.",
+    },
+  },
+  {
+    group: "umum",
+    q: { id: "Apakah pelanggan dari luar Depok bisa servis di sini?", en: "Can customers from outside Depok use your service?" },
+    a: {
+      id: "Bisa. Pelanggan dari Bekasi, Tangerang, dan Bogor pernah datang langsung ke workshop, dan ada pelanggan dari Jawa Timur yang mengirimkan perangkatnya. Hubungi kami lewat WhatsApp dulu untuk membicarakan pengiriman.",
+      en: "Yes. Customers from Bekasi, Tangerang and Bogor have come to the workshop in person, and one customer sent their device from East Java. Message us on WhatsApp first to arrange shipping.",
+    },
+  },
+  {
     group: "biaya",
     q: { id: "Berapa biaya servisnya?", en: "How much does a repair cost?" },
     a: {

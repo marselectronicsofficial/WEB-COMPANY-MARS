@@ -1,6 +1,5 @@
 ---
 import type { Lang } from "@/config/site";
-import { services } from "@/config/services";
 import { useX } from "@/i18n/extra";
 import { articleHref } from "@/i18n/routes";
 import Icon from "./Icon.astro";
@@ -20,29 +19,20 @@ interface Props {
 }
 const { lang, article, index = 0 } = Astro.props;
 const x = useX(lang);
-const svc = services.find((s) => s.slug === article.service);
 const date = article.publishedAt.toLocaleDateString(lang === "en" ? "en-GB" : "id-ID", { day: "numeric", month: "long", year: "numeric" });
-const tints = ["from-[#1a74c2] to-[#212161]", "from-[#2a358f] to-[#0c0c2e]", "from-[#04abf9] to-[#2a358f]", "from-[#212161] to-[#16164a]"];
+const tints = ["text-blue-700", "text-[#1b6c2f]", "text-[#7d4700]", "text-pink-700"];
 ---
 
-<article class="spot lift group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white">
-  <div class={`relative flex h-40 items-end overflow-hidden bg-gradient-to-br p-5 ${tints[index % tints.length]}`}>
-    <div class="grid-lines absolute inset-0 opacity-70" aria-hidden="true"></div>
-    <span class="absolute right-5 top-5 inline-flex size-12 items-center justify-center rounded-xl bg-white/10 text-white ring-1 ring-white/20">
-      <Icon name={svc?.icon ?? "chip"} class="size-6" />
-    </span>
-    <span class="relative rounded-full bg-white/15 px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-white ring-1 ring-white/20">{article.category}</span>
-  </div>
-  <div class="flex flex-1 flex-col p-6">
-    <p class="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-muted">
-      <time datetime={article.publishedAt.toISOString().slice(0, 10)}>{date}</time> · {x.articlesTeaser.minutes(article.readingMinutes)}
-    </p>
-    <h3 class="mt-3 text-[1.15rem] font-bold leading-snug">
-      <a href={articleHref(article.slug, lang)} class="after:absolute after:inset-0">{article.title}</a>
-    </h3>
-    <p class="mt-2 line-clamp-3 text-[0.93rem] leading-relaxed">{article.description}</p>
-    <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.9rem] font-semibold text-blue-700" aria-hidden="true">
-      {x.articlesTeaser.read}<Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" />
-    </span>
-  </div>
+<article class="group relative flex h-full flex-col border-t-[3px] border-navy pt-6">
+  <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.85rem]">
+    <span class={`font-semibold ${tints[index % tints.length]}`}>{article.category}</span>
+    <span class="text-muted"><time datetime={article.publishedAt.toISOString().slice(0, 10)}>{date}</time> · {x.articlesTeaser.minutes(article.readingMinutes)}</span>
+  </p>
+  <h3 class="mt-4 text-[1.35rem] font-bold leading-snug !text-navy group-hover:!text-blue-700">
+    <a href={articleHref(article.slug, lang)} class="after:absolute after:inset-0">{article.title}</a>
+  </h3>
+  <p class="mt-3 line-clamp-3 text-[0.97rem] leading-relaxed">{article.description}</p>
+  <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.92rem] font-medium text-blue-700 underline decoration-blue-700/30 underline-offset-4" aria-hidden="true">
+    {x.articlesTeaser.read}<Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" />
+  </span>
 </article>

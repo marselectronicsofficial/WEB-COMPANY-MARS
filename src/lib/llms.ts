@@ -1,0 +1,122 @@
+/**
+ * Builds /llms.txt and /llms-full.txt from the same config the site renders,
+ * so AI assistants read exactly the facts shown on the pages.
+ * Format: https://llmstxt.org (Markdown, H1 + summary + link sections).
+ */
+import { getCollection } from "astro:content";
+import { site, fullAddress } from "@/config/site";
+import { services } from "@/config/services";
+import { serviceDetails } from "@/config/service-details";
+import { faq } from "@/config/faq";
+import { href, serviceHref, articleHref } from "@/i18n/routes";
+
+const abs = (p: string) => new URL(p, site.url).href;
+
+function facts(): string[] {
+  return [
+    `- Nama usaha: ${site.brand} (badan usaha ${site.legalName}, berbentuk CV)`,
+    `- Bidang: jasa perbaikan (servis) perangkat elektronik`,
+    `- Beroperasi sejak: ${site.since}; berbadan hukum sejak ${site.legalSince}`,
+    `- Pimpinan: ${site.owner.name}, ${site.owner.role.id}`,
+    `- Alamat workshop: ${fullAddress()}`,
+    `- Peta: ${site.address.mapsUrl}`,
+    `- Jam buka: ${site.hours.open.replace(":", ".")} sampai ${site.hours.close.replace(":", ".")} WIB`,
+    `- WhatsApp: ${site.contact.phoneDisplay} (https://wa.me/${site.contact.whatsapp})`,
+    `- Email: ${site.contact.email}`,
+    `- Layanan di lokasi pelanggan: teknisi bisa datang untuk area Depok; antar jemput perangkat tersedia untuk Depok dan sekitarnya`,
+    `- Garansi: setiap perbaikan bergaransi 1 bulan sejak serah terima, untuk keluhan yang sama`,
+    `- Harga: tidak dipublikasikan; estimasi biaya diberikan setelah perangkat diperiksa, pengerjaan dimulai setelah pelanggan setuju`,
+    `- Ulasan Google Maps: ${site.googleReviews.rating} dari 5 berdasarkan ${site.googleReviews.count} ulasan (ulasan ${site.googleReviews.periodLabel.id})`,
+    `- Pelanggan: perorangan, serta terbuka untuk kerja sama dengan kantor, sekolah, kampus, hotel, fasilitas kesehatan dan institusi`,
+    `- Instagram: ${site.social.instagram}`,
+  ];
+}
+
+export async function buildLlms(full: boolean): Promise<string> {
+  const articles = (await getCollection("articles")).sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+  const out: string[] = [];
+
+  out.push(`# ${site.brand}`);
+  out.push("");
+  out.push(
+    `> ${site.brand} (${site.legalName}) adalah bengkel servis elektronik di Cilodong, Kota Depok, Jawa Barat, beroperasi sejak ${site.since}. Memperbaiki laptop dan komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat elektronik kantor untuk pelanggan perorangan maupun perusahaan. Perangkat diperiksa dulu, biaya disepakati, baru dikerjakan, dengan garansi 1 bulan. Kontak utama lewat WhatsApp ${site.contact.phoneDisplay}.`,
+  );
+  out.push("");
+  out.push(
+    `${site.brand} is an electronics repair workshop in Cilodong, Depok (West Java, Indonesia), operating since ${site.since}. It repairs laptops, phones, TVs, home appliances, air conditioners and office electronics, with a one-month warranty. English pages live under ${abs("/en/")}.`,
+  );
+  out.push("");
+  out.push("## Fakta usaha");
+  out.push("");
+  out.push(...facts());
+  out.push("");
+
+  out.push("## Layanan");
+  out.push("");
+  for (const s of services) {
+    out.push(`- [${s.name.id}](${abs(serviceHref(s.slug, "id"))}): ${s.summary.id}`);
+  }
+  out.push("");
+
+  if (full) {
+    for (const s of services) {
+      const d = serviceDetails.find((x) => x.slug === s.slug);
+      if (!d) continue;
+      out.push(`### ${s.name.id}`);
+      out.push("");
+      out.push(d.intro.id);
+      out.push("");
+      out.push("Gejala yang sering ditangani:");
+      for (const sym of d.symptoms) out.push(`- ${sym.label.id}: ${sym.advice.id}`);
+      out.push("");
+      out.push(`Yang diperiksa: ${d.checks.id.join("; ")}.`);
+      out.push("");
+      for (const f of d.faq) {
+        out.push(`- T: ${f.q.id}`);
+        out.push(`  J: ${f.a.id}`);
+      }
+      out.push("");
+    }
+  }
+
+  out.push("## Halaman utama");
+  out.push("");
+  out.push(`- [Beranda](${abs(href("home", "id"))}): profil singkat, cerita pelanggan, layanan dan lokasi`);
+  out.push(`- [Tentang](${abs(href("about", "id"))}): sejarah sejak ${site.since}, pimpinan, legalitas badan usaha`);
+  out.push(`- [Layanan](${abs(href("services", "id"))}): daftar layanan dan alur servis`);
+  out.push(`- [Korporat](${abs(href("corporate", "id"))}): layanan untuk perusahaan dan institusi`);
+  out.push(`- [Portofolio](${abs(href("portfolio", "id"))}): rekam jejak perbaikan dari ulasan Google`);
+  out.push(`- [Garansi](${abs(href("warranty", "id"))}): ketentuan dan cara klaim garansi 1 bulan`);
+  out.push(`- [Kontak](${abs(href("contact", "id"))}): alamat, peta, jam buka, WhatsApp, email`);
+  out.push(`- [FAQ](${abs(href("faq", "id"))}): pertanyaan umum soal servis, biaya, garansi, kerja sama`);
+  out.push(`- [Cek gejala](${abs(href("diagnose", "id"))}): langkah aman pertama sebelum membawa perangkat`);
+  out.push("");
+
+  out.push("## Artikel");
+  out.push("");
+  for (const a of articles.filter((x) => x.data.lang === "id")) {
+    out.push(`- [${a.data.title}](${abs(articleHref(a.data.slug, "id"))}): ${a.data.description}`);
+  }
+  out.push("");
+
+  if (full) {
+    out.push("## Pertanyaan umum");
+    out.push("");
+    for (const f of faq) {
+      out.push(`### ${f.q.id}`);
+      out.push("");
+      out.push(f.a.id);
+      out.push("");
+    }
+  }
+
+  out.push("## Optional");
+  out.push("");
+  out.push(`- [English site](${abs(href("home", "en"))}): the same information in English`);
+  for (const a of articles.filter((x) => x.data.lang === "en")) {
+    out.push(`- [${a.data.title}](${abs(articleHref(a.data.slug, "en"))}): ${a.data.description}`);
+  }
+  if (!full) out.push(`- [Versi lengkap](${abs("/llms-full.txt")}): detail tiap layanan, gejala, dan semua FAQ`);
+  out.push("");
+  return out.join("\n");
+}

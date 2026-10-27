@@ -13,6 +13,7 @@ import SectionHead from "@/components/SectionHead.astro";
 import FaqList from "@/components/FaqList.astro";
 import ProcessSteps from "@/components/ProcessSteps.astro";
 import CtaBand from "@/components/CtaBand.astro";
+import ServiceList from "@/components/ServiceList.astro";
 import Icon from "@/components/Icon.astro";
 
 interface Props {
@@ -25,12 +26,11 @@ const x = useX(lang);
 const sd = x.serviceDetail;
 const service = services.find((s) => s.slug === slug)!;
 const detail = serviceDetails.find((d) => d.slug === slug)!;
-const others = services.filter((s) => s.slug !== slug);
 
 const article = (await getCollection("articles", (a) => a.data.lang === lang && a.data.service === slug))[0];
 
 const urgencyStyle = {
-  low: "bg-green/12 text-green-700",
+  low: "bg-[#e3f4e6] text-[#1b6c2f]",
   medium: "bg-orange/15 text-[#7d4700]",
   high: "bg-pink/12 text-pink-700",
 } as const;
@@ -62,6 +62,12 @@ const jsonLd = graph([
     { name: service.name[lang], url: pageUrl },
   ]),
 ]);
+const clip = (text: string, max = 165) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(" ", max - 1))}…`);
+const metaDesc = clip(
+  lang === "id"
+    ? `${service.name[lang]} di Cilodong, Depok. ${service.summary[lang]} Garansi 1 bulan.`
+    : `${service.name[lang]} in Cilodong, Depok. ${service.summary[lang]} One-month warranty.`,
+);
 const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
 ---
 
@@ -70,7 +76,7 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
   page="services"
   alt={{ id: serviceHref(slug, "id"), en: serviceHref(slug, "en") }}
   title={`${service.name[lang]} ${sd.titleSuffix}`}
-  description={detail.intro[lang].slice(0, 160)}
+  description={metaDesc}
   jsonLd={jsonLd}
 >
   <PageHero
@@ -82,71 +88,69 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
     eyebrow={service.periodic ? sd.periodicBadge : sd.repairBadge}
   >
     <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-      <a href={waLink(waMsg)} target="_blank" rel="noopener" class="btn btn-wa !rounded-full !px-7"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+      <a href={waLink(waMsg)} target="_blank" rel="noopener" class="btn btn-wa !min-h-[3.4rem] !px-7 text-[1.02rem]"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
     </div>
   </PageHero>
 
-  <!-- Symptoms -->
-  <section class="py-24 lg:py-28">
+  <!-- Symptoms: hairline rows, two columns -->
+  <section class="py-24 lg:py-32">
     <div class="container-site">
-      <SectionHead eyebrow={sd.symptomsEyebrow} title={sd.symptomsTitle} />
-      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      <SectionHead eyebrow={sd.symptomsEyebrow} title={sd.symptomsTitle} color="green" />
+      <ul class="mt-14 grid border-t border-navy/15 lg:grid-cols-2 lg:gap-x-16" role="list">
         {
-          detail.symptoms.map((sym, i) => (
-            <li class:list={["reveal spot lift flex flex-col rounded-2xl border border-line bg-white p-6", `reveal-d${(i % 3) + 1}`]}>
-              <span class={`self-start rounded-full px-2.5 py-1 text-[0.72rem] font-semibold ${urgencyStyle[sym.urgency]}`}>{x.quick.urgency[sym.urgency]}</span>
-              <h3 class="mt-3 text-[1.1rem] font-bold">{sym.label[lang]}</h3>
-              <p class="mt-3 text-[0.94rem] leading-relaxed">{sym.advice[lang]}</p>
-              <a href={waLink(`${waMsg}${sym.label[lang]}`)} target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.88rem] font-semibold text-green-700">
+          detail.symptoms.map((sym) => (
+            <li class="flex flex-col border-b border-navy/15 py-7">
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="text-[1.25rem] font-bold !text-navy">{sym.label[lang]}</h3>
+                <span class={`rounded-full px-2.5 py-0.5 text-[0.75rem] font-semibold ${urgencyStyle[sym.urgency]}`}>{x.quick.urgency[sym.urgency]}</span>
+              </div>
+              <p class="mt-2 max-w-xl text-[0.97rem] leading-relaxed">{sym.advice[lang]}</p>
+              <a href={waLink(`${waMsg}${sym.label[lang]}`)} target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1.5 self-start text-[0.9rem] font-semibold text-green-700 hover:underline">
                 <Icon name="whatsapp" class="size-4" />{lang === "id" ? "Tanya lewat WhatsApp" : "Ask on WhatsApp"}
               </a>
             </li>
           ))
         }
       </ul>
-      <p class="reveal mt-6 flex gap-2 text-[0.88rem] text-muted"><Icon name="shield" class="mt-0.5 size-4 shrink-0" />{x.quick.disclaimer}</p>
+      <p class="mt-8 flex gap-2 text-[0.88rem] text-muted"><Icon name="shield" class="mt-0.5 size-4 shrink-0" />{x.quick.disclaimer}</p>
     </div>
   </section>
 
-  <!-- Checks + tips -->
-  <section class="bg-paper py-24 lg:py-28">
-    <div class="container-site grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-      <div class="reveal spot spot-dark relative overflow-hidden rounded-3xl bg-navy-950 p-7 text-white/75 sm:p-10">
-        <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
-        <div class="relative">
-          <p class="eyebrow !text-cyan">{sd.checksEyebrow}</p>
-          <h2 class="mt-3 text-[1.8rem] font-extrabold !text-white">{sd.checksTitle}</h2>
-          <ol class="mt-8 space-y-3" role="list">
-            {
-              detail.checks[lang].map((c, i) => (
-                <li class="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
-                  <span class="font-mono text-[0.78rem] text-cyan">{String(i + 1).padStart(2, "0")}</span>
-                  <span class="text-white">{c}</span>
-                </li>
-              ))
-            }
-          </ol>
-        </div>
+  <!-- Checks + tips: flat navy band -->
+  <section class="bg-navy py-24 text-white/80 lg:py-32">
+    <div class="container-site grid gap-16 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p class="eyebrow eyebrow-dark">{sd.checksEyebrow}</p>
+        <h2 class="mt-5 text-[2rem] font-extrabold leading-[1.08] !text-white sm:text-[2.4rem]">{sd.checksTitle}</h2>
+        <ol class="mt-10 border-t border-white/15" role="list">
+          {
+            detail.checks[lang].map((c, i) => (
+              <li class="flex items-baseline gap-5 border-b border-white/15 py-4">
+                <span class="font-mono text-[0.8rem] text-cyan">{String(i + 1).padStart(2, "0")}</span>
+                <span class="text-[1.02rem] text-white">{c}</span>
+              </li>
+            ))
+          }
+        </ol>
       </div>
-      <div class="reveal reveal-d1 rounded-3xl border border-line bg-white p-7 sm:p-10">
-        <p class="eyebrow">{sd.tipsEyebrow}</p>
-        <ul class="mt-6 space-y-5" role="list">
+      <div>
+        <p class="eyebrow eyebrow-dark eyebrow-green">{sd.tipsEyebrow}</p>
+        <ul class="mt-8 space-y-5 lg:mt-[5.4rem]" role="list">
           {
             detail.tips[lang].map((tip) => (
-              <li class="flex gap-3.5">
-                <span class="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-green/12 text-green-700"><Icon name="check" class="size-4" /></span>
-                <span class="leading-relaxed text-ink">{tip}</span>
+              <li class="flex gap-4">
+                <Icon name="check" class="mt-1 size-4 shrink-0 text-green" />
+                <span class="leading-relaxed text-white/85">{tip}</span>
               </li>
             ))
           }
         </ul>
         {
           article && (
-            <a href={articleHref(article.data.slug, lang)} class="group mt-8 flex items-center gap-4 rounded-2xl border border-line bg-paper p-4 hover:border-blue/40">
-              <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-navy text-cyan"><Icon name="doc" class="size-5" /></span>
-              <span class="min-w-0">
-                <span class="block font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">{sd.relatedArticle}</span>
-                <span class="mt-0.5 block font-semibold leading-snug text-ink group-hover:text-blue-700">{article.data.title}</span>
+            <a href={articleHref(article.data.slug, lang)} class="group mt-10 block border-l-2 border-cyan pl-5">
+              <span class="block text-[0.85rem] text-white/60">{sd.relatedArticle}</span>
+              <span class="mt-1 inline-flex items-center gap-1.5 font-heading text-[1.15rem] font-bold leading-snug text-white underline decoration-white/30 underline-offset-[6px] group-hover:decoration-white">
+                {article.data.title}
               </span>
             </a>
           )
@@ -158,38 +162,26 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
   <!-- Process -->
   <section class="py-24 lg:py-28">
     <div class="container-site">
-      <SectionHead eyebrow={x.process.eyebrow} title={x.process.title} />
-      <div class="mt-14">
+      <SectionHead eyebrow={x.process.eyebrow} title={x.process.title} color="pink" />
+      <div class="mt-16">
         <ProcessSteps lang={lang} />
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="bg-paper py-24 lg:py-28">
+  <section class="bg-section py-24 lg:py-28">
     <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-      <SectionHead eyebrow={sd.faqEyebrow} title={service.name[lang]} lead={t.common.priceNote} />
-      <div class="reveal"><FaqList lang={lang} items={detail.faq} openFirst /></div>
+      <SectionHead eyebrow={sd.faqEyebrow} title={service.name[lang]} lead={t.common.priceNote} color="blue" />
+      <div ><FaqList lang={lang} items={detail.faq} openFirst /></div>
     </div>
   </section>
 
   <!-- Related -->
   <section class="py-24 lg:py-28">
-    <div class="container-site">
-      <SectionHead title={sd.related} />
-      <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="list">
-        {
-          others.map((s) => (
-            <li class="reveal">
-              <a href={serviceHref(s.slug, lang)} class="spot lift group flex items-center gap-4 rounded-2xl border border-line bg-white p-5">
-                <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-mist text-blue-700"><Icon name={s.icon} class="size-5" /></span>
-                <span class="font-semibold text-ink">{s.name[lang]}</span>
-                <Icon name="arrow" class="ml-auto size-4 text-muted transition-transform group-hover:translate-x-1" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="container-site grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <SectionHead eyebrow={t.nav.services} title={sd.related} color="orange" />
+      <ServiceList lang={lang} exclude={slug} compact />
     </div>
   </section>
 

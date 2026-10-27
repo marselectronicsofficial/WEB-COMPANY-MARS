@@ -61,7 +61,7 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
                     <ul class="grid grid-cols-2 gap-1">
                       {services.map((s) => (
                         <li>
-                          <a href={serviceHref(s.slug, lang)} class="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-paper">
+                          <a href={serviceHref(s.slug, lang)} class="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-section">
                             <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-mist text-blue-700">
                               <Icon name={s.icon} class="size-[1.15rem]" />
                             </span>
@@ -116,7 +116,7 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
                 {
                   helpItems.map((h) => (
                     <li>
-                      <a href={href(h.key, lang)} class="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-paper">
+                      <a href={href(h.key, lang)} class="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-section">
                         <Icon name={h.icon} class="mt-0.5 size-[1.15rem] shrink-0 text-blue-700" />
                         <span>
                           <span class="block text-[0.9rem] font-semibold text-ink">{label(h.key)}</span>
@@ -183,7 +183,7 @@ const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transi
         {
           helpItems.map((h) => (
             <li>
-              <a href={href(h.key, lang)} class="flex h-full items-center gap-2.5 rounded-xl border border-line bg-paper p-3 text-[0.9rem] text-ink">
+              <a href={href(h.key, lang)} class="flex h-full items-center gap-2.5 rounded-xl border border-line bg-section p-3 text-[0.9rem] text-ink">
                 <Icon name={h.icon} class="size-4 shrink-0 text-blue-700" />
                 {label(h.key)}
               </a>

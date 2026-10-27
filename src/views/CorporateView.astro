@@ -5,8 +5,10 @@ import { useT } from "@/i18n";
 import { href } from "@/i18n/routes";
 import { graph, organizationSchema, breadcrumbSchema } from "@/lib/schema";
 import PageHero from "@/components/PageHero.astro";
+import { kicker } from "@/i18n/kickers";
 import SectionHead from "@/components/SectionHead.astro";
 import Icon from "@/components/Icon.astro";
+import CtaBand from "@/components/CtaBand.astro";
 
 interface Props {
   lang: Lang;
@@ -25,24 +27,24 @@ const availIcons = ["wrench", "search", "doc", "truck", "ac"] as const;
 ---
 
 <BaseLayout lang={lang} page="corporate" title={c.title} description={c.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} title={c.heading} lead={c.lead} crumb={t.nav.corporate}>
+  <PageHero lang={lang} eyebrow={kicker("corporate", lang)} color="blue" title={c.heading} lead={c.lead} crumb={t.nav.corporate}>
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a href={waLink(t.wa.corporate)} target="_blank" rel="noopener" class="btn btn-wa"><Icon name="whatsapp" />{t.cta.corporate}</a>
+      <a href={waLink(t.wa.corporate)} target="_blank" rel="noopener" class="btn btn-wa !min-h-[3.4rem] !px-7 text-[1.02rem]"><Icon name="whatsapp" />{t.cta.corporate}</a>
       <a href={`mailto:${site.contact.email}`} class="btn btn-soft"><Icon name="mail" />{site.contact.email}</a>
     </div>
   </PageHero>
 
   <section class="py-24 lg:py-28">
     <div class="container-site grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
-      <div class="prose-site max-w-2xl text-[1.05rem] leading-relaxed">
+      <div class="prose-site max-w-2xl text-[1.1rem] leading-relaxed text-ink">
         {c.intro.map((p) => <p>{p}</p>)}
       </div>
       <div>
-        <p class="eyebrow">{c.who.eyebrow}</p>
-        <ul class="mt-5 grid grid-cols-2 gap-2.5" role="list">
+        <p class="eyebrow eyebrow-blue">{c.who.eyebrow}</p>
+        <ul class="mt-6 grid grid-cols-1 border-t border-navy/15 sm:grid-cols-2 sm:gap-x-8" role="list">
           {
             c.who.items.map((w) => (
-              <li class="flex items-center gap-2.5 rounded-md border border-line px-4 py-3.5 text-[0.95rem] font-medium text-ink">
+              <li class="flex items-center gap-3 border-b border-navy/15 py-4 text-[1rem] font-medium text-ink">
                 <Icon name="building" class="size-4 shrink-0 text-blue-700" />
                 {w}
               </li>
@@ -53,62 +55,60 @@ const availIcons = ["wrench", "search", "doc", "truck", "ac"] as const;
     </div>
   </section>
 
-  <section class="border-t border-line bg-paper py-24 lg:py-28">
-    <div class="container-site">
-      <SectionHead eyebrow={c.available.eyebrow} title={c.available.title} />
-      <ul class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3" role="list">
+  <section class="bg-section py-24 lg:py-32">
+    <div class="container-site grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div class="lg:sticky lg:top-32 lg:self-start">
+        <SectionHead eyebrow={c.available.eyebrow} title={c.available.title} color="orange" />
+        <p class="mt-8 max-w-sm border-l-2 border-orange pl-4 text-[0.95rem] leading-relaxed text-muted">
+          <span class="mb-1 block font-semibold text-[#7d4700]">{c.available.bulkBadge}</span>
+          {c.available.bulkNote}
+        </p>
+      </div>
+      <ul class="border-t border-navy/15" role="list">
         {
           c.available.items.map((item, i) => (
-            <li class="bg-white p-6 sm:p-7">
-              <Icon name={availIcons[i]} class="size-6 text-blue-700" />
-              <h3 class="mt-4 text-[1.1rem] font-bold">{item.title}</h3>
-              <p class="mt-2 text-[0.95rem] leading-relaxed">{item.text}</p>
+            <li class="flex gap-5 border-b border-navy/15 py-7">
+              <Icon name={availIcons[i]} class="mt-1 size-6 shrink-0 text-blue-700" />
+              <div>
+                <h3 class="text-[1.3rem] font-bold !text-navy">{item.title}</h3>
+                <p class="mt-2 text-[0.98rem] leading-relaxed">{item.text}</p>
+              </div>
             </li>
           ))
         }
-        <li class="bg-mist p-6 sm:p-7">
-          <span class="inline-block rounded bg-[#fdf0dc] px-2 py-1 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-[#7d4700]">
-            {c.available.bulkBadge}
-          </span>
-          <p class="mt-4 text-[0.95rem] leading-relaxed text-ink">{c.available.bulkNote}</p>
-        </li>
       </ul>
     </div>
   </section>
 
-  <section class="py-24 lg:py-28">
-    <div class="container-site grid gap-12 lg:grid-cols-2 lg:gap-16">
+  <section class="py-24 lg:py-32">
+    <div class="container-site grid gap-16 lg:grid-cols-2 lg:gap-20">
       <div>
-        <p class="eyebrow">{c.flow.eyebrow}</p>
-        <ol class="mt-6 space-y-0" role="list">
-          {
-            c.flow.steps.map((step, i) => (
-              <li class="flex gap-4 border-l-2 border-line pb-6 pl-5 last:pb-0">
-                <span class="-ml-[2.05rem] inline-flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-white bg-navy font-mono text-[0.72rem] text-white">
-                  {i + 1}
-                </span>
-                <span class="pt-0.5 text-ink">{step}</span>
-              </li>
-            ))
-          }
-        </ol>
+        <p class="eyebrow eyebrow-pink">{c.flow.eyebrow}</p>
+        <div class="relative mt-10">
+          <span aria-hidden="true" class="pointer-events-none absolute left-[0.6rem] top-3 h-[calc(100%-1.5rem)] w-[3px] bg-navy/10"></span>
+          <ol class="relative space-y-7" role="list">
+            {
+              c.flow.steps.map((step, i) => (
+                <li class="relative pl-10">
+                  <span class="absolute left-0 top-0.5 inline-flex size-[1.4rem] items-center justify-center rounded-full bg-white ring-[3px] ring-navy" aria-hidden="true">
+                    <span class:list={["size-2 rounded-full", ["bg-cyan", "bg-green", "bg-orange", "bg-pink", "bg-blue"][i % 5]]}></span>
+                  </span>
+                  <span class="font-mono text-[0.78rem] text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="ml-3 text-[1.05rem] font-medium text-ink">{step}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
       </div>
-      <div class="flex flex-col gap-5">
-        <article class="rounded-2xl border border-line bg-paper p-7">
-          <p class="eyebrow">{c.experience.eyebrow}</p>
-          <p class="mt-4 font-heading text-[1.3rem] font-bold leading-snug text-ink">{c.experience.text}</p>
-          <p class="mt-3 text-[0.9rem] text-muted">{c.experience.note}</p>
-        </article>
-        <article class="spot spot-dark rounded-2xl border border-navy bg-navy p-7 text-white">
-          <p class="eyebrow !text-cyan">{c.partnership.eyebrow}</p>
-          <h2 class="mt-3 text-[1.5rem] font-bold !text-white">{c.partnership.title}</h2>
-          <p class="mt-3 leading-relaxed text-white/80">{c.partnership.body}</p>
-          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href={waLink(t.wa.corporate)} target="_blank" rel="noopener" class="btn btn-wa"><Icon name="whatsapp" />WhatsApp</a>
-          </div>
-        </article>
+      <div class="lg:border-l lg:border-navy/15 lg:pl-20">
+        <p class="eyebrow eyebrow-green">{c.experience.eyebrow}</p>
+        <p class="mt-5 font-heading text-[1.6rem] font-bold leading-snug text-navy">{c.experience.text}</p>
+        <p class="mt-3 text-[0.92rem] text-muted">{c.experience.note}</p>
       </div>
     </div>
   </section>
+
+  <CtaBand lang={lang} title={c.partnership.title} body={c.partnership.body} waMessage={t.wa.corporate} />
 
 </BaseLayout>
