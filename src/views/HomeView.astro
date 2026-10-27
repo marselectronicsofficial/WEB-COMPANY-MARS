@@ -36,10 +36,10 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
   <!-- 1. HERO: one message, one primary action -->
   <section class="relative overflow-hidden bg-white">
     <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_0%_0%,#eef4fd,transparent_70%)]" aria-hidden="true"></div>
-    <div class="container-site relative grid gap-12 pb-20 pt-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:pb-28 lg:pt-20">
+    <div class="container-site relative grid gap-12 pb-20 pt-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-10">
       <div class="min-w-0">
         <Marker color="cyan">{m.hero.kicker}</Marker>
-        <h1 class="mt-6 text-[2.6rem] font-extrabold leading-[1.03] tracking-[-0.03em] !text-navy sm:text-[3.6rem] xl:text-[4.25rem]">
+        <h1 class="mt-5 text-[2.6rem] font-extrabold leading-[1.03] tracking-[-0.03em] !text-navy sm:text-[3.6rem] xl:text-[4.25rem]">
           {m.hero.title}
         </h1>
         <p class="mt-6 max-w-[34rem] text-[1.1rem] leading-relaxed text-body">{m.hero.lead}</p>
@@ -62,10 +62,10 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
               loading="eager"
               fetchpriority="high"
               decoding="async"
-              class="aspect-[6/7] w-full rounded-[1.75rem] object-cover"
+              class="aspect-[6/7] w-full rounded-[1.75rem] object-cover lg:aspect-square"
             />
           ) : (
-            <div class="relative aspect-[6/7] w-full overflow-hidden rounded-[1.75rem] bg-navy" role="img" aria-label={`${site.brand}, ${site.tagline}`}>
+            <div class="relative aspect-[6/7] w-full overflow-hidden rounded-[1.75rem] bg-navy lg:aspect-square" role="img" aria-label={`${site.brand}, ${site.tagline}`}>
               <div class="absolute inset-0 bg-[radial-gradient(40rem_26rem_at_80%_10%,rgba(4,171,249,0.28),transparent_60%)]" aria-hidden="true"></div>
               <img src="/brand/icon-800.webp" alt="" width="800" height="964" class="absolute -right-[10%] top-[4%] w-[80%] opacity-[0.22]" decoding="async" />
               <p class="absolute left-7 top-7 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-white/55">{site.legalName} · Est. {site.since}</p>
