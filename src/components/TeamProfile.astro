@@ -1,0 +1,35 @@
+---
+/**
+ * Who does the work. On the client's request the owner is not named or
+ * pictured on the site; the page talks about the technicians instead.
+ */
+import type { Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const o = useT(lang).about.owner;
+---
+
+<div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
+  <div>
+    <p class="eyebrow eyebrow-dark">{o.eyebrow}</p>
+    <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-white sm:text-[2.6rem]">{o.title}</h2>
+    <div class="prose-site mt-6 max-w-xl text-[1.06rem] leading-relaxed text-white/80">
+      {o.bio.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+  <ul class="border-t border-white/15" role="list">
+    {
+      o.strengths.map((s) => (
+        <li class="flex gap-4 border-b border-white/15 py-5 text-[1.05rem] text-white">
+          <Icon name="check" class="mt-1 size-4 shrink-0 text-cyan" />
+          {s}
+        </li>
+      ))
+    }
+  </ul>
+</div>

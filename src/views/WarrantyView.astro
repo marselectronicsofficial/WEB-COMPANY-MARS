@@ -8,7 +8,6 @@ import PageHero from "@/components/PageHero.astro";
 import { kicker } from "@/i18n/kickers";
 import SectionHead from "@/components/SectionHead.astro";
 import Icon from "@/components/Icon.astro";
-import CtaBand from "@/components/CtaBand.astro";
 
 interface Props {
   lang: Lang;
@@ -80,5 +79,4 @@ const jsonLd = graph([
       </ol>
     </div>
   </section>
-  <CtaBand lang={lang} waMessage={t.wa.warranty} />
 </BaseLayout>

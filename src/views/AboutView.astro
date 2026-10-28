@@ -8,7 +8,7 @@ import PageHero from "@/components/PageHero.astro";
 import { kicker } from "@/i18n/kickers";
 import SectionHead from "@/components/SectionHead.astro";
 import Timeline from "@/components/Timeline.astro";
-import OwnerProfile from "@/components/OwnerProfile.astro";
+import TeamProfile from "@/components/TeamProfile.astro";
 import Gallery from "@/components/Gallery.astro";
 import CtaBand from "@/components/CtaBand.astro";
 import Icon from "@/components/Icon.astro";
@@ -71,7 +71,7 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
 
   <section class="bg-navy py-24 text-white/80 lg:py-32" aria-label={a.owner.eyebrow}>
     <div class="container-site">
-      <OwnerProfile lang={lang} />
+      <TeamProfile lang={lang} />
     </div>
   </section>
 

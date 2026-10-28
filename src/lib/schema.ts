@@ -62,7 +62,6 @@ export function organizationSchema(lang: Lang) {
     foundingDate: String(site.since),
     slogan: site.tagline,
     address: postalAddress(),
-    founder: { "@type": "Person", name: site.owner.name, jobTitle: site.owner.role[lang] },
     knowsAbout: knowsAbout[lang],
     contactPoint: [
       {

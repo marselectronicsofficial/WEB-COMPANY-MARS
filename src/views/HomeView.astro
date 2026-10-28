@@ -12,7 +12,6 @@ import { href } from "@/i18n/routes";
 import { graph, organizationSchema, localBusinessSchema } from "@/lib/schema";
 import Icon from "@/components/Icon.astro";
 import Marker from "@/components/Marker.astro";
-import PhotoSlot from "@/components/PhotoSlot.astro";
 import MapCard from "@/components/MapCard.astro";
 import ServiceList from "@/components/ServiceList.astro";
 
@@ -28,6 +27,7 @@ const jsonLd = graph([
   localBusinessSchema(lang),
 ]);
 
+const ratingText = site.googleReviews.rating.toLocaleString(lang === "id" ? "id-ID" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const stepColors = ["bg-cyan", "bg-green", "bg-orange", "bg-pink"];
 const storyRing = ["border-cyan", "border-green", "border-orange"];
 ---
@@ -91,8 +91,19 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
       {
         m.proof.map((label, i) => (
           <div class:list={["flex flex-col gap-1 lg:px-8", i > 0 && "lg:border-l lg:border-line", i === 0 && "lg:pl-0"]}>
-            <dt class="order-2 text-[0.92rem] text-muted">{label}</dt>
-            <dd class="order-1 font-heading text-[1.9rem] font-extrabold leading-none text-navy">{m.proofValues[i]}</dd>
+            {i === 0 ? (
+              <>
+                <dt class="order-2 text-[0.92rem] text-muted">
+                  {lang === "id" ? "dari " : "from "}<span data-gr-count>{site.googleReviews.count}</span> {label}
+                </dt>
+                <dd class="order-1 font-heading text-[1.9rem] font-extrabold leading-none text-navy" data-gr-rating>{ratingText}</dd>
+              </>
+            ) : (
+              <>
+                <dt class="order-2 text-[0.92rem] text-muted">{label}</dt>
+                <dd class="order-1 font-heading text-[1.9rem] font-extrabold leading-none text-navy">{m.proofValues[i]}</dd>
+              </>
+            )}
           </div>
         ))
       }
@@ -181,35 +192,27 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
     </div>
   </section>
 
-  <!-- 6. OWNER: a human face for the business -->
+  <!-- 6. TEAM: who does the work, without naming or picturing the owner -->
   <section class="bg-navy py-24 text-white/80 lg:py-32">
-    <div class="container-site grid gap-12 md:grid-cols-[minmax(0,22rem)_1fr] md:items-center lg:gap-20">
-      <figure class="max-w-[22rem]">
-        <PhotoSlot
-          src={site.owner.photo}
-          alt={`${site.owner.name}, ${site.owner.role[lang]}`}
-          label={m.owner.photoPending}
-          ratio="portrait"
-          width={960}
-          height={1200}
-          tone="dark"
-          spec={m.owner.photoSpec}
-        />
-      </figure>
+    <div class="container-site grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
       <div>
-        <Marker tone="dark" color="cyan">{m.owner.marker}</Marker>
-        <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-white sm:text-[2.6rem]">{m.owner.title}</h2>
-        <div class="prose-site mt-6 max-w-xl text-[1.06rem] leading-relaxed">
-          {m.owner.body.map((p) => <p>{p}</p>)}
-        </div>
-        <p class="mt-8 text-[0.95rem]">
-          <span class="block font-heading text-[1.15rem] font-bold text-white">{site.owner.name}</span>
-          <span class="text-white/65">{m.owner.role}</span>
-        </p>
+        <Marker tone="dark" color="cyan">{m.team.marker}</Marker>
+        <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-white sm:text-[2.6rem]">{m.team.title}</h2>
+        <p class="mt-6 max-w-xl text-[1.06rem] leading-relaxed">{m.team.body}</p>
         <a href={href("about", lang)} class="mt-8 inline-flex items-center gap-1.5 font-semibold text-white underline decoration-white/30 decoration-2 underline-offset-[6px] hover:decoration-white">
-          {m.owner.link}<Icon name="arrow" class="size-4" />
+          {m.team.link}<Icon name="arrow" class="size-4" />
         </a>
       </div>
+      <ul class="border-t border-white/15" role="list">
+        {
+          m.team.points.map((p) => (
+            <li class="flex gap-4 border-b border-white/15 py-5 text-[1.05rem] text-white">
+              <Icon name="check" class="mt-1 size-4 shrink-0 text-cyan" />
+              {p}
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 

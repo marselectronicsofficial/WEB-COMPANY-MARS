@@ -146,3 +146,28 @@ if (toggle && panel) {
   });
   window.matchMedia("(min-width: 1280px)").addEventListener("change", (e) => e.matches && setOpen(false));
 }
+
+// Floating WhatsApp button (phones): hidden while the hero's own button is on screen.
+const floatWa = document.querySelector<HTMLElement>("[data-float-wa]");
+if (floatWa) {
+  const update = () => floatWa.classList.toggle("is-shown", window.scrollY > window.innerHeight * 0.8);
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
+
+// Live Google rating: pages ship with the numbers from site.ts, then refresh
+// from /api/google-rating/ when the Places API is configured.
+const ratingEls = document.querySelectorAll<HTMLElement>("[data-gr-rating]");
+const countEls = document.querySelectorAll<HTMLElement>("[data-gr-count]");
+if (ratingEls.length || countEls.length) {
+  fetch("/api/google-rating/", { headers: { Accept: "application/json" } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d: { rating: number; count: number; live: boolean } | null) => {
+      if (!d || !d.live) return;
+      const locale = document.documentElement.lang === "en" ? "en-US" : "id-ID";
+      const rating = d.rating.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      ratingEls.forEach((el) => (el.textContent = rating));
+      countEls.forEach((el) => (el.textContent = d.count.toLocaleString(locale)));
+    })
+    .catch(() => {});
+}

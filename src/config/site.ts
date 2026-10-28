@@ -52,6 +52,11 @@ export const site = {
   },
 
   googleReviews: {
+    /**
+     * Fallback numbers, shown when the live lookup is not configured or fails.
+     * Live numbers come from /api/google-rating/ (Google Places API), see README.
+     * Update these by hand now and then so the static pages stay close.
+     */
     rating: 4.9,
     count: 76,
     /** Reviews are 3 to 5 years old at the time of the 2026 relaunch. */
@@ -60,6 +65,10 @@ export const site = {
 
   warrantyDays: 30,
 
+  /**
+   * Internal only. At the client's request (Oct 2026) the owner's name and
+   * photo are NOT shown anywhere on the site or in structured data.
+   */
   owner: {
     name: "Hartoyo",
     role: { id: "Direktur Utama", en: "Managing Director" },

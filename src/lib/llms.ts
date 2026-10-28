@@ -17,7 +17,7 @@ function facts(): string[] {
     `- Nama usaha: ${site.brand} (badan usaha ${site.legalName}, berbentuk CV)`,
     `- Bidang: jasa perbaikan (servis) perangkat elektronik`,
     `- Beroperasi sejak: ${site.since}; berbadan hukum sejak ${site.legalSince}`,
-    `- Pimpinan: ${site.owner.name}, ${site.owner.role.id}`,
+    `- Pengerjaan: oleh teknisi berpengalaman di workshop sendiri`,
     `- Alamat workshop: ${fullAddress()}`,
     `- Peta: ${site.address.mapsUrl}`,
     `- Jam buka: ${site.hours.open.replace(":", ".")} sampai ${site.hours.close.replace(":", ".")} WIB`,
@@ -82,7 +82,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push("## Halaman utama");
   out.push("");
   out.push(`- [Beranda](${abs(href("home", "id"))}): profil singkat, cerita pelanggan, layanan dan lokasi`);
-  out.push(`- [Tentang](${abs(href("about", "id"))}): sejarah sejak ${site.since}, pimpinan, legalitas badan usaha`);
+  out.push(`- [Tentang](${abs(href("about", "id"))}): sejarah sejak ${site.since}, tim teknisi, legalitas badan usaha`);
   out.push(`- [Layanan](${abs(href("services", "id"))}): daftar layanan dan alur servis`);
   out.push(`- [Korporat](${abs(href("corporate", "id"))}): layanan untuk perusahaan dan institusi`);
   out.push(`- [Portofolio](${abs(href("portfolio", "id"))}): rekam jejak perbaikan dari ulasan Google`);

@@ -120,7 +120,7 @@ export const id = {
       eyebrow: "03 · Mengapa Mars",
       title: "Cara kerja yang bisa Anda pegang.",
       items: [
-        { title: "Pengalaman teknis sejak 2011", text: "Dipimpin langsung oleh Hartoyo, teknisi yang menangani perbaikan elektronik sejak awal usaha berdiri dan pernah melatih teknisi lain." },
+        { title: "Pengalaman teknis sejak 2011", text: "Perangkat ditangani teknisi yang sudah memperbaiki elektronik sejak usaha ini berdiri." },
         { title: "Jujur soal kondisi perangkat", text: "Kami menjelaskan apa yang rusak dan apa yang perlu diganti. Bila tidak layak diperbaiki, kami sampaikan apa adanya." },
         { title: "Biaya disetujui di depan", text: "Tidak ada pengerjaan tanpa persetujuan Anda atas estimasi biaya." },
         { title: "Diuji sebelum diserahkan", text: "Perangkat dites ulang setelah diperbaiki, lalu diserahkan bersama garansi 1 bulan." },
@@ -185,14 +185,14 @@ export const id = {
   about: {
     title: "Tentang Mars Electronics | CV Mars Electronics Depok",
     description:
-      "Profil CV Mars Electronics: usaha perbaikan elektronik di Cilodong, Depok sejak 2011, berbadan hukum sejak 2021, dipimpin oleh Hartoyo selaku Direktur Utama.",
+      "Profil CV Mars Electronics: usaha perbaikan elektronik di Cilodong, Depok sejak 2011, berbadan hukum sejak 2021. Ditangani teknisi berpengalaman, bergaransi 1 bulan.",
     heading: "Tentang Mars Electronics",
     lead: "Usaha perbaikan elektronik dari Depok yang sedang membangun kembali dirinya menjadi mitra servis yang lebih profesional.",
     overview: {
       eyebrow: "Gambaran umum",
       body: [
         "CV Mars Electronics adalah perusahaan jasa perbaikan elektronik yang berlokasi di Sukamaju, Cilodong, Kota Depok. Kami menangani laptop dan komputer, smartphone, TV, peralatan elektronik rumah tangga, AC, serta perangkat elektronik kantor.",
-        "Saat ini operasional servis dipimpin langsung oleh Hartoyo. Rekrutmen teknisi baru direncanakan seiring pertumbuhan layanan.",
+        "Setiap perbaikan dikerjakan langsung di workshop kami oleh teknisi berpengalaman, lalu dites ulang sebelum diserahkan.",
       ],
     },
     story: {
@@ -206,12 +206,13 @@ export const id = {
     },
     timelineTitle: "Tonggak perjalanan",
     owner: {
-      eyebrow: "Pimpinan",
+      eyebrow: "Yang mengerjakan",
+      title: "Ditangani teknisi berpengalaman.",
       bio: [
-        "Hartoyo memimpin Mars Electronics sejak usaha ini berdiri pada 2011. Ia menangani langsung pekerjaan perbaikan di workshop, dari diagnosis hingga pengujian akhir.",
-        "Selain mengerjakan servis, Hartoyo berpengalaman melatih teknisi elektronik. Pengalaman ini menjadi dasar rencana Mars Electronics untuk membangun kembali tim teknisi.",
+        "Perangkat Anda dikerjakan langsung di workshop kami oleh teknisi yang sudah menangani perbaikan elektronik sejak 2011, dari pengecekan sampai pengujian akhir.",
+        "Kerusakan dan biayanya kami jelaskan dengan bahasa yang mudah dipahami sebelum pengerjaan dimulai.",
       ],
-      strengths: ["Perbaikan elektronik langsung sejak 2011", "Keahlian teknis elektronika", "Pengalaman melatih teknisi"],
+      strengths: ["Berpengalaman sejak 2011", "Biasa menangani kasus berat seperti HP mati total", "Dites ulang sebelum diserahkan"],
     },
     legal: {
       eyebrow: "Informasi perusahaan",

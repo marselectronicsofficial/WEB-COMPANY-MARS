@@ -118,7 +118,7 @@ export const en: Dict = {
       eyebrow: "03 · Why Mars",
       title: "A way of working you can rely on.",
       items: [
-        { title: "Technical experience since 2011", text: "Led directly by Hartoyo, who has handled electronics repairs since the business began and has trained other technicians." },
+        { title: "Technical experience since 2011", text: "Devices are handled by technicians who have been repairing electronics since the business began." },
         { title: "Honest about your device", text: "We explain what is broken and what needs replacing. If a device is not worth repairing, we will say so." },
         { title: "Costs approved up front", text: "No work goes ahead without your approval of the estimate." },
         { title: "Tested before handover", text: "Devices are re-tested after repair and returned with a one-month warranty." },
@@ -183,14 +183,14 @@ export const en: Dict = {
   about: {
     title: "About Mars Electronics | CV Mars Electronics, Depok",
     description:
-      "Company profile of CV Mars Electronics: an electronics repair business in Cilodong, Depok, operating since 2011, incorporated in 2021 and led by Managing Director Hartoyo.",
+      "Company profile of CV Mars Electronics: an electronics repair business in Cilodong, Depok, operating since 2011, incorporated in 2021. Experienced technicians, one-month warranty.",
     heading: "About Mars Electronics",
     lead: "An electronics repair business from Depok, rebuilding itself into a more professional service partner.",
     overview: {
       eyebrow: "Overview",
       body: [
         "CV Mars Electronics is an electronics repair company based in Sukamaju, Cilodong, Depok, West Java. We repair laptops and computers, smartphones, TVs, household electronics, air conditioners and office equipment.",
-        "Repair operations are currently led directly by Hartoyo. Recruiting new technicians is planned as the business grows.",
+        "Every repair is carried out in our own workshop by experienced technicians, then re-tested before handover.",
       ],
     },
     story: {
@@ -204,12 +204,13 @@ export const en: Dict = {
     },
     timelineTitle: "Milestones",
     owner: {
-      eyebrow: "Leadership",
+      eyebrow: "Who does the work",
+      title: "Handled by experienced technicians.",
       bio: [
-        "Hartoyo has led Mars Electronics since it was founded in 2011. He carries out repair work in the workshop himself, from diagnosis through to final testing.",
-        "Beyond hands-on repairs, Hartoyo has experience training electronics technicians, which underpins the company's plan to rebuild its technical team.",
+        "Your device is repaired in our own workshop by technicians who have been fixing electronics since 2011, from the first check to the final test.",
+        "We explain the fault and the cost in plain language before any work starts.",
       ],
-      strengths: ["Hands-on electronics repair since 2011", "Technical electronics expertise", "Experience training technicians"],
+      strengths: ["Experience since 2011", "Used to difficult cases such as dead phones", "Re-tested before handover"],
     },
     legal: {
       eyebrow: "Company information",

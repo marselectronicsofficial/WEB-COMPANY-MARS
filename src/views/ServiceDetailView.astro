@@ -105,9 +105,6 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
                 <span class={`rounded-full px-2.5 py-0.5 text-[0.75rem] font-semibold ${urgencyStyle[sym.urgency]}`}>{x.quick.urgency[sym.urgency]}</span>
               </div>
               <p class="mt-2 max-w-xl text-[0.97rem] leading-relaxed">{sym.advice[lang]}</p>
-              <a href={waLink(`${waMsg}${sym.label[lang]}`)} target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1.5 self-start text-[0.9rem] font-semibold text-green-700 hover:underline">
-                <Icon name="whatsapp" class="size-4" />{lang === "id" ? "Tanya lewat WhatsApp" : "Ask on WhatsApp"}
-              </a>
             </li>
           ))
         }
