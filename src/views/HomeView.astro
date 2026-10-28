@@ -192,23 +192,26 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
     </div>
   </section>
 
-  <!-- 6. TEAM: who does the work, without naming or picturing the owner -->
+  <!-- 6. WHY US: four short reasons -->
   <section class="bg-navy py-24 text-white/80 lg:py-32">
-    <div class="container-site grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
-      <div>
-        <Marker tone="dark" color="cyan">{m.team.marker}</Marker>
-        <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-white sm:text-[2.6rem]">{m.team.title}</h2>
-        <p class="mt-6 max-w-xl text-[1.06rem] leading-relaxed">{m.team.body}</p>
-        <a href={href("about", lang)} class="mt-8 inline-flex items-center gap-1.5 font-semibold text-white underline decoration-white/30 decoration-2 underline-offset-[6px] hover:decoration-white">
+    <div class="container-site">
+      <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div class="max-w-2xl">
+          <Marker tone="dark" color="cyan">{m.team.marker}</Marker>
+          <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-white sm:text-[2.6rem]">{m.team.title}</h2>
+          <p class="mt-5 text-[1.06rem] leading-relaxed">{m.team.body}</p>
+        </div>
+        <a href={href("about", lang)} class="inline-flex items-center gap-1.5 self-start font-semibold text-white underline decoration-white/30 decoration-2 underline-offset-[6px] hover:decoration-white lg:self-auto">
           {m.team.link}<Icon name="arrow" class="size-4" />
         </a>
       </div>
-      <ul class="border-t border-white/15" role="list">
+      <ul class="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4" role="list">
         {
-          m.team.points.map((p) => (
-            <li class="flex gap-4 border-b border-white/15 py-5 text-[1.05rem] text-white">
-              <Icon name="check" class="mt-1 size-4 shrink-0 text-cyan" />
-              {p}
+          m.team.points.map((p, i) => (
+            <li class="border-t border-white/20 pt-6">
+              <span class:list={["block h-1 w-10", ["bg-cyan", "bg-green", "bg-orange", "bg-pink"][i]]} aria-hidden="true"></span>
+              <h3 class="mt-5 text-[1.2rem] font-bold !text-white">{p.title}</h3>
+              <p class="mt-2 text-[0.97rem] leading-relaxed text-white/75">{p.text}</p>
             </li>
           ))
         }
