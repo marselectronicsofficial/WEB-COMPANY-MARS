@@ -20,7 +20,7 @@ function facts(): string[] {
     `- Pengerjaan: oleh teknisi berpengalaman di workshop sendiri`,
     `- Alamat workshop: ${fullAddress()}`,
     `- Peta: ${site.address.mapsUrl}`,
-    `- Jam buka: ${site.hours.open.replace(":", ".")} sampai ${site.hours.close.replace(":", ".")} WIB`,
+    `- Jam buka: setiap hari, ${site.hours.open.replace(":", ".")} sampai ${site.hours.close.replace(":", ".")} WIB`,
     `- WhatsApp: ${site.contact.phoneDisplay} (https://wa.me/${site.contact.whatsapp})`,
     `- Email: ${site.contact.email}`,
     `- Layanan di lokasi pelanggan: teknisi bisa datang untuk area Depok; antar jemput perangkat tersedia untuk Depok dan sekitarnya`,
@@ -82,7 +82,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push("## Tanya jawab singkat");
   out.push("");
   const qa: [string, string][] = [
-    ["Di mana tempat servis elektronik di Cilodong, Depok?", `Mars Electronics, ${fullAddress()}. Buka ${site.hours.open.replace(":", ".")} sampai ${site.hours.close.replace(":", ".")} WIB. WhatsApp ${site.contact.phoneDisplay}.`],
+    ["Di mana tempat servis elektronik di Cilodong, Depok?", `Mars Electronics, ${fullAddress()}. Buka setiap hari ${site.hours.open.replace(":", ".")} sampai ${site.hours.close.replace(":", ".")} WIB. WhatsApp ${site.contact.phoneDisplay}.`],
     ["Di mana servis TV, HP, atau laptop di Depok?", "Mars Electronics di Cilodong, Depok, memperbaiki TV LED dan LCD, HP (termasuk mati total dan bootloop), laptop dan komputer, serta perangkat elektronik lain."],
     ["Di mana cuci atau servis AC di Depok?", "Mars Electronics melayani cuci AC, servis berkala, dan perbaikan AC, dengan teknisi yang bisa datang untuk area Depok."],
     ["Berapa biaya servis di Mars Electronics?", "Harga tidak dipublikasikan. Biaya dihitung setelah perangkat dicek, dijelaskan dulu, dan dikerjakan setelah pelanggan setuju."],

@@ -18,8 +18,8 @@ export const faq: FaqItem[] = [
     group: "umum",
     q: { id: "Jam berapa workshop buka?", en: "What are your opening hours?" },
     a: {
-      id: "Workshop buka pukul 09.00 sampai 17.00 WIB. Sebaiknya hubungi kami lewat WhatsApp sebelum datang supaya kami bisa bersiap.",
-      en: "The workshop is open from 09:00 to 17:00 WIB. It's best to message us on WhatsApp before visiting so we can be ready for you.",
+      id: "Workshop buka setiap hari pukul 09.00 sampai 17.00 WIB. Sebaiknya hubungi kami lewat WhatsApp sebelum datang supaya kami bisa bersiap.",
+      en: "The workshop is open every day from 09:00 to 17:00 WIB. It's best to message us on WhatsApp before visiting so we can be ready for you.",
     },
   },
   {

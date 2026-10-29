@@ -43,12 +43,8 @@ export const site = {
     open: "09:00",
     close: "17:00",
     timezone: "Asia/Jakarta",
-    /**
-     * Operating days are not confirmed yet. When confirmed, list them using
-     * schema.org day names, e.g. ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"].
-     * Leaving this empty hides day names on the site and in structured data.
-     */
-    days: [] as string[],
+    /** Open every day (confirmed by the client, Oct 2026). Schema.org day names. */
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as string[],
   },
 
   googleReviews: {

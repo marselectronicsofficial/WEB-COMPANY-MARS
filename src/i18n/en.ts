@@ -42,7 +42,7 @@ export const en: Dict = {
   common: {
     since: "Since",
     hours: "Opening hours",
-    hoursValue: (open: string, close: string) => `${open} to ${close} WIB (UTC+7)`,
+    hoursValue: (open: string, close: string) => `Every day, ${open} to ${close} WIB (UTC+7)`,
     address: "Workshop address",
     email: "Email",
     whatsapp: "WhatsApp",
@@ -388,7 +388,7 @@ export const en: Dict = {
   contact: {
     title: "Contact & Workshop Location | Mars Electronics, Depok",
     description:
-      "Contact Mars Electronics on WhatsApp +62 851-7673-0848 or at mars@marselectronics.co.id. Workshop in Sukamaju, Cilodong, Depok, open 09:00 to 17:00 WIB.",
+      "Contact Mars Electronics on WhatsApp +62 851-7673-0848 or at mars@marselectronics.co.id. Workshop in Sukamaju, Cilodong, Depok, open daily 09:00 to 17:00 WIB.",
     heading: "Contact",
     lead: "Ask us about your device, or visit our workshop in Cilodong in person.",
     mapTitle: "Workshop location",

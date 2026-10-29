@@ -47,7 +47,7 @@ const quick =
     ? [
         {
           q: `Di mana servis ${noun} di Depok?`,
-          a: `Di workshop Mars Electronics, ${fullAddress()}. Buka pukul ${open} sampai ${close} WIB. Bisa datang langsung, atau chat WhatsApp ${site.contact.phoneDisplay} dulu.`,
+          a: `Di workshop Mars Electronics, ${fullAddress()}. Buka setiap hari pukul ${open} sampai ${close} WIB. Bisa datang langsung, atau chat WhatsApp ${site.contact.phoneDisplay} dulu.`,
         },
         {
           q: `Berapa biaya servis ${noun}?`,
@@ -65,7 +65,7 @@ const quick =
     : [
         {
           q: `Where can I get ${noun} repaired in Depok?`,
-          a: `At the Mars Electronics workshop, ${fullAddress()}. Open ${site.hours.open} to ${site.hours.close} WIB. Walk in, or message us on WhatsApp at +62 ${site.contact.phoneDisplay.slice(1)} first.`,
+          a: `At the Mars Electronics workshop, ${fullAddress()}. Open every day, ${site.hours.open} to ${site.hours.close} WIB. Walk in, or message us on WhatsApp at +62 ${site.contact.phoneDisplay.slice(1)} first.`,
         },
         {
           q: `How much does ${noun} repair cost?`,
