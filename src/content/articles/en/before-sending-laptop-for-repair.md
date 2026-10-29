@@ -63,4 +63,4 @@ It is also worth photographing the laptop's physical condition before handing it
 - **Do not keep charging a laptop with a swollen battery.** Warning signs include a lifted touchpad or an uneven base. Stop charging and bring it in promptly.
 - **Do not switch on a laptop that has just had liquid spilled on it.** Turn it off, unplug the charger, leave it open and upside down, then take it to a technician.
 
-If your laptop is giving you trouble, you are welcome to consult Mars Electronics in Cilodong, Depok. We inspect and diagnose the device first, explain the estimated cost for your approval before any work starts, and every completed repair carries a one-month service warranty.
+If your laptop is giving you trouble, you are welcome to consult Mars Electronics in Cilodong, Depok. We inspect and diagnose the device first, explain the estimated cost for your approval before any work starts, and every completed repair carries a service warranty.

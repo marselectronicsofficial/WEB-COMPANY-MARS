@@ -48,7 +48,7 @@ export const en: Dict = {
     whatsapp: "WhatsApp",
     legalEntity: "Legal entity",
     warranty: "Service warranty",
-    warrantyValue: "1 month",
+    warrantyValue: "Included",
     location: "Location",
     priceNote: "Pricing or repair estimates are provided after the device has been inspected or diagnosed.",
     reviewsLabel: (rating: string, count: number) => `Rated ${rating} out of 5 from ${count} Google reviews`,
@@ -75,7 +75,7 @@ export const en: Dict = {
   home: {
     title: "Mars Electronics | Electronics Repair in Depok Since 2011",
     description:
-      "CV Mars Electronics is an electronics repair company in Cilodong, Depok, Indonesia, operating since 2011. Laptop, smartphone, TV, AC and office equipment repairs for individuals and organisations, with a one-month warranty.",
+      "CV Mars Electronics is an electronics repair company in Cilodong, Depok, Indonesia, operating since 2011. Laptop, smartphone, TV, AC and office equipment repairs for individuals and organisations, with a warranty.",
     hero: {
       eyebrow: "Electronics repair · Depok, Indonesia",
       title: "Honest, accountable electronics repair, since 2011.",
@@ -97,7 +97,7 @@ export const en: Dict = {
     },
     trust: [
       { title: "Inspected before repair", text: "We explain the diagnosis and estimated cost first. Work starts only once you approve." },
-      { title: "One-month warranty", text: "Every completed repair is covered by a one-month warranty, subject to our terms." },
+      { title: "Warranty included", text: "Every completed repair is covered by a warranty, subject to our terms." },
       { title: "Registered company", text: "Operating since 2011 and registered as CV Mars Electronics since 2021." },
       { title: "Pickup and delivery", text: "Bring your device to the workshop, or have it collected within Depok and nearby areas." },
     ],
@@ -121,7 +121,7 @@ export const en: Dict = {
         { title: "Technical experience since 2011", text: "Devices are handled by technicians who have been repairing electronics since the business began." },
         { title: "Honest about your device", text: "We explain what is broken and what needs replacing. If a device is not worth repairing, we will say so." },
         { title: "Costs approved up front", text: "No work goes ahead without your approval of the estimate." },
-        { title: "Tested before handover", text: "Devices are re-tested after repair and returned with a one-month warranty." },
+        { title: "Tested before handover", text: "Devices are re-tested after repair and returned with a warranty." },
       ],
     },
     corporate: {
@@ -159,7 +159,7 @@ export const en: Dict = {
     },
     warranty: {
       eyebrow: "Warranty",
-      title: "Every repair comes with a one-month warranty.",
+      title: "Every repair comes with a warranty.",
       body: "If the same issue returns within the warranty period, we will inspect and address it again in line with our warranty terms.",
       link: "Read the warranty terms",
     },
@@ -183,7 +183,7 @@ export const en: Dict = {
   about: {
     title: "About Mars Electronics | CV Mars Electronics, Depok",
     description:
-      "Company profile of CV Mars Electronics: an electronics repair business in Cilodong, Depok, operating since 2011, incorporated in 2021. Experienced technicians, one-month warranty.",
+      "Company profile of CV Mars Electronics: an electronics repair business in Cilodong, Depok, operating since 2011, incorporated in 2021. Experienced technicians and a warranty on every repair.",
     heading: "About Mars Electronics",
     lead: "An electronics repair business from Depok, rebuilding itself into a more professional service partner.",
     overview: {
@@ -236,7 +236,7 @@ export const en: Dict = {
       items: [
         { title: "Safe", text: "Your device is handled with care, and any data on it is treated as yours alone." },
         { title: "Transparent", text: "We explain the fault, the repair options and the cost before any work begins." },
-        { title: "Guaranteed", text: "Completed repairs are covered by a one-month warranty, subject to our terms." },
+        { title: "Guaranteed", text: "Completed repairs are covered by a warranty, subject to our terms." },
       ],
     },
     workshop: {
@@ -249,7 +249,7 @@ export const en: Dict = {
   services: {
     title: "Electronics Repair Services in Depok | Mars Electronics",
     description:
-      "Laptop, computer, smartphone, TV, household electronics, air conditioner and office equipment repairs in Cilodong, Depok. Diagnosis first, clear estimates, one-month warranty.",
+      "Laptop, computer, smartphone, TV, household electronics, air conditioner and office equipment repairs in Cilodong, Depok. Diagnosis first, clear estimates, warranty included.",
     heading: "Services",
     lead: "We repair devices that develop problems. For air conditioners, we also offer cleaning and scheduled servicing.",
     process: {
@@ -261,7 +261,7 @@ export const en: Dict = {
         { title: "Inspection", text: "The device is inspected and diagnosed to find the source of the problem." },
         { title: "Estimate & approval", text: "We explain the fault and the estimated cost. Work starts once you approve." },
         { title: "Repair & testing", text: "The device is repaired and re-tested to confirm it works properly." },
-        { title: "Handover & warranty", text: "Your device is returned with a one-month service warranty." },
+        { title: "Handover & warranty", text: "Your device is returned with a service warranty." },
       ],
     },
     acTitle: "Scheduled AC servicing",
@@ -349,15 +349,15 @@ export const en: Dict = {
   },
 
   warranty: {
-    title: "One-Month Service Warranty | Mars Electronics",
+    title: "Service Warranty | Mars Electronics",
     description:
-      "Mars Electronics warranty terms: every repair is covered by a one-month warranty. Learn how to make a warranty claim.",
+      "Mars Electronics warranty terms: every repair is covered by a warranty. Learn how to make a warranty claim.",
     heading: "Service warranty",
-    lead: "Every repair carried out by Mars Electronics is covered by a one-month warranty.",
+    lead: "Every repair carried out by Mars Electronics is covered by a warranty.",
     overview: {
       eyebrow: "At a glance",
       items: [
-        { label: "Warranty period", value: "1 month from handover" },
+        { label: "Warranty period", value: "Written on your service receipt" },
         { label: "Coverage", value: "The same issue that was repaired" },
         { label: "How to claim", value: "Contact us and bring the device to the workshop" },
       ],
@@ -376,7 +376,7 @@ export const en: Dict = {
       title: "Warranty terms",
       intro: "The following terms apply in general. Details for specific devices are given at handover.",
       items: [
-        "The warranty is valid for one month from the date the device is handed back.",
+        "The warranty period is written on your service receipt and starts from the date the device is handed back.",
         "It covers recurrence of the same fault or issue that was repaired.",
         "It does not cover new damage caused by drops, liquid exposure, physical pressure or improper use.",
         "It does not apply if the device has been opened or repaired by another party after servicing at Mars Electronics.",
@@ -408,7 +408,7 @@ export const en: Dict = {
         "We contact you during opening hours.",
         "Your device is inspected and diagnosed.",
         "We explain the estimated cost for your approval.",
-        "Repair, testing, then handover with a one-month warranty.",
+        "Repair, testing, then handover with a warranty.",
       ],
     },
   },

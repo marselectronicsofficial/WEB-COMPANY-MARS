@@ -53,4 +53,4 @@ Stick to the external checks described above. If they do not solve it, hand it o
 - **Leave space for ventilation** behind the TV, especially if it sits inside a closed cabinet.
 - **When moving the TV, keep it upright** and hold it by the frame rather than pressing on the screen.
 
-If your LED TV has sound but no picture, you are welcome to bring it to Mars Electronics in Cilodong, Depok. We inspect and diagnose it first, explain the estimated cost before any work begins, and every completed repair is covered by a one-month service warranty.
+If your LED TV has sound but no picture, you are welcome to bring it to Mars Electronics in Cilodong, Depok. We inspect and diagnose it first, explain the estimated cost before any work begins, and every completed repair is covered by a service warranty.

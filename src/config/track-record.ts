@@ -33,8 +33,8 @@ export const reviews: Review[] = [
   },
   {
     author: "Sutan Sahlan",
-    quote: "Barang original, pelayanan ramah dan cepat respon. Dikasih garansi juga selama sebulan.",
-    translation: "Genuine parts, friendly service and quick replies. They also gave a one-month warranty.",
+    quote: "Barang original, pelayanan ramah dan cepat respon. Dikasih garansi juga.",
+    translation: "Genuine parts, friendly service and quick replies. They also gave a warranty.",
   },
   {
     author: "Arif Maulana",

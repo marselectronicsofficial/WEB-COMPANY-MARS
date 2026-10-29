@@ -82,8 +82,8 @@ export const faq: FaqItem[] = [
     group: "garansi",
     q: { id: "Berapa lama garansi servisnya?", en: "How long is the service warranty?" },
     a: {
-      id: "Setiap hasil perbaikan bergaransi 1 bulan sejak serah terima, untuk keluhan yang sama dengan yang diperbaiki.",
-      en: "Every repair carries a one-month warranty from handover, covering the same issue that was repaired.",
+      id: "Setiap hasil perbaikan bergaransi untuk keluhan yang sama dengan yang diperbaiki. Masa garansinya tertulis di tanda terima servis.",
+      en: "Every repair carries a warranty covering the same issue that was repaired. The warranty period is written on your service receipt.",
     },
   },
   {

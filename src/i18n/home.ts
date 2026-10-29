@@ -9,11 +9,11 @@ const id = {
   meta: {
     title: "Servis Elektronik Depok: TV, Laptop, HP & AC | Mars Electronics",
     description:
-      "Bengkel servis elektronik milik CV Mars Electronics di Cilodong, Depok. Laptop, HP, TV, alat rumah tangga dan AC diperiksa dulu, harga disepakati, baru dikerjakan. Garansi 1 bulan.",
+      "Bengkel servis elektronik milik CV Mars Electronics di Cilodong, Depok. Laptop, HP, TV, alat rumah tangga dan AC diperiksa dulu, harga disepakati, baru dikerjakan. Bergaransi.",
   },
   hero: {
     kicker: "Bengkel elektronik di Cilodong, Depok, sejak 2011",
-    title: "Jasa servis elektronik di Depok, bergaransi 1 bulan.",
+    title: "Jasa servis elektronik di Depok, bergaransi.",
     lead:
       "Kami memperbaiki laptop, HP, TV, alat rumah tangga, dan AC. Perangkat dicek dulu, biayanya kami jelaskan, lalu dikerjakan setelah Anda setuju.",
     primary: "Chat WhatsApp",
@@ -23,8 +23,8 @@ const id = {
     quoteBy: "Adhe S., ulasan Google",
     photoAlt: "Teknisi Mars Electronics memperbaiki papan sirkuit di workshop Cilodong",
   },
-  proof: ["ulasan Google", "beroperasi sejak 2011", "CV terdaftar sejak 2021", "garansi setiap perbaikan"],
-  proofValues: ["4,9", "15 tahun", "Resmi", "1 bulan"],
+  proof: ["ulasan Google", "beroperasi sejak 2011", "CV terdaftar sejak 2021", "untuk setiap perbaikan"],
+  proofValues: ["4,9", "15 tahun", "Resmi", "Bergaransi"],
   story: {
     marker: "Cerita pelanggan",
     title: "Kata pelanggan kami.",
@@ -69,7 +69,7 @@ const id = {
       { title: "Hubungi kami", text: "Chat lewat WhatsApp. Perangkat bisa dibawa ke workshop, dijemput, atau teknisi datang (area Depok)." },
       { title: "Kami cek", text: "Teknisi mencari penyebab kerusakannya." },
       { title: "Anda setujui biayanya", text: "Kerusakan dan biayanya kami jelaskan. Dikerjakan hanya setelah Anda setuju." },
-      { title: "Selesai, bergaransi", text: "Perangkat dites dulu sebelum diserahkan. Garansi 1 bulan." },
+      { title: "Selesai, bergaransi", text: "Perangkat dites dulu sebelum diserahkan, lalu diberi garansi." },
     ],
   },
   team: {
@@ -80,7 +80,7 @@ const id = {
       { title: "Teknisi berpengalaman", text: "Menangani perbaikan elektronik sejak 2011, termasuk kasus berat seperti HP mati total." },
       { title: "Biaya jelas di depan", text: "Kerusakan dan biayanya dijelaskan dulu. Dikerjakan setelah Anda setuju." },
       { title: "Dites sebelum diserahkan", text: "Setiap perangkat dicek ulang sebelum dikembalikan ke Anda." },
-      { title: "Garansi 1 bulan", text: "Kalau keluhan yang sama muncul lagi, kami tangani sesuai ketentuan garansi." },
+      { title: "Bergaransi", text: "Kalau keluhan yang sama muncul lagi, kami tangani sesuai ketentuan garansi." },
     ],
     link: "Tentang Mars Electronics",
   },
@@ -111,11 +111,11 @@ const en: typeof id = {
   meta: {
     title: "Electronics Repair in Depok: TV, Laptop, Phone & AC | Mars Electronics",
     description:
-      "The electronics repair workshop of CV Mars Electronics in Cilodong, Depok. Laptops, phones, TVs, home appliances and air conditioners are inspected first, the cost is agreed, then the work begins. One-month warranty.",
+      "The electronics repair workshop of CV Mars Electronics in Cilodong, Depok. Laptops, phones, TVs, home appliances and air conditioners are inspected first, the cost is agreed, then the work begins. Warranty included.",
   },
   hero: {
     kicker: "Electronics workshop in Cilodong, Depok, since 2011",
-    title: "Electronics repair in Depok, with a 1-month warranty.",
+    title: "Electronics repair in Depok, with warranty.",
     lead:
       "We repair laptops, phones, TVs, home appliances and air conditioners. We check the device first, explain the cost, and start once you agree.",
     primary: "Chat on WhatsApp",
@@ -125,8 +125,8 @@ const en: typeof id = {
     quoteBy: "Adhe S., Google review",
     photoAlt: "A Mars Electronics technician repairing a circuit board at the Cilodong workshop",
   },
-  proof: ["Google reviews", "operating since 2011", "registered company since 2021", "warranty on every repair"],
-  proofValues: ["4.9", "15 years", "CV", "1 month"],
+  proof: ["Google reviews", "operating since 2011", "registered company since 2021", "on every repair"],
+  proofValues: ["4.9", "15 years", "CV", "Warranty"],
   story: {
     marker: "Customer stories",
     title: "What our customers say.",
@@ -171,7 +171,7 @@ const en: typeof id = {
       { title: "Contact us", text: "Message us on WhatsApp. Bring the device in, have it collected, or book a technician visit (Depok)." },
       { title: "We check it", text: "A technician finds the cause of the fault." },
       { title: "You approve the cost", text: "We explain the fault and the cost. Work starts only after you agree." },
-      { title: "Done, with warranty", text: "The device is tested before handover. One-month warranty." },
+      { title: "Done, with warranty", text: "The device is tested before handover and comes with a warranty." },
     ],
   },
   team: {
@@ -182,7 +182,7 @@ const en: typeof id = {
       { title: "Experienced technicians", text: "Repairing electronics since 2011, including tough cases such as completely dead phones." },
       { title: "Clear costs up front", text: "We explain the fault and the cost first. Work starts once you agree." },
       { title: "Tested before handover", text: "Every device is checked again before it goes back to you." },
-      { title: "One-month warranty", text: "If the same problem returns, we handle it under the warranty terms." },
+      { title: "Warranty included", text: "If the same problem returns, we handle it under the warranty terms." },
     ],
     link: "About Mars Electronics",
   },

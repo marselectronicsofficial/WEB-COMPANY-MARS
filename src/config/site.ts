@@ -63,7 +63,7 @@ export const site = {
     periodLabel: { id: "2021 hingga 2023", en: "2021 to 2023" },
   },
 
-  warrantyDays: 30,
+  /** Warranty length is not published; it is written on each service receipt. */
 
   /**
    * Internal only. At the client's request (Oct 2026) the owner's name and

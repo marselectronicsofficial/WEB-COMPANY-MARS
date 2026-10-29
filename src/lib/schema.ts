@@ -37,8 +37,8 @@ const knowsAbout = {
 };
 
 const blurb = {
-  id: "Bengkel servis elektronik di Cilodong, Depok sejak 2011 (CV Mars Electronics sejak 2021). Memperbaiki laptop, komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat kantor. Perangkat diperiksa dulu, biaya disepakati, baru dikerjakan. Garansi 1 bulan.",
-  en: "Electronics repair workshop in Cilodong, Depok, operating since 2011 (registered as CV Mars Electronics in 2021). Repairs laptops, computers, smartphones, TVs, home appliances, air conditioners and office electronics. Devices are inspected first, the cost is agreed, then the work starts. One-month warranty.",
+  id: "Bengkel servis elektronik di Cilodong, Depok sejak 2011 (CV Mars Electronics sejak 2021). Memperbaiki laptop, komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat kantor. Perangkat diperiksa dulu, biaya disepakati, baru dikerjakan. Bergaransi.",
+  en: "Electronics repair workshop in Cilodong, Depok, operating since 2011 (registered as CV Mars Electronics in 2021). Repairs laptops, computers, smartphones, TVs, home appliances, air conditioners and office electronics. Devices are inspected first, the cost is agreed, then the work starts. Warranty included.",
 };
 
 const logo = () => ({

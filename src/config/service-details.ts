@@ -27,8 +27,8 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: "laptop-komputer",
     intro: {
-      id: "Kami menangani laptop dan PC yang bermasalah, dari yang tidak mau menyala sampai kerusakan di level mainboard. Setiap unit diperiksa dulu, lalu kami jelaskan kerusakan dan estimasi biayanya. Pengerjaan baru dimulai setelah Anda setuju, dan perangkat diuji ulang sebelum diserahkan dengan garansi 1 bulan.",
-      en: "We repair laptops and desktop PCs with faults ranging from no power to mainboard-level damage. Every unit is diagnosed first, and we explain the fault and estimated cost before any work starts. Repairs go ahead only with your approval, and each device is re-tested before handover with a one-month warranty.",
+      id: "Kami menangani laptop dan PC yang bermasalah, dari yang tidak mau menyala sampai kerusakan di level mainboard. Setiap unit diperiksa dulu, lalu kami jelaskan kerusakan dan estimasi biayanya. Pengerjaan baru dimulai setelah Anda setuju, dan perangkat diuji ulang sebelum diserahkan dengan garansi.",
+      en: "We repair laptops and desktop PCs with faults ranging from no power to mainboard-level damage. Every unit is diagnosed first, and we explain the fault and estimated cost before any work starts. Repairs go ahead only with your approval, and each device is re-tested before handover with a warranty.",
     },
     symptoms: [
       {
@@ -141,8 +141,8 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: "smartphone",
     intro: {
-      id: "Smartphone mati total, bootloop, atau restart terus-menerus termasuk pekerjaan yang sering kami tangani. Ponsel diperiksa dan didiagnosis dulu, kemudian kami jelaskan kerusakan dan estimasi biayanya sebelum dikerjakan. Setelah diperbaiki, ponsel diuji ulang dan diserahkan dengan garansi 1 bulan.",
-      en: "Dead phones, boot loops and constant restarts are jobs we handle regularly. Each phone is diagnosed first, and we explain the fault and estimated cost before starting. After the repair, the phone is re-tested and returned with a one-month warranty.",
+      id: "Smartphone mati total, bootloop, atau restart terus-menerus termasuk pekerjaan yang sering kami tangani. Ponsel diperiksa dan didiagnosis dulu, kemudian kami jelaskan kerusakan dan estimasi biayanya sebelum dikerjakan. Setelah diperbaiki, ponsel diuji ulang dan diserahkan dengan garansi.",
+      en: "Dead phones, boot loops and constant restarts are jobs we handle regularly. Each phone is diagnosed first, and we explain the fault and estimated cost before starting. After the repair, the phone is re-tested and returned with a warranty.",
     },
     symptoms: [
       {
@@ -255,8 +255,8 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: "tv",
     intro: {
-      id: "Kami memperbaiki TV LED, LCD, dan perangkat audio-video yang bermasalah, baik untuk rumah maupun ruang usaha. Unit diperiksa dulu untuk mencari sumber kerusakan, lalu estimasi biayanya kami jelaskan sebelum dikerjakan. Setelah diuji, TV diserahkan dengan garansi 1 bulan.",
-      en: "We repair LED and LCD TVs and audio-visual equipment for homes and businesses. Each unit is inspected to find the cause, and we explain the estimated cost before any work begins. Once tested, the TV is returned with a one-month warranty.",
+      id: "Kami memperbaiki TV LED, LCD, dan perangkat audio-video yang bermasalah, baik untuk rumah maupun ruang usaha. Unit diperiksa dulu untuk mencari sumber kerusakan, lalu estimasi biayanya kami jelaskan sebelum dikerjakan. Setelah diuji, TV diserahkan dengan garansi.",
+      en: "We repair LED and LCD TVs and audio-visual equipment for homes and businesses. Each unit is inspected to find the cause, and we explain the estimated cost before any work begins. Once tested, the TV is returned with a warranty.",
     },
     symptoms: [
       {
@@ -369,8 +369,8 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: "rumah-tangga",
     intro: {
-      id: "Peralatan elektronik rumah tangga seperti mesin cuci dan perangkat dapur listrik kami perbaiki saat mengalami gangguan. Kerusakan diperiksa dulu, estimasi biayanya dijelaskan, dan pengerjaan baru berjalan setelah Anda setuju. Hasil perbaikan diuji ulang dan bergaransi 1 bulan.",
-      en: "We repair household electronics such as washing machines and electric kitchen appliances when they develop faults. The problem is diagnosed first, the estimated cost is explained, and work starts only once you approve. Every repair is re-tested and covered by a one-month warranty.",
+      id: "Peralatan elektronik rumah tangga seperti mesin cuci dan perangkat dapur listrik kami perbaiki saat mengalami gangguan. Kerusakan diperiksa dulu, estimasi biayanya dijelaskan, dan pengerjaan baru berjalan setelah Anda setuju. Hasil perbaikan diuji ulang dan bergaransi.",
+      en: "We repair household electronics such as washing machines and electric kitchen appliances when they develop faults. The problem is diagnosed first, the estimated cost is explained, and work starts only once you approve. Every repair is re-tested and covered by a warranty.",
     },
     symptoms: [
       {
@@ -483,8 +483,8 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: "ac",
     intro: {
-      id: "Untuk AC, kami melayani cuci AC, servis berkala, pemeriksaan kondisi unit, dan perbaikan bila ditemukan kerusakan. Jadwal dan jumlah unit bisa disesuaikan dengan kebutuhan rumah maupun kantor. Setiap perbaikan dijelaskan estimasinya lebih dulu dan bergaransi 1 bulan.",
-      en: "For air conditioners we offer cleaning, scheduled servicing, condition checks and repairs whenever a fault is found. Schedules and unit numbers can be arranged for homes and offices alike. Every repair comes with an estimate up front and a one-month warranty.",
+      id: "Untuk AC, kami melayani cuci AC, servis berkala, pemeriksaan kondisi unit, dan perbaikan bila ditemukan kerusakan. Jadwal dan jumlah unit bisa disesuaikan dengan kebutuhan rumah maupun kantor. Setiap perbaikan dijelaskan estimasinya lebih dulu dan bergaransi.",
+      en: "For air conditioners we offer cleaning, scheduled servicing, condition checks and repairs whenever a fault is found. Schedules and unit numbers can be arranged for homes and offices alike. Every repair comes with an estimate up front and a warranty.",
     },
     symptoms: [
       {
@@ -597,8 +597,8 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: "perangkat-kantor",
     intro: {
-      id: "Kami memperbaiki perangkat elektronik operasional kantor dan institusi, seperti komputer kantor, perangkat presentasi, dan elektronik pendukung lain. Setiap unit didiagnosis lebih dulu, lalu kami siapkan estimasi atau penawaran tertulis sebelum dikerjakan. Hasil perbaikan diuji dan bergaransi 1 bulan.",
-      en: "We repair operational electronics for offices and institutions, such as office computers, presentation equipment and other supporting devices. Each unit is diagnosed first, and we prepare an estimate or written quotation before work begins. Repairs are tested and carry a one-month warranty.",
+      id: "Kami memperbaiki perangkat elektronik operasional kantor dan institusi, seperti komputer kantor, perangkat presentasi, dan elektronik pendukung lain. Setiap unit didiagnosis lebih dulu, lalu kami siapkan estimasi atau penawaran tertulis sebelum dikerjakan. Hasil perbaikan diuji dan bergaransi.",
+      en: "We repair operational electronics for offices and institutions, such as office computers, presentation equipment and other supporting devices. Each unit is diagnosed first, and we prepare an estimate or written quotation before work begins. Repairs are tested and carry a warranty.",
     },
     symptoms: [
       {
@@ -711,8 +711,8 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: "lainnya",
     intro: {
-      id: "Tidak semua perangkat masuk ke daftar layanan kami, tapi bukan berarti tidak bisa ditangani. Ceritakan perangkat dan kendalanya lewat WhatsApp atau formulir, kami cek apakah bisa dikerjakan. Kalau bisa, prosesnya sama: diagnosis dulu, estimasi disetujui, lalu diperbaiki dan bergaransi 1 bulan.",
-      en: "Not every device appears in our service list, but that doesn't mean we can't help. Tell us about the device and the problem on WhatsApp or via the form, and we'll check whether we can take it on. If so, the process is the same: diagnosis first, an approved estimate, then repair with a one-month warranty.",
+      id: "Tidak semua perangkat masuk ke daftar layanan kami, tapi bukan berarti tidak bisa ditangani. Ceritakan perangkat dan kendalanya lewat WhatsApp atau formulir, kami cek apakah bisa dikerjakan. Kalau bisa, prosesnya sama: diagnosis dulu, estimasi disetujui, lalu diperbaiki dan bergaransi.",
+      en: "Not every device appears in our service list, but that doesn't mean we can't help. Tell us about the device and the problem on WhatsApp or via the form, and we'll check whether we can take it on. If so, the process is the same: diagnosis first, an approved estimate, then repair with a warranty.",
     },
     symptoms: [
       {
@@ -798,8 +798,8 @@ export const serviceDetails: ServiceDetail[] = [
       {
         q: { id: "Apakah tetap bergaransi?", en: "Is the repair still under warranty?" },
         a: {
-          id: "Ya. Setiap perbaikan yang kami kerjakan bergaransi 1 bulan untuk keluhan yang sama, sesuai ketentuan garansi.",
-          en: "Yes. Every repair we carry out has a one-month warranty for the same issue, subject to our warranty terms.",
+          id: "Ya. Setiap perbaikan yang kami kerjakan bergaransi untuk keluhan yang sama, sesuai ketentuan garansi.",
+          en: "Yes. Every repair we carry out has a warranty for the same issue, subject to our warranty terms.",
         },
       },
     ],

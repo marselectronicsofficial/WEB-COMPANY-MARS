@@ -24,7 +24,7 @@ function facts(): string[] {
     `- WhatsApp: ${site.contact.phoneDisplay} (https://wa.me/${site.contact.whatsapp})`,
     `- Email: ${site.contact.email}`,
     `- Layanan di lokasi pelanggan: teknisi bisa datang untuk area Depok; antar jemput perangkat tersedia untuk Depok dan sekitarnya`,
-    `- Garansi: setiap perbaikan bergaransi 1 bulan sejak serah terima, untuk keluhan yang sama`,
+    `- Garansi: setiap perbaikan bergaransi untuk keluhan yang sama; masa garansi tertulis di tanda terima servis`,
     `- Harga: tidak dipublikasikan; estimasi biaya diberikan setelah perangkat diperiksa, pengerjaan dimulai setelah pelanggan setuju`,
     `- Ulasan Google Maps: ${site.googleReviews.rating} dari 5 berdasarkan ${site.googleReviews.count} ulasan (ulasan ${site.googleReviews.periodLabel.id})`,
     `- Pelanggan: perorangan, serta terbuka untuk kerja sama dengan kantor, sekolah, kampus, hotel, fasilitas kesehatan dan institusi`,
@@ -39,11 +39,11 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push(`# ${site.brand}`);
   out.push("");
   out.push(
-    `> ${site.brand} (${site.legalName}) adalah bengkel servis elektronik di Cilodong, Kota Depok, Jawa Barat, beroperasi sejak ${site.since}. Memperbaiki laptop dan komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat elektronik kantor untuk pelanggan perorangan maupun perusahaan. Perangkat diperiksa dulu, biaya disepakati, baru dikerjakan, dengan garansi 1 bulan. Kontak utama lewat WhatsApp ${site.contact.phoneDisplay}.`,
+    `> ${site.brand} (${site.legalName}) adalah bengkel servis elektronik di Cilodong, Kota Depok, Jawa Barat, beroperasi sejak ${site.since}. Memperbaiki laptop dan komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat elektronik kantor untuk pelanggan perorangan maupun perusahaan. Perangkat diperiksa dulu, biaya disepakati, baru dikerjakan, dengan garansi. Kontak utama lewat WhatsApp ${site.contact.phoneDisplay}.`,
   );
   out.push("");
   out.push(
-    `${site.brand} is an electronics repair workshop in Cilodong, Depok (West Java, Indonesia), operating since ${site.since}. It repairs laptops, phones, TVs, home appliances, air conditioners and office electronics, with a one-month warranty. English pages live under ${abs("/en/")}.`,
+    `${site.brand} is an electronics repair workshop in Cilodong, Depok (West Java, Indonesia), operating since ${site.since}. It repairs laptops, phones, TVs, home appliances, air conditioners and office electronics, with a warranty. English pages live under ${abs("/en/")}.`,
   );
   out.push("");
   out.push("## Fakta usaha");
@@ -86,7 +86,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push(`- [Layanan](${abs(href("services", "id"))}): daftar layanan dan alur servis`);
   out.push(`- [Korporat](${abs(href("corporate", "id"))}): layanan untuk perusahaan dan institusi`);
   out.push(`- [Portofolio](${abs(href("portfolio", "id"))}): rekam jejak perbaikan dari ulasan Google`);
-  out.push(`- [Garansi](${abs(href("warranty", "id"))}): ketentuan dan cara klaim garansi 1 bulan`);
+  out.push(`- [Garansi](${abs(href("warranty", "id"))}): ketentuan dan cara klaim garansi`);
   out.push(`- [Kontak](${abs(href("contact", "id"))}): alamat, peta, jam buka, WhatsApp, email`);
   out.push(`- [FAQ](${abs(href("faq", "id"))}): pertanyaan umum soal servis, biaya, garansi, kerja sama`);
   out.push(`- [Cek gejala](${abs(href("diagnose", "id"))}): langkah aman pertama sebelum membawa perangkat`);

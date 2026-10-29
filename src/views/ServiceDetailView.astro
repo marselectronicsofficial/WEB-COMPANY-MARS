@@ -65,8 +65,8 @@ const jsonLd = graph([
 const clip = (text: string, max = 165) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(" ", max - 1))}…`);
 const metaDesc = clip(
   lang === "id"
-    ? `${service.name[lang]} di Cilodong, Depok. ${service.summary[lang]} Garansi 1 bulan.`
-    : `${service.name[lang]} in Cilodong, Depok. ${service.summary[lang]} One-month warranty.`,
+    ? `${service.name[lang]} di Cilodong, Depok. ${service.summary[lang]} Bergaransi.`
+    : `${service.name[lang]} in Cilodong, Depok. ${service.summary[lang]} Warranty included.`,
 );
 const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
 ---
