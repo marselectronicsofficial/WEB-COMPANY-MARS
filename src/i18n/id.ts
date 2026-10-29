@@ -390,7 +390,7 @@ export const id = {
   contact: {
     title: "Kontak & Lokasi Workshop | Mars Electronics Depok",
     description:
-      "Hubungi Mars Electronics melalui WhatsApp 0851-7673-0848 atau mars@marselectronics.co.id. Workshop di Sukamaju, Cilodong, Kota Depok, buka 09.00 sampai 16.00 WIB.",
+      "Hubungi Mars Electronics melalui WhatsApp 0851-7673-0848 atau mars@marselectronics.co.id. Workshop di Sukamaju, Cilodong, Kota Depok, buka 09.00 sampai 17.00 WIB.",
     heading: "Kontak",
     lead: "Konsultasikan kendala perangkat Anda, atau datang langsung ke workshop kami di Cilodong.",
     mapTitle: "Lokasi workshop",

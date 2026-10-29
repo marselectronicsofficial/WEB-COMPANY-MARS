@@ -41,7 +41,7 @@ export const site = {
 
   hours: {
     open: "09:00",
-    close: "16:00",
+    close: "17:00",
     timezone: "Asia/Jakarta",
     /**
      * Operating days are not confirmed yet. When confirmed, list them using

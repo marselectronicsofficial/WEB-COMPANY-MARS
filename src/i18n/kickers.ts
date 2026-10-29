@@ -7,7 +7,7 @@ const kickers = {
   corporate: { id: "Untuk kantor, sekolah, dan institusi", en: "For offices, schools and institutions" },
   portfolio: { id: "Diambil dari ulasan Google pelanggan", en: "Taken from customers' Google reviews" },
   articles: { id: "Catatan dari meja workshop", en: "Notes from the workshop bench" },
-  contact: { id: "Cilodong, Depok · 09.00 sampai 16.00 WIB", en: "Cilodong, Depok · 09:00 to 16:00 WIB" },
+  contact: { id: "Cilodong, Depok · 09.00 sampai 17.00 WIB", en: "Cilodong, Depok · 09:00 to 17:00 WIB" },
   faq: { id: "Bantuan", en: "Help" },
   warranty: { id: "Garansi untuk setiap perbaikan", en: "A warranty on every repair" },
   diagnose: { id: "Langkah awal sebelum ke workshop", en: "First steps before visiting the workshop" },
