@@ -107,6 +107,10 @@ export const site = {
   onsite: {
     enabled: true,
     area: { id: "Depok dan sekitarnya", en: "Depok and the surrounding area" },
+    /** Districts (kecamatan) of Kota Depok, for the service-area section and schema. */
+    districts: ["Beji", "Bojongsari", "Cilodong", "Cimanggis", "Cinere", "Cipayung", "Limo", "Pancoran Mas", "Sawangan", "Sukmajaya", "Tapos"],
+    /** Places customers have come from, as written in real Google reviews. */
+    reviewOrigins: ["Bekasi", "Tangerang", "Bogor", "Jawa Timur"],
   },
 
   legal: {

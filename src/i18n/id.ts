@@ -252,7 +252,7 @@ export const id = {
     title: "Layanan Servis Elektronik di Depok | Mars Electronics",
     description:
       "Servis laptop, komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat kantor di Cilodong, Depok. Diagnosis dulu, estimasi jelas, bergaransi.",
-    heading: "Layanan",
+    heading: "Layanan servis elektronik di Depok",
     lead: "Kami memperbaiki perangkat yang bermasalah. Untuk AC, tersedia juga pencucian dan servis berkala.",
     process: {
       eyebrow: "Proses kerja",

@@ -41,7 +41,7 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
 <BaseLayout lang={lang} page="about" title={a.title} description={a.description} jsonLd={jsonLd}>
   <PageHero lang={lang} eyebrow={kicker("about", lang)} color="green" title={a.heading} lead={a.lead} crumb={t.nav.about} />
 
-  <section class="py-24 lg:py-28">
+  <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
       <div>
         <p class="eyebrow eyebrow-blue">{a.overview.eyebrow}</p>
@@ -54,7 +54,7 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
     </div>
   </section>
 
-  <section class="border-t border-line bg-section py-24 lg:py-28">
+  <section class="border-t border-line bg-section py-16 sm:py-20 lg:py-24">
     <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
       <SectionHead eyebrow={a.story.eyebrow} title={a.story.title} color="green" />
       <div class="prose-site text-[1.05rem] leading-relaxed">
@@ -69,13 +69,13 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
     </div>
   </section>
 
-  <section class="bg-navy py-24 text-white/80 lg:py-32" aria-label={a.owner.eyebrow}>
+  <section class="bg-navy py-16 text-white/80 sm:py-20 lg:py-28" aria-label={a.owner.eyebrow}>
     <div class="container-site">
       <TeamProfile lang={lang} />
     </div>
   </section>
 
-  <section class="border-t border-line bg-section py-24 lg:py-28">
+  <section class="border-t border-line bg-section py-16 sm:py-20 lg:py-24">
     <div class="container-site grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
       <SectionHead eyebrow={a.legal.eyebrow} title={a.legal.title} color="blue" />
       <div>
@@ -94,7 +94,7 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
     </div>
   </section>
 
-  <section class="py-24 lg:py-28">
+  <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site">
       <SectionHead eyebrow={a.values.eyebrow} title={a.values.title} color="pink" />
       <ul class="mt-14 grid gap-10 md:grid-cols-3 md:gap-12" role="list">
@@ -111,7 +111,7 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
     </div>
   </section>
 
-  <section class="border-t border-line bg-section py-24 lg:py-28">
+  <section class="border-t border-line bg-section py-16 sm:py-20 lg:py-24">
     <div class="container-site">
       <SectionHead eyebrow={a.workshop.eyebrow} title={a.workshop.title} lead={a.workshop.body} color="green" />
       <div class="mt-10">

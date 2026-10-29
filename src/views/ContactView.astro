@@ -27,7 +27,7 @@ const jsonLd = graph([
 <BaseLayout lang={lang} page="contact" title={c.title} description={c.description} jsonLd={jsonLd}>
   <PageHero lang={lang} eyebrow={kicker("contact", lang)} color="green" title={c.heading} lead={c.lead} crumb={t.nav.contact} />
 
-  <section class="py-20 lg:py-24">
+  <section class="py-14 sm:py-16 lg:py-20">
     <div class="container-site">
       <ul class="grid border-t border-navy/15 md:grid-cols-2 md:gap-x-16" role="list">
         <li class="border-b border-navy/15">
@@ -59,6 +59,35 @@ const jsonLd = graph([
       <h2 id="map-title" class="eyebrow eyebrow-green">{c.mapTitle}</h2>
       <div class="mt-8">
         <MapCard lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Service area (local SEO): where we work, stated plainly -->
+  <section class="border-t border-line py-16 sm:py-20" aria-labelledby="area-title">
+    <div class="container-site grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div>
+        <p class="eyebrow eyebrow-orange">{lang === "id" ? "Area layanan" : "Service area"}</p>
+        <h2 id="area-title" class="mt-5 text-[2rem] font-extrabold leading-[1.1] !text-navy sm:text-[2.4rem]">
+          {lang === "id" ? "Servis elektronik untuk wilayah Depok." : "Electronics repair across Depok."}
+        </h2>
+      </div>
+      <div class="space-y-6 text-[1.02rem] leading-relaxed">
+        <p>
+          {lang === "id"
+            ? "Workshop kami ada di Kecamatan Cilodong. Untuk antar jemput perangkat dan kunjungan teknisi, kami melayani seluruh Kota Depok:"
+            : "Our workshop is in Cilodong district. For pickup and technician visits we cover all of Depok:"}
+        </p>
+        <ul class="flex flex-wrap gap-2" role="list">
+          {site.onsite.districts.map((d) => (
+            <li class="rounded-full border border-navy/15 px-3.5 py-1.5 text-[0.92rem] text-navy">{d}</li>
+          ))}
+        </ul>
+        <p class="text-muted">
+          {lang === "id"
+            ? `Pelanggan dari luar Depok juga bisa datang langsung. Menurut ulasan Google, pelanggan kami pernah datang dari ${site.onsite.reviewOrigins.slice(0, 3).join(", ")}, dan ada yang mengirim perangkat dari ${site.onsite.reviewOrigins[3]}.`
+            : `Customers from outside Depok are welcome too. According to Google reviews, customers have come from ${site.onsite.reviewOrigins.slice(0, 3).join(", ")}, and one sent their device from East Java.`}
+        </p>
       </div>
     </div>
   </section>

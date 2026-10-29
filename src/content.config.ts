@@ -19,6 +19,9 @@ const articles = defineCollection({
     category: z.string(),
     service: z.string().optional(),
     publishedAt: z.coerce.date(),
+    updatedAt: z.coerce.date().optional(),
+    /** Optional Q&A shown under the article and emitted as FAQPage (AEO). */
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
     readingMinutes: z.number().int().positive(),
   }),
 });

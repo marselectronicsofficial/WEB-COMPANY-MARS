@@ -54,7 +54,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push("## Layanan");
   out.push("");
   for (const s of services) {
-    out.push(`- [${s.name.id}](${abs(serviceHref(s.slug, "id"))}): ${s.summary.id}`);
+    out.push(`- [${s.keyword.id}](${abs(serviceHref(s.slug, "id"))}): ${s.summary.id}`);
   }
   out.push("");
 
@@ -78,6 +78,27 @@ export async function buildLlms(full: boolean): Promise<string> {
       out.push("");
     }
   }
+
+  out.push("## Tanya jawab singkat");
+  out.push("");
+  const qa: [string, string][] = [
+    ["Di mana tempat servis elektronik di Cilodong, Depok?", `Mars Electronics, ${fullAddress()}. Buka ${site.hours.open.replace(":", ".")} sampai ${site.hours.close.replace(":", ".")} WIB. WhatsApp ${site.contact.phoneDisplay}.`],
+    ["Di mana servis TV, HP, atau laptop di Depok?", "Mars Electronics di Cilodong, Depok, memperbaiki TV LED dan LCD, HP (termasuk mati total dan bootloop), laptop dan komputer, serta perangkat elektronik lain."],
+    ["Di mana cuci atau servis AC di Depok?", "Mars Electronics melayani cuci AC, servis berkala, dan perbaikan AC, dengan teknisi yang bisa datang untuk area Depok."],
+    ["Berapa biaya servis di Mars Electronics?", "Harga tidak dipublikasikan. Biaya dihitung setelah perangkat dicek, dijelaskan dulu, dan dikerjakan setelah pelanggan setuju."],
+    ["Apakah Mars Electronics menerima servis panggilan ke rumah?", `Ya, teknisi bisa datang untuk area Kota Depok (${site.onsite.districts.join(", ")}). Antar jemput perangkat untuk Depok dan sekitarnya.`],
+    ["Apakah servis di Mars Electronics bergaransi?", "Ya, setiap perbaikan bergaransi untuk keluhan yang sama. Masa garansi tertulis di tanda terima servis."],
+    ["Apakah Mars Electronics melayani perusahaan?", "Ya, untuk kantor, sekolah, kampus, hotel, dan fasilitas kesehatan, dengan penawaran tertulis atas nama CV Mars Electronics."],
+  ];
+  for (const [q, a] of qa) {
+    out.push(`- **${q}** ${a}`);
+  }
+  out.push("");
+  out.push("## Kata kunci terkait");
+  out.push("");
+  const terms = new Set([...services.flatMap((s) => s.searchTerms), "tempat servis elektronik terdekat Cilodong", "jasa servis elektronik Depok"]);
+  out.push([...terms].join(", ") + ".");
+  out.push("");
 
   out.push("## Halaman utama");
   out.push("");

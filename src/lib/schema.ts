@@ -97,8 +97,8 @@ export function localBusinessSchema(lang: Lang) {
     geo: { "@type": "GeoCoordinates", latitude: site.address.geo.lat, longitude: site.address.geo.lng },
     hasMap: site.address.mapsUrl,
     areaServed: [
-      { "@type": "City", name: "Depok" },
-      { "@type": "AdministrativeArea", name: "Jawa Barat" },
+      { "@type": "City", name: "Depok", containedInPlace: { "@type": "AdministrativeArea", name: "Jawa Barat" } },
+      ...site.onsite.districts.map((d) => ({ "@type": "AdministrativeArea", name: `Kecamatan ${d}, Depok` })),
     ],
     foundingDate: String(site.since),
     slogan: site.tagline,

@@ -14,6 +14,8 @@ import Icon from "@/components/Icon.astro";
 import Marker from "@/components/Marker.astro";
 import MapCard from "@/components/MapCard.astro";
 import ServiceList from "@/components/ServiceList.astro";
+import FaqList from "@/components/FaqList.astro";
+import { faq } from "@/config/faq";
 
 interface Props {
   lang: Lang;
@@ -22,9 +24,15 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const m = useHome(lang);
 
+// Five questions people ask most before choosing a repair shop (AEO).
+const homeFaq = [4, 0, 7, 5, 6].map((i) => faq[i]);
 const jsonLd = graph([
   organizationSchema(lang),
   localBusinessSchema(lang),
+  {
+    "@type": "FAQPage",
+    mainEntity: homeFaq.map((f) => ({ "@type": "Question", name: f.q[lang], acceptedAnswer: { "@type": "Answer", text: f.a[lang] } })),
+  },
 ]);
 
 const ratingText = site.googleReviews.rating.toLocaleString(lang === "id" ? "id-ID" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -36,10 +44,10 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
   <!-- 1. HERO: one message, one primary action -->
   <section class="relative overflow-hidden bg-white">
     <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_0%_0%,#eef4fd,transparent_70%)]" aria-hidden="true"></div>
-    <div class="container-site relative grid gap-12 pb-20 pt-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-10">
+    <div class="container-site relative grid gap-12 pb-16 pt-8 md:grid-cols-[1.08fr_0.92fr] md:items-center md:gap-10 lg:gap-16 lg:pb-24 lg:pt-10">
       <div class="min-w-0">
         <Marker color="cyan">{m.hero.kicker}</Marker>
-        <h1 class="mt-5 text-[2.6rem] font-extrabold leading-[1.03] tracking-[-0.03em] !text-navy sm:text-[3.6rem] xl:text-[4.25rem]">
+        <h1 class="mt-5 text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.03em] !text-navy sm:text-[3.2rem] md:text-[2.9rem] lg:text-[3.6rem] xl:text-[4.25rem]">
           {m.hero.title}
         </h1>
         <p class="mt-6 max-w-[34rem] text-[1.1rem] leading-relaxed text-body">{m.hero.lead}</p>
@@ -62,10 +70,10 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
               loading="eager"
               fetchpriority="high"
               decoding="async"
-              class="aspect-[6/7] w-full rounded-[1.75rem] object-cover lg:aspect-square"
+              class="aspect-square w-full rounded-[1.75rem] object-cover md:aspect-[5/6] lg:aspect-square"
             />
           ) : (
-            <div class="relative aspect-[6/7] w-full overflow-hidden rounded-[1.75rem] bg-navy lg:aspect-square" role="img" aria-label={`${site.brand}, ${site.tagline}`}>
+            <div class="relative aspect-square w-full overflow-hidden rounded-[1.75rem] bg-navy md:aspect-[5/6] lg:aspect-square" role="img" aria-label={`${site.brand}, ${site.tagline}`}>
               <div class="absolute inset-0 bg-[radial-gradient(40rem_26rem_at_80%_10%,rgba(4,171,249,0.28),transparent_60%)]" aria-hidden="true"></div>
               <img src="/brand/icon-800.webp" alt="" width="800" height="964" class="absolute -right-[10%] top-[4%] w-[80%] opacity-[0.22]" decoding="async" />
               <p class="absolute left-7 top-7 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-white/55">{site.legalName} · Est. {site.since}</p>
@@ -77,8 +85,8 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
             <span class="absolute right-4 top-4 rounded-full bg-orange px-3 py-1 text-[0.75rem] font-bold text-navy shadow">{m.sample}</span>
           )
         }
-        <blockquote class="absolute -bottom-10 left-4 right-4 rounded-2xl bg-white p-6 shadow-[0_24px_60px_-28px_rgba(22,22,74,0.45)] ring-1 ring-line sm:left-8 sm:right-auto sm:max-w-[23rem] lg:-left-10">
-          <p class="font-heading text-[1.18rem] font-bold leading-snug text-navy">&ldquo;{m.hero.quote}&rdquo;</p>
+        <blockquote class="absolute -bottom-10 left-4 right-4 rounded-2xl bg-white p-5 shadow-[0_24px_60px_-28px_rgba(22,22,74,0.45)] ring-1 ring-line sm:left-8 sm:right-auto sm:max-w-[23rem] sm:p-6 md:-left-6 md:right-4 lg:-left-10 lg:right-auto">
+          <p class="font-heading text-[1.05rem] font-bold leading-snug text-navy sm:text-[1.18rem]">&ldquo;{m.hero.quote}&rdquo;</p>
           <footer class="mt-3 text-[0.85rem] text-muted">{m.hero.quoteBy}</footer>
         </blockquote>
       </figure>
@@ -87,21 +95,21 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
 
   <!-- 2. PROOF: quiet facts, no cards -->
   <section aria-label={lang === "id" ? "Fakta singkat" : "Key facts"} class="border-y border-line bg-white pt-6 lg:pt-0">
-    <dl class="container-site grid grid-cols-2 gap-y-6 py-8 lg:grid-cols-4 lg:py-10">
+    <dl class="container-site grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4 lg:py-10">
       {
         m.proof.map((label, i) => (
-          <div class:list={["flex flex-col gap-1 lg:px-8", i > 0 && "lg:border-l lg:border-line", i === 0 && "lg:pl-0"]}>
+          <div class:list={["flex flex-col gap-1 md:px-5 lg:px-8", i > 0 && "md:border-l md:border-line", i === 0 && "md:pl-0"]}>
             {i === 0 ? (
               <>
                 <dt class="order-2 text-[0.92rem] text-muted">
                   {lang === "id" ? "dari " : "from "}<span data-gr-count>{site.googleReviews.count}</span> {label}
                 </dt>
-                <dd class="order-1 font-heading text-[1.9rem] font-extrabold leading-none text-navy" data-gr-rating>{ratingText}</dd>
+                <dd class="order-1 font-heading text-[1.75rem] font-extrabold leading-none text-navy lg:text-[1.9rem]" data-gr-rating>{ratingText}</dd>
               </>
             ) : (
               <>
                 <dt class="order-2 text-[0.92rem] text-muted">{label}</dt>
-                <dd class="order-1 font-heading text-[1.9rem] font-extrabold leading-none text-navy">{m.proofValues[i]}</dd>
+                <dd class="order-1 font-heading text-[1.75rem] font-extrabold leading-none text-navy lg:text-[1.9rem]">{m.proofValues[i]}</dd>
               </>
             )}
           </div>
@@ -111,7 +119,7 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
   </section>
 
   <!-- 3. STORIES: real reviews told as journeys -->
-  <section class="py-24 lg:py-32">
+  <section class="py-16 sm:py-20 lg:py-28">
     <div class="container-site">
       <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
         <div>
@@ -151,7 +159,7 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
   </section>
 
   <!-- 4. SERVICES: an editorial list, not an icon grid -->
-  <section class="bg-[#f5f7fb] py-24 lg:py-32" aria-labelledby="home-services">
+  <section class="bg-[#f5f7fb] py-16 sm:py-20 lg:py-28" aria-labelledby="home-services">
     <div class="container-site grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
       <div class="lg:sticky lg:top-32 lg:self-start">
         <Marker color="orange">{m.services.marker}</Marker>
@@ -168,7 +176,7 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
   </section>
 
   <!-- 5. PROCESS: four steps on one trace -->
-  <section class="py-24 lg:py-32">
+  <section class="py-16 sm:py-20 lg:py-28">
     <div class="container-site">
       <Marker color="pink">{m.process.marker}</Marker>
       <h2 class="mt-5 max-w-2xl text-[2.1rem] font-extrabold leading-[1.08] !text-navy sm:text-[2.6rem]">{m.process.title}</h2>
@@ -193,7 +201,7 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
   </section>
 
   <!-- 6. WHY US: four short reasons -->
-  <section class="bg-navy py-24 text-white/80 lg:py-32">
+  <section class="bg-navy py-16 text-white/80 sm:py-20 lg:py-28">
     <div class="container-site">
       <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
         <div class="max-w-2xl">
@@ -220,7 +228,7 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
   </section>
 
   <!-- 7. CORPORATE: one focused offer -->
-  <section class="py-24 lg:py-32">
+  <section class="py-16 sm:py-20 lg:py-28">
     <div class="container-site grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
       <div>
         <Marker color="blue">{m.corporate.marker}</Marker>
@@ -246,8 +254,24 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
     </div>
   </section>
 
+  <!-- 7b. FAQ: short answers to the most common questions -->
+  <section class="border-t border-line py-16 sm:py-20 lg:py-24" aria-labelledby="home-faq">
+    <div class="container-site grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div>
+        <Marker color="blue">{lang === "id" ? "Tanya jawab" : "Questions"}</Marker>
+        <h2 id="home-faq" class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-navy sm:text-[2.6rem]">
+          {lang === "id" ? "Yang sering ditanyakan." : "Frequently asked."}
+        </h2>
+        <a href={href("faq", lang)} class="link mt-6 inline-flex items-center gap-1.5 font-medium">
+          {lang === "id" ? "Lihat semua pertanyaan" : "See all questions"}<Icon name="arrow" class="size-4" />
+        </a>
+      </div>
+      <FaqList lang={lang} items={homeFaq} />
+    </div>
+  </section>
+
   <!-- 8. VISIT: location, hours and the final call to action -->
-  <section class="bg-[#f5f7fb] py-24 lg:py-32">
+  <section class="bg-[#f5f7fb] py-16 sm:py-20 lg:py-28">
     <div class="container-site">
       <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>

@@ -250,7 +250,7 @@ export const en: Dict = {
     title: "Electronics Repair Services in Depok | Mars Electronics",
     description:
       "Laptop, computer, smartphone, TV, household electronics, air conditioner and office equipment repairs in Cilodong, Depok. Diagnosis first, clear estimates, warranty included.",
-    heading: "Services",
+    heading: "Electronics repair services in Depok",
     lead: "We repair devices that develop problems. For air conditioners, we also offer cleaning and scheduled servicing.",
     process: {
       eyebrow: "How it works",
