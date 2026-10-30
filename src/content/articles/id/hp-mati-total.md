@@ -56,4 +56,4 @@ Saat membawa HP, ceritakan kronologinya sejelas mungkin: kapan mulai mati, apa y
 
 Banyak orang lebih khawatir pada data daripada perangkatnya. Itu wajar. Jika data penting, sampaikan dari awal kepada teknisi supaya penanganan bisa diarahkan untuk menjaga data lebih dulu. Ke depannya, aktifkan pencadangan otomatis ke akun cloud agar kejadian seperti ini tidak lagi membuat panik.
 
-Jika HP Anda mati total dan langkah sederhana di atas belum membantu, Anda bisa berkonsultasi dengan Mars Electronics di Cilodong, Depok. Perangkat akan kami periksa dan diagnosis terlebih dahulu, estimasi biayanya dijelaskan sebelum pengerjaan dimulai, dan setiap hasil servis dilindungi garansi 1 bulan.
+Jika HP Anda mati total dan langkah sederhana di atas belum membantu, Anda bisa berkonsultasi dengan Mars Electronics di Cilodong, Depok. Perangkat akan kami periksa dan diagnosis terlebih dahulu, estimasi biayanya dijelaskan sebelum pengerjaan dimulai, dan setiap hasil servis dilindungi garansi.

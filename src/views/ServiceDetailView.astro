@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { site, waLink, type Lang } from "@/config/site";
+import { site, waLink, fullAddress, type Lang } from "@/config/site";
 import { services } from "@/config/services";
 import { serviceDetails } from "@/config/service-details";
 import { useT } from "@/i18n";
@@ -27,7 +27,9 @@ const sd = x.serviceDetail;
 const service = services.find((s) => s.slug === slug)!;
 const detail = serviceDetails.find((d) => d.slug === slug)!;
 
-const article = (await getCollection("articles", (a) => a.data.lang === lang && a.data.service === slug))[0];
+const related = (await getCollection("articles", (a) => a.data.lang === lang && a.data.service === slug)).sort(
+  (p, q) => q.data.publishedAt.getTime() - p.data.publishedAt.getTime(),
+);
 
 const urgencyStyle = {
   low: "bg-[#e3f4e6] text-[#1b6c2f]",
@@ -36,11 +38,54 @@ const urgencyStyle = {
 } as const;
 
 const pageUrl = new URL(serviceHref(slug, lang), site.url).href;
+const noun = service.noun[lang];
+const open = site.hours.open.replace(":", ".");
+const close = site.hours.close.replace(":", ".");
+// Answer-first block (AEO): short, factual answers to the questions people type or ask an AI.
+const quick =
+  lang === "id"
+    ? [
+        {
+          q: `Di mana servis ${noun} di Depok?`,
+          a: `Di workshop Mars Electronics, ${fullAddress()}. Buka setiap hari pukul ${open} sampai ${close} WIB. Bisa datang langsung, atau chat WhatsApp ${site.contact.phoneDisplay} dulu.`,
+        },
+        {
+          q: `Berapa biaya servis ${noun}?`,
+          a: `Biayanya baru bisa dihitung setelah ${noun} dicek, karena bergantung pada merek, model, dan kerusakannya. Estimasi kami jelaskan dulu, lalu dikerjakan setelah Anda setuju.`,
+        },
+        {
+          q: "Bisa dijemput atau teknisi datang ke rumah?",
+          a: "Bisa. Perangkat bisa dijemput untuk wilayah Depok dan sekitarnya, dan teknisi bisa datang untuk area Depok. Jadwal dan biayanya dikonfirmasi lewat WhatsApp.",
+        },
+        {
+          q: `Apakah servis ${noun} di Mars Electronics bergaransi?`,
+          a: "Ya. Setiap perbaikan bergaransi untuk keluhan yang sama. Masa garansinya tertulis di tanda terima servis.",
+        },
+      ]
+    : [
+        {
+          q: `Where can I get ${noun} repaired in Depok?`,
+          a: `At the Mars Electronics workshop, ${fullAddress()}. Open every day, ${site.hours.open} to ${site.hours.close} WIB. Walk in, or message us on WhatsApp at +62 ${site.contact.phoneDisplay.slice(1)} first.`,
+        },
+        {
+          q: `How much does ${noun} repair cost?`,
+          a: `The cost can only be worked out after we check the device, because it depends on the brand, model and fault. We explain the estimate first and start once you agree.`,
+        },
+        {
+          q: "Can you collect the device or send a technician?",
+          a: "Yes. We collect devices within Depok and nearby areas, and a technician can visit within Depok. We confirm the schedule and charges on WhatsApp.",
+        },
+        {
+          q: `Do ${noun} repairs at Mars Electronics come with a warranty?`,
+          a: "Yes. Every repair has a warranty for the same issue. The warranty period is written on your service receipt.",
+        },
+      ];
 const jsonLd = graph([
   {
     "@type": "Service",
     "@id": `${pageUrl}#service`,
-    name: service.name[lang],
+    name: service.keyword[lang],
+    alternateName: service.name[lang],
     description: detail.intro[lang],
     serviceType: service.name.en,
     provider: { "@id": `${site.url}/#localbusiness` },
@@ -50,11 +95,10 @@ const jsonLd = graph([
   localBusinessSchema(lang),
   {
     "@type": "FAQPage",
-    mainEntity: detail.faq.map((f) => ({
-      "@type": "Question",
-      name: f.q[lang],
-      acceptedAnswer: { "@type": "Answer", text: f.a[lang] },
-    })),
+    mainEntity: [
+      ...quick.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      ...detail.faq.map((f) => ({ "@type": "Question", name: f.q[lang], acceptedAnswer: { "@type": "Answer", text: f.a[lang] } })),
+    ],
   },
   breadcrumbSchema([
     { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
@@ -65,8 +109,8 @@ const jsonLd = graph([
 const clip = (text: string, max = 165) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(" ", max - 1))}…`);
 const metaDesc = clip(
   lang === "id"
-    ? `${service.name[lang]} di Cilodong, Depok. ${service.summary[lang]} Garansi 1 bulan.`
-    : `${service.name[lang]} in Cilodong, Depok. ${service.summary[lang]} One-month warranty.`,
+    ? `${service.name[lang]} di Cilodong, Depok. ${service.summary[lang]} Bergaransi.`
+    : `${service.name[lang]} in Cilodong, Depok. ${service.summary[lang]} Warranty included.`,
 );
 const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
 ---
@@ -75,13 +119,13 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
   lang={lang}
   page="services"
   alt={{ id: serviceHref(slug, "id"), en: serviceHref(slug, "en") }}
-  title={`${service.name[lang]} ${sd.titleSuffix}`}
+  title={`${service.keyword[lang]} | ${site.brand}`}
   description={metaDesc}
   jsonLd={jsonLd}
 >
   <PageHero
     lang={lang}
-    title={service.name[lang]}
+    title={service.keyword[lang]}
     lead={detail.intro[lang]}
     crumb={service.name[lang]}
     parent={{ label: t.nav.services, href: href("services", lang) }}
@@ -92,10 +136,27 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
     </div>
   </PageHero>
 
-  <!-- Symptoms: hairline rows, two columns -->
-  <section class="py-24 lg:py-32">
+  <!-- Quick answers (AEO): question headings with one-paragraph answers -->
+  <section class="border-b border-line py-14 sm:py-16 lg:py-20" aria-labelledby="quick-answers">
     <div class="container-site">
-      <SectionHead eyebrow={sd.symptomsEyebrow} title={sd.symptomsTitle} color="green" />
+      <h2 id="quick-answers" class="eyebrow eyebrow-blue">{lang === "id" ? "Jawaban singkat" : "Quick answers"}</h2>
+      <dl class="mt-8 grid gap-x-16 gap-y-8 md:grid-cols-2">
+        {
+          quick.map((f) => (
+            <div>
+              <dt class="font-heading text-[1.2rem] font-bold leading-snug text-navy">{f.q}</dt>
+              <dd class="mt-2 text-[0.98rem] leading-relaxed">{f.a}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Symptoms: hairline rows, two columns -->
+  <section class="py-16 sm:py-20 lg:py-28">
+    <div class="container-site">
+      <SectionHead eyebrow={sd.symptomsEyebrow} title={lang === "id" ? `Kerusakan ${noun} yang sering kami tangani` : `Common ${noun} faults we fix`} color="green" />
       <ul class="mt-14 grid border-t border-navy/15 lg:grid-cols-2 lg:gap-x-16" role="list">
         {
           detail.symptoms.map((sym) => (
@@ -105,9 +166,6 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
                 <span class={`rounded-full px-2.5 py-0.5 text-[0.75rem] font-semibold ${urgencyStyle[sym.urgency]}`}>{x.quick.urgency[sym.urgency]}</span>
               </div>
               <p class="mt-2 max-w-xl text-[0.97rem] leading-relaxed">{sym.advice[lang]}</p>
-              <a href={waLink(`${waMsg}${sym.label[lang]}`)} target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1.5 self-start text-[0.9rem] font-semibold text-green-700 hover:underline">
-                <Icon name="whatsapp" class="size-4" />{lang === "id" ? "Tanya lewat WhatsApp" : "Ask on WhatsApp"}
-              </a>
             </li>
           ))
         }
@@ -117,7 +175,7 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
   </section>
 
   <!-- Checks + tips: flat navy band -->
-  <section class="bg-navy py-24 text-white/80 lg:py-32">
+  <section class="bg-navy py-16 text-white/80 sm:py-20 lg:py-28">
     <div class="container-site grid gap-16 lg:grid-cols-2 lg:gap-20">
       <div>
         <p class="eyebrow eyebrow-dark">{sd.checksEyebrow}</p>
@@ -146,13 +204,19 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
           }
         </ul>
         {
-          article && (
-            <a href={articleHref(article.data.slug, lang)} class="group mt-10 block border-l-2 border-cyan pl-5">
-              <span class="block text-[0.85rem] text-white/60">{sd.relatedArticle}</span>
-              <span class="mt-1 inline-flex items-center gap-1.5 font-heading text-[1.15rem] font-bold leading-snug text-white underline decoration-white/30 underline-offset-[6px] group-hover:decoration-white">
-                {article.data.title}
-              </span>
-            </a>
+          related.length > 0 && (
+            <div class="mt-10">
+              <p class="text-[0.85rem] text-white/60">{lang === "id" ? "Artikel terkait" : "Related articles"}</p>
+              <ul class="mt-3 space-y-3 border-l-2 border-cyan pl-5" role="list">
+                {related.map((r) => (
+                  <li>
+                    <a href={articleHref(r.data.slug, lang)} class="font-heading text-[1.05rem] font-bold leading-snug text-white underline decoration-white/30 underline-offset-[6px] hover:decoration-white">
+                      {r.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )
         }
       </div>
@@ -160,7 +224,7 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
   </section>
 
   <!-- Process -->
-  <section class="py-24 lg:py-28">
+  <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site">
       <SectionHead eyebrow={x.process.eyebrow} title={x.process.title} color="pink" />
       <div class="mt-16">
@@ -170,15 +234,15 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
   </section>
 
   <!-- FAQ -->
-  <section class="bg-section py-24 lg:py-28">
+  <section class="bg-section py-16 sm:py-20 lg:py-24">
     <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-      <SectionHead eyebrow={sd.faqEyebrow} title={service.name[lang]} lead={t.common.priceNote} color="blue" />
+      <SectionHead eyebrow={sd.faqEyebrow} title={lang === "id" ? `Tanya jawab servis ${noun}` : `${service.name[lang]}: questions`} lead={t.common.priceNote} color="blue" />
       <div ><FaqList lang={lang} items={detail.faq} openFirst /></div>
     </div>
   </section>
 
   <!-- Related -->
-  <section class="py-24 lg:py-28">
+  <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
       <SectionHead eyebrow={t.nav.services} title={sd.related} color="orange" />
       <ServiceList lang={lang} exclude={slug} compact />

@@ -34,7 +34,7 @@ const availIcons = ["wrench", "search", "doc", "truck", "ac"] as const;
     </div>
   </PageHero>
 
-  <section class="py-24 lg:py-28">
+  <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
       <div class="prose-site max-w-2xl text-[1.1rem] leading-relaxed text-ink">
         {c.intro.map((p) => <p>{p}</p>)}
@@ -55,7 +55,7 @@ const availIcons = ["wrench", "search", "doc", "truck", "ac"] as const;
     </div>
   </section>
 
-  <section class="bg-section py-24 lg:py-32">
+  <section class="bg-section py-16 sm:py-20 lg:py-28">
     <div class="container-site grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
       <div class="lg:sticky lg:top-32 lg:self-start">
         <SectionHead eyebrow={c.available.eyebrow} title={c.available.title} color="orange" />
@@ -80,7 +80,7 @@ const availIcons = ["wrench", "search", "doc", "truck", "ac"] as const;
     </div>
   </section>
 
-  <section class="py-24 lg:py-32">
+  <section class="py-16 sm:py-20 lg:py-28">
     <div class="container-site grid gap-16 lg:grid-cols-2 lg:gap-20">
       <div>
         <p class="eyebrow eyebrow-pink">{c.flow.eyebrow}</p>

@@ -56,4 +56,4 @@ When you bring it in, explain what happened as clearly as you can: when it stopp
 
 For many people, the data matters more than the phone itself, and that is completely understandable. If your data is important, say so at the start so the repair can be approached with data preservation in mind. Going forward, turn on automatic cloud backup so a dead phone never feels like a disaster again.
 
-If your phone is still dead after these basic checks, you are welcome to consult Mars Electronics in Cilodong, Depok. We inspect and diagnose the device first, explain the estimated cost before any work begins, and every completed repair comes with a one-month service warranty.
+If your phone is still dead after these basic checks, you are welcome to consult Mars Electronics in Cilodong, Depok. We inspect and diagnose the device first, explain the estimated cost before any work begins, and every completed repair comes with a service warranty.

@@ -39,7 +39,7 @@ const jsonLd = graph([
     </div>
   </PageHero>
 
-  <section class="bg-section py-24 lg:py-32" aria-labelledby="service-list-title">
+  <section class="bg-section py-16 sm:py-20 lg:py-28" aria-labelledby="service-list-title">
     <div class="container-site grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
       <div class="lg:sticky lg:top-32 lg:self-start">
         <p class="eyebrow eyebrow-orange">{x.bento.eyebrow}</p>
@@ -51,14 +51,14 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="py-24 lg:py-28">
+  <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site">
       <SectionHead eyebrow={s.process.eyebrow} title={s.process.title} color="pink" />
       <div class="mt-16"><ProcessSteps lang={lang} /></div>
     </div>
   </section>
 
-  <section class="glow-field relative overflow-hidden py-24 text-white lg:py-28" aria-labelledby="ac-title">
+  <section class="glow-field relative overflow-hidden py-16 text-white sm:py-20 lg:py-24" aria-labelledby="ac-title">
     <div class="grid-lines pointer-events-none absolute inset-0" aria-hidden="true"></div>
     <div class="container-site relative grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
       <div >
@@ -67,7 +67,6 @@ const jsonLd = graph([
         <p class="mt-4 max-w-xl leading-relaxed text-white/75">{s.acBody}</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={serviceHref("ac", lang)} class="btn btn-glow">{x.bento.detail}<Icon name="arrow" class="size-4" /></a>
-          <a href={waLink(t.wa.ac)} target="_blank" rel="noopener" class="btn btn-wa"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
         </div>
       </div>
       <ul class="border-t border-white/15" role="list">
@@ -83,14 +82,14 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="py-24 lg:py-28">
+  <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site">
       <SectionHead eyebrow={x.quick.eyebrow} title={x.quick.title} lead={x.quick.lead} />
       <div class="mt-12"><QuickCheck lang={lang} idPrefix="svc-qc" /></div>
     </div>
   </section>
 
-  <section class="bg-section py-24 lg:py-28">
+  <section class="bg-section py-16 sm:py-20 lg:py-24">
     <div class="container-site grid gap-14 lg:grid-cols-2 lg:gap-20">
       <article>
         <p class="eyebrow eyebrow-orange">{s.pricing.eyebrow}</p>

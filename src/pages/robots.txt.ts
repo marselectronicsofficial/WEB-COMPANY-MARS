@@ -6,7 +6,7 @@ export const prerender = true;
 /**
  * Open to search engines and AI assistants on purpose: the business wants to be
  * found on Google, Bing and in answers from ChatGPT, Claude, Perplexity, Gemini.
- * Content-Signal follows Cloudflare's content signals proposal.
+ * No Content-Signal line: it is not a standard directive and fails robots.txt validators (Lighthouse).
  */
 const aiAgents = [
   "Googlebot",
@@ -33,7 +33,6 @@ const body = [
   `# Ringkasan untuk asisten AI: ${site.url}/llms.txt`,
   "",
   "User-agent: *",
-  "Content-Signal: search=yes, ai-input=yes, ai-train=yes",
   "Allow: /",
   "Disallow: /api/",
   "",

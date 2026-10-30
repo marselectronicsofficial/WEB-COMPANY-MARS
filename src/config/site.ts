@@ -41,25 +41,30 @@ export const site = {
 
   hours: {
     open: "09:00",
-    close: "16:00",
+    close: "17:00",
     timezone: "Asia/Jakarta",
-    /**
-     * Operating days are not confirmed yet. When confirmed, list them using
-     * schema.org day names, e.g. ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"].
-     * Leaving this empty hides day names on the site and in structured data.
-     */
-    days: [] as string[],
+    /** Open every day (confirmed by the client, Oct 2026). Schema.org day names. */
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as string[],
   },
 
   googleReviews: {
+    /**
+     * Fallback numbers, shown when the live lookup is not configured or fails.
+     * Live numbers come from /api/google-rating/ (Google Places API), see README.
+     * Update these by hand now and then so the static pages stay close.
+     */
     rating: 4.9,
     count: 76,
     /** Reviews are 3 to 5 years old at the time of the 2026 relaunch. */
     periodLabel: { id: "2021 hingga 2023", en: "2021 to 2023" },
   },
 
-  warrantyDays: 30,
+  /** Warranty length is not published; it is written on each service receipt. */
 
+  /**
+   * Internal only. At the client's request (Oct 2026) the owner's name and
+   * photo are NOT shown anywhere on the site or in structured data.
+   */
   owner: {
     name: "Hartoyo",
     role: { id: "Direktur Utama", en: "Managing Director" },
@@ -98,6 +103,10 @@ export const site = {
   onsite: {
     enabled: true,
     area: { id: "Depok dan sekitarnya", en: "Depok and the surrounding area" },
+    /** Districts (kecamatan) of Kota Depok, for the service-area section and schema. */
+    districts: ["Beji", "Bojongsari", "Cilodong", "Cimanggis", "Cinere", "Cipayung", "Limo", "Pancoran Mas", "Sawangan", "Sukmajaya", "Tapos"],
+    /** Places customers have come from, as written in real Google reviews. */
+    reviewOrigins: ["Bekasi", "Tangerang", "Bogor", "Jawa Timur"],
   },
 
   legal: {
@@ -112,6 +121,8 @@ export const site = {
   social: {
     instagram: "https://www.instagram.com/marselectonics.official/",
     googleMaps: "https://maps.app.goo.gl/vZREQs9bU5Zfy6Ny6",
+    linkedin: "https://www.linkedin.com/company/mars-electronics-official/",
+    crunchbase: "https://www.crunchbase.com/organization/mars-electronics-a482",
   },
 
   /**

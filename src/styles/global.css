@@ -845,3 +845,12 @@
     background: #f5f7fb;
   }
 }
+
+/* Floating WhatsApp button appears only after the first screen (ui.ts adds .is-shown). */
+@media (scripting: enabled) {
+  [data-float-wa]:not(.is-shown) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(1rem);
+  }
+}

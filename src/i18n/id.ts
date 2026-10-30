@@ -44,13 +44,13 @@ export const id = {
   common: {
     since: "Sejak",
     hours: "Jam operasional",
-    hoursValue: (open: string, close: string) => `${open} sampai ${close} WIB`,
+    hoursValue: (open: string, close: string) => `Setiap hari, ${open} sampai ${close} WIB`,
     address: "Alamat workshop",
     email: "Email",
     whatsapp: "WhatsApp",
     legalEntity: "Badan usaha",
     warranty: "Garansi servis",
-    warrantyValue: "1 bulan",
+    warrantyValue: "Ada",
     location: "Lokasi",
     priceNote: "Biaya atau estimasi perbaikan diberikan setelah perangkat diperiksa atau didiagnosis.",
     reviewsLabel: (rating: string, count: number) => `${rating} dari 5 berdasarkan ${count} ulasan Google`,
@@ -77,7 +77,7 @@ export const id = {
   home: {
     title: "Mars Electronics | Servis Elektronik di Depok Sejak 2011",
     description:
-      "CV Mars Electronics, jasa perbaikan elektronik di Cilodong, Depok sejak 2011. Servis laptop, smartphone, TV, AC dan perangkat kantor untuk perorangan maupun perusahaan. Garansi 1 bulan.",
+      "CV Mars Electronics, jasa perbaikan elektronik di Cilodong, Depok sejak 2011. Servis laptop, smartphone, TV, AC dan perangkat kantor untuk perorangan maupun perusahaan. Bergaransi.",
     hero: {
       eyebrow: "Servis elektronik · Depok",
       title: "Servis elektronik yang jujur dan bertanggung jawab, sejak 2011.",
@@ -99,7 +99,7 @@ export const id = {
     },
     trust: [
       { title: "Diperiksa sebelum dikerjakan", text: "Diagnosis dan estimasi biaya dijelaskan lebih dulu. Pengerjaan berjalan setelah Anda setuju." },
-      { title: "Garansi 1 bulan", text: "Setiap hasil servis dilindungi garansi selama satu bulan sesuai ketentuan." },
+      { title: "Bergaransi", text: "Setiap hasil servis dilindungi garansi sesuai ketentuan." },
       { title: "Badan usaha resmi", text: "Beroperasi sejak 2011 dan terdaftar sebagai CV Mars Electronics sejak 2021." },
       { title: "Antar jemput tersedia", text: "Perangkat bisa diantar ke workshop atau dijemput untuk wilayah Depok dan sekitarnya." },
     ],
@@ -120,10 +120,10 @@ export const id = {
       eyebrow: "03 · Mengapa Mars",
       title: "Cara kerja yang bisa Anda pegang.",
       items: [
-        { title: "Pengalaman teknis sejak 2011", text: "Dipimpin langsung oleh Hartoyo, teknisi yang menangani perbaikan elektronik sejak awal usaha berdiri dan pernah melatih teknisi lain." },
+        { title: "Pengalaman teknis sejak 2011", text: "Perangkat ditangani teknisi yang sudah memperbaiki elektronik sejak usaha ini berdiri." },
         { title: "Jujur soal kondisi perangkat", text: "Kami menjelaskan apa yang rusak dan apa yang perlu diganti. Bila tidak layak diperbaiki, kami sampaikan apa adanya." },
         { title: "Biaya disetujui di depan", text: "Tidak ada pengerjaan tanpa persetujuan Anda atas estimasi biaya." },
-        { title: "Diuji sebelum diserahkan", text: "Perangkat dites ulang setelah diperbaiki, lalu diserahkan bersama garansi 1 bulan." },
+        { title: "Diuji sebelum diserahkan", text: "Perangkat dites ulang setelah diperbaiki, lalu diserahkan bersama garansi." },
       ],
     },
     corporate: {
@@ -161,7 +161,7 @@ export const id = {
     },
     warranty: {
       eyebrow: "Garansi",
-      title: "Setiap servis bergaransi 1 bulan.",
+      title: "Setiap servis bergaransi.",
       body: "Jika keluhan yang sama muncul kembali dalam masa garansi, kami periksa dan tangani ulang sesuai ketentuan garansi.",
       link: "Baca ketentuan garansi",
     },
@@ -185,14 +185,14 @@ export const id = {
   about: {
     title: "Tentang Mars Electronics | CV Mars Electronics Depok",
     description:
-      "Profil CV Mars Electronics: usaha perbaikan elektronik di Cilodong, Depok sejak 2011, berbadan hukum sejak 2021, dipimpin oleh Hartoyo selaku Direktur Utama.",
+      "Profil CV Mars Electronics: usaha perbaikan elektronik di Cilodong, Depok sejak 2011, berbadan hukum sejak 2021. Ditangani teknisi berpengalaman, bergaransi.",
     heading: "Tentang Mars Electronics",
     lead: "Usaha perbaikan elektronik dari Depok yang sedang membangun kembali dirinya menjadi mitra servis yang lebih profesional.",
     overview: {
       eyebrow: "Gambaran umum",
       body: [
         "CV Mars Electronics adalah perusahaan jasa perbaikan elektronik yang berlokasi di Sukamaju, Cilodong, Kota Depok. Kami menangani laptop dan komputer, smartphone, TV, peralatan elektronik rumah tangga, AC, serta perangkat elektronik kantor.",
-        "Saat ini operasional servis dipimpin langsung oleh Hartoyo. Rekrutmen teknisi baru direncanakan seiring pertumbuhan layanan.",
+        "Setiap perbaikan dikerjakan langsung di workshop kami oleh teknisi berpengalaman, lalu dites ulang sebelum diserahkan.",
       ],
     },
     story: {
@@ -206,12 +206,13 @@ export const id = {
     },
     timelineTitle: "Tonggak perjalanan",
     owner: {
-      eyebrow: "Pimpinan",
+      eyebrow: "Yang mengerjakan",
+      title: "Ditangani teknisi berpengalaman.",
       bio: [
-        "Hartoyo memimpin Mars Electronics sejak usaha ini berdiri pada 2011. Ia menangani langsung pekerjaan perbaikan di workshop, dari diagnosis hingga pengujian akhir.",
-        "Selain mengerjakan servis, Hartoyo berpengalaman melatih teknisi elektronik. Pengalaman ini menjadi dasar rencana Mars Electronics untuk membangun kembali tim teknisi.",
+        "Perangkat Anda dikerjakan langsung di workshop kami oleh teknisi yang sudah menangani perbaikan elektronik sejak 2011, dari pengecekan sampai pengujian akhir.",
+        "Kerusakan dan biayanya kami jelaskan dengan bahasa yang mudah dipahami sebelum pengerjaan dimulai.",
       ],
-      strengths: ["Perbaikan elektronik langsung sejak 2011", "Keahlian teknis elektronika", "Pengalaman melatih teknisi"],
+      strengths: ["Berpengalaman sejak 2011", "Biasa menangani kasus berat seperti HP mati total", "Dites ulang sebelum diserahkan"],
     },
     legal: {
       eyebrow: "Informasi perusahaan",
@@ -237,7 +238,7 @@ export const id = {
       items: [
         { title: "Aman", text: "Perangkat Anda ditangani dengan hati-hati, dan data di dalamnya kami perlakukan sebagai milik Anda." },
         { title: "Transparan", text: "Kerusakan, pilihan perbaikan dan biayanya dijelaskan sebelum pengerjaan dimulai." },
-        { title: "Bergaransi", text: "Hasil servis dilindungi garansi 1 bulan sesuai ketentuan." },
+        { title: "Bergaransi", text: "Hasil servis dilindungi garansi sesuai ketentuan." },
       ],
     },
     workshop: {
@@ -250,8 +251,8 @@ export const id = {
   services: {
     title: "Layanan Servis Elektronik di Depok | Mars Electronics",
     description:
-      "Servis laptop, komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat kantor di Cilodong, Depok. Diagnosis dulu, estimasi jelas, garansi 1 bulan.",
-    heading: "Layanan",
+      "Servis laptop, komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat kantor di Cilodong, Depok. Diagnosis dulu, estimasi jelas, bergaransi.",
+    heading: "Layanan servis elektronik di Depok",
     lead: "Kami memperbaiki perangkat yang bermasalah. Untuk AC, tersedia juga pencucian dan servis berkala.",
     process: {
       eyebrow: "Proses kerja",
@@ -262,7 +263,7 @@ export const id = {
         { title: "Pemeriksaan", text: "Perangkat diperiksa dan didiagnosis untuk menemukan sumber masalah." },
         { title: "Estimasi & persetujuan", text: "Kami jelaskan kerusakan dan estimasi biayanya. Pengerjaan dimulai setelah Anda setuju." },
         { title: "Perbaikan & pengujian", text: "Perangkat diperbaiki lalu diuji ulang untuk memastikan berfungsi normal." },
-        { title: "Serah terima & garansi", text: "Perangkat diserahkan bersama garansi servis 1 bulan." },
+        { title: "Serah terima & garansi", text: "Perangkat diserahkan bersama garansi servis." },
       ],
     },
     acTitle: "Servis AC berkala",
@@ -350,15 +351,15 @@ export const id = {
   },
 
   warranty: {
-    title: "Garansi Servis 1 Bulan | Mars Electronics",
+    title: "Garansi Servis | Mars Electronics",
     description:
-      "Ketentuan garansi servis Mars Electronics: setiap perbaikan dilindungi garansi 1 bulan. Pelajari cara mengajukan klaim garansi.",
+      "Ketentuan garansi servis Mars Electronics: setiap perbaikan dilindungi garansi. Pelajari cara mengajukan klaim garansi.",
     heading: "Garansi servis",
-    lead: "Setiap hasil perbaikan Mars Electronics dilindungi garansi selama 1 bulan.",
+    lead: "Setiap hasil perbaikan Mars Electronics dilindungi garansi.",
     overview: {
       eyebrow: "Ringkasan",
       items: [
-        { label: "Masa garansi", value: "1 bulan sejak serah terima" },
+        { label: "Masa garansi", value: "Tertulis di tanda terima servis" },
         { label: "Cakupan", value: "Keluhan yang sama dengan yang diperbaiki" },
         { label: "Cara klaim", value: "Hubungi kami dan bawa perangkat ke workshop" },
       ],
@@ -377,7 +378,7 @@ export const id = {
       title: "Ketentuan garansi",
       intro: "Ketentuan berikut berlaku umum. Rincian untuk perangkat tertentu akan disampaikan saat serah terima.",
       items: [
-        "Garansi berlaku 1 bulan sejak tanggal serah terima perangkat.",
+        "Masa garansi tertulis di tanda terima servis dan dihitung sejak tanggal serah terima perangkat.",
         "Garansi mencakup kerusakan atau keluhan yang sama dengan pekerjaan yang telah dilakukan.",
         "Garansi tidak berlaku untuk kerusakan baru akibat terjatuh, terkena cairan, tekanan fisik atau penggunaan yang tidak semestinya.",
         "Garansi tidak berlaku bila perangkat telah dibuka atau diperbaiki pihak lain setelah servis di Mars Electronics.",
@@ -389,7 +390,7 @@ export const id = {
   contact: {
     title: "Kontak & Lokasi Workshop | Mars Electronics Depok",
     description:
-      "Hubungi Mars Electronics melalui WhatsApp 0851-7673-0848 atau mars@marselectronics.co.id. Workshop di Sukamaju, Cilodong, Kota Depok, buka 09.00 sampai 16.00 WIB.",
+      "Hubungi Mars Electronics melalui WhatsApp 0851-7673-0848 atau mars@marselectronics.co.id. Workshop di Sukamaju, Cilodong, Kota Depok, buka setiap hari 09.00 sampai 17.00 WIB.",
     heading: "Kontak",
     lead: "Konsultasikan kendala perangkat Anda, atau datang langsung ke workshop kami di Cilodong.",
     mapTitle: "Lokasi workshop",
@@ -409,7 +410,7 @@ export const id = {
         "Kami menghubungi Anda pada jam operasional.",
         "Perangkat diperiksa dan didiagnosis.",
         "Estimasi biaya dijelaskan untuk Anda setujui.",
-        "Perbaikan, pengujian, lalu serah terima bergaransi 1 bulan.",
+        "Perbaikan, pengujian, lalu serah terima bergaransi.",
       ],
     },
   },

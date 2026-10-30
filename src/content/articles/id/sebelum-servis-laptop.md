@@ -65,4 +65,4 @@ Satu hal lagi yang sering terlupa: simpan nomor kontak tempat servis dan nota at
 - **Jangan terus mengisi daya laptop yang baterainya menggembung.** Tanda-tandanya antara lain touchpad terangkat atau bodi bawah tidak rata. Hentikan pengisian dan segera bawa ke teknisi.
 - **Jangan menyalakan laptop yang baru terkena cairan.** Matikan, cabut charger, dan biarkan dalam posisi terbuka terbalik, lalu bawa ke teknisi.
 
-Jika laptop Anda bermasalah, Anda bisa berkonsultasi dengan Mars Electronics di Cilodong, Depok. Perangkat akan diperiksa dan didiagnosis terlebih dahulu, estimasi biaya dijelaskan untuk Anda setujui sebelum pengerjaan, dan setiap hasil servis bergaransi 1 bulan.
+Jika laptop Anda bermasalah, Anda bisa berkonsultasi dengan Mars Electronics di Cilodong, Depok. Perangkat akan diperiksa dan didiagnosis terlebih dahulu, estimasi biaya dijelaskan untuk Anda setujui sebelum pengerjaan, dan setiap hasil servis bergaransi.

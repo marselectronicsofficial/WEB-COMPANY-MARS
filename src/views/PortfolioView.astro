@@ -30,7 +30,7 @@ const jsonLd = graph([
 <BaseLayout lang={lang} page="portfolio" title={p.title} description={p.description} jsonLd={jsonLd}>
   <PageHero lang={lang} eyebrow={kicker("portfolio", lang)} color="green" title={p.heading} lead={p.lead} crumb={t.nav.portfolio} />
 
-  <section class="py-24 lg:py-28">
+  <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site">
       <SectionHead eyebrow={p.cases.eyebrow} title={p.cases.title} color="orange" />
       <p class="mt-4 flex max-w-3xl gap-2 text-[0.92rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{p.cases.note}</p>
@@ -57,7 +57,7 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="bg-section py-24 lg:py-32">
+  <section class="bg-section py-16 sm:py-20 lg:py-28">
     <div class="container-site">
       <SectionHead eyebrow={t.home.reviews.eyebrow} title={t.home.reviews.title} color="green" />
       <div class="mt-14">
@@ -66,7 +66,7 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="py-24 lg:py-28">
+  <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site">
       <SectionHead eyebrow={p.documentation.eyebrow} title={p.documentation.title} color="blue" />
       <div class="mt-10">
