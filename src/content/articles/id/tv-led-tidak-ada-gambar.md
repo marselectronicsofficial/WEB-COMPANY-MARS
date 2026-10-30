@@ -55,4 +55,4 @@ Cukup lakukan pengecekan dari luar seperti yang dijelaskan di atas. Jika belum b
 - **Beri ruang ventilasi** di belakang TV, terutama jika dipasang di dalam rak tertutup.
 - **Saat memindahkan TV, angkat dengan posisi tegak** dan pegang di bagian bingkai, bukan menekan layarnya.
 
-Jika TV LED Anda bersuara tapi tidak ada gambar, Anda bisa membawanya ke Mars Electronics di Cilodong, Depok. Kami periksa dan diagnosis terlebih dahulu, estimasi biaya dijelaskan sebelum pengerjaan dimulai, dan setiap hasil servis dilindungi garansi.
+Jika TV LED Anda bersuara tapi tidak ada gambar, Anda bisa membawanya ke Mars Electronics di Cilodong, Depok. Kami periksa dan diagnosis terlebih dahulu, estimasi biaya dijelaskan sebelum pengerjaan dimulai, dan setiap hasil servis dilindungi garansi 1 bulan.

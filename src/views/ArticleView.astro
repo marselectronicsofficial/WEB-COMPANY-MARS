@@ -44,17 +44,11 @@ const jsonLd = graph([
     description: d.description,
     inLanguage: lang,
     datePublished: d.publishedAt.toISOString().slice(0, 10),
-    dateModified: (d.updatedAt ?? d.publishedAt).toISOString().slice(0, 10),
-    articleSection: d.category,
-    about: svc ? { "@type": "Service", name: svc.name[lang], url: new URL(serviceHref(svc.slug, lang), site.url).href } : undefined,
     mainEntityOfPage: url,
     author: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.brand },
     publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.brand },
     image: `${site.url}/og-default.png`,
   },
-  ...(d.faq?.length
-    ? [{ "@type": "FAQPage", mainEntity: d.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]
-    : []),
   breadcrumbSchema([
     { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
     { name: x.nav.articles, url: new URL(href("articles", lang), site.url).href },
@@ -72,28 +66,11 @@ const jsonLd = graph([
     </p>
   </PageHero>
 
-  <section class="py-14 sm:py-16 lg:py-20">
+  <section class="py-20 lg:py-24">
     <div class="container-site grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
-      <div class="min-w-0">
-        <article class="article-body max-w-[44rem]">
-          <Content />
-        </article>
-        {
-          d.faq?.length ? (
-            <section class="mt-14 max-w-[44rem]" aria-labelledby="article-faq">
-              <h2 id="article-faq" class="text-[1.6rem] font-extrabold !text-navy">{lang === "id" ? "Pertanyaan umum" : "Common questions"}</h2>
-              <dl class="mt-6 border-t border-navy/15">
-                {d.faq.map((f) => (
-                  <div class="border-b border-navy/15 py-5">
-                    <dt class="font-heading text-[1.1rem] font-bold text-navy">{f.q}</dt>
-                    <dd class="mt-2 leading-relaxed">{f.a}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          ) : null
-        }
-      </div>
+      <article class="article-body max-w-[44rem]">
+        <Content />
+      </article>
       <aside class="lg:sticky lg:top-28 lg:self-start">
         <ul class="border-t border-navy/15" role="list">
           {
@@ -133,7 +110,7 @@ const jsonLd = graph([
 
   {
     more.length > 0 && (
-      <section class="bg-section py-16 sm:py-20 lg:py-24">
+      <section class="bg-section py-24 lg:py-28">
         <div class="container-site">
           <div class="flex items-end justify-between gap-6">
             <h2 class="text-[2.1rem] font-extrabold leading-[1.08] !text-navy">{x.articlesTeaser.title}</h2>

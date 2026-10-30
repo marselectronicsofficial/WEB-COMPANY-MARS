@@ -16,14 +16,14 @@ const t = useT(lang);
 const x = useX(lang);
 ---
 
-<section class="bg-navy py-16 text-white/80 sm:py-20" aria-labelledby="cta-band-title">
+<section class="bg-navy py-20 text-white/80 sm:py-24" aria-labelledby="cta-band-title">
   <div class="container-site grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
     <div class="max-w-2xl">
       <p class="eyebrow eyebrow-dark">{site.brand} · {site.address.district}, {site.address.city.replace("Kota ", "")}</p>
       <h2 id="cta-band-title" class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-white sm:text-[2.6rem]">{title ?? x.footerCta.title}</h2>
       <p class="mt-5 text-[1.05rem] leading-relaxed text-white/75">{body ?? x.footerCta.body}</p>
     </div>
-    <a href={waLink(waMessage ?? t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa !min-h-[3.4rem] self-start justify-self-start !px-7 text-[1.02rem] lg:self-auto">
+    <a href={waLink(waMessage ?? t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa !min-h-[3.4rem] self-start !px-7 text-[1.02rem] lg:self-auto">
       <Icon name="whatsapp" class="size-5" />{t.cta.whatsapp}
     </a>
   </div>

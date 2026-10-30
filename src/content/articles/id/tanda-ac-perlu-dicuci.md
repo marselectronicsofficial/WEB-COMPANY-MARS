@@ -59,4 +59,4 @@ Servis berkala bukan hanya soal kebersihan. Saat AC dicuci, teknisi juga bisa me
 
 Catat keluhan yang Anda rasakan, sejak kapan muncul, dan kapan terakhir kali AC dicuci. Informasi sederhana ini membantu teknisi menentukan apakah cukup dicuci atau perlu pemeriksaan lebih lanjut.
 
-Mars Electronics di Cilodong, Depok melayani cuci AC, servis berkala, dan perbaikan bila ditemukan kerusakan, baik untuk rumah maupun ruang kantor. Kondisi unit kami periksa terlebih dahulu, estimasi biaya dijelaskan sebelum pengerjaan, dan hasil servis dilindungi garansi.
+Mars Electronics di Cilodong, Depok melayani cuci AC, servis berkala, dan perbaikan bila ditemukan kerusakan, baik untuk rumah maupun ruang kantor. Kondisi unit kami periksa terlebih dahulu, estimasi biaya dijelaskan sebelum pengerjaan, dan hasil servis dilindungi garansi 1 bulan.

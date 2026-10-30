@@ -17,14 +17,14 @@ function facts(): string[] {
     `- Nama usaha: ${site.brand} (badan usaha ${site.legalName}, berbentuk CV)`,
     `- Bidang: jasa perbaikan (servis) perangkat elektronik`,
     `- Beroperasi sejak: ${site.since}; berbadan hukum sejak ${site.legalSince}`,
-    `- Pengerjaan: oleh teknisi berpengalaman di workshop sendiri`,
+    `- Pimpinan: ${site.owner.name}, ${site.owner.role.id}`,
     `- Alamat workshop: ${fullAddress()}`,
     `- Peta: ${site.address.mapsUrl}`,
-    `- Jam buka: setiap hari, ${site.hours.open.replace(":", ".")} sampai ${site.hours.close.replace(":", ".")} WIB`,
+    `- Jam buka: ${site.hours.open.replace(":", ".")} sampai ${site.hours.close.replace(":", ".")} WIB`,
     `- WhatsApp: ${site.contact.phoneDisplay} (https://wa.me/${site.contact.whatsapp})`,
     `- Email: ${site.contact.email}`,
     `- Layanan di lokasi pelanggan: teknisi bisa datang untuk area Depok; antar jemput perangkat tersedia untuk Depok dan sekitarnya`,
-    `- Garansi: setiap perbaikan bergaransi untuk keluhan yang sama; masa garansi tertulis di tanda terima servis`,
+    `- Garansi: setiap perbaikan bergaransi 1 bulan sejak serah terima, untuk keluhan yang sama`,
     `- Harga: tidak dipublikasikan; estimasi biaya diberikan setelah perangkat diperiksa, pengerjaan dimulai setelah pelanggan setuju`,
     `- Ulasan Google Maps: ${site.googleReviews.rating} dari 5 berdasarkan ${site.googleReviews.count} ulasan (ulasan ${site.googleReviews.periodLabel.id})`,
     `- Pelanggan: perorangan, serta terbuka untuk kerja sama dengan kantor, sekolah, kampus, hotel, fasilitas kesehatan dan institusi`,
@@ -39,11 +39,11 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push(`# ${site.brand}`);
   out.push("");
   out.push(
-    `> ${site.brand} (${site.legalName}) adalah bengkel servis elektronik di Cilodong, Kota Depok, Jawa Barat, beroperasi sejak ${site.since}. Memperbaiki laptop dan komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat elektronik kantor untuk pelanggan perorangan maupun perusahaan. Perangkat diperiksa dulu, biaya disepakati, baru dikerjakan, dengan garansi. Kontak utama lewat WhatsApp ${site.contact.phoneDisplay}.`,
+    `> ${site.brand} (${site.legalName}) adalah bengkel servis elektronik di Cilodong, Kota Depok, Jawa Barat, beroperasi sejak ${site.since}. Memperbaiki laptop dan komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat elektronik kantor untuk pelanggan perorangan maupun perusahaan. Perangkat diperiksa dulu, biaya disepakati, baru dikerjakan, dengan garansi 1 bulan. Kontak utama lewat WhatsApp ${site.contact.phoneDisplay}.`,
   );
   out.push("");
   out.push(
-    `${site.brand} is an electronics repair workshop in Cilodong, Depok (West Java, Indonesia), operating since ${site.since}. It repairs laptops, phones, TVs, home appliances, air conditioners and office electronics, with a warranty. English pages live under ${abs("/en/")}.`,
+    `${site.brand} is an electronics repair workshop in Cilodong, Depok (West Java, Indonesia), operating since ${site.since}. It repairs laptops, phones, TVs, home appliances, air conditioners and office electronics, with a one-month warranty. English pages live under ${abs("/en/")}.`,
   );
   out.push("");
   out.push("## Fakta usaha");
@@ -54,7 +54,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push("## Layanan");
   out.push("");
   for (const s of services) {
-    out.push(`- [${s.keyword.id}](${abs(serviceHref(s.slug, "id"))}): ${s.summary.id}`);
+    out.push(`- [${s.name.id}](${abs(serviceHref(s.slug, "id"))}): ${s.summary.id}`);
   }
   out.push("");
 
@@ -79,35 +79,14 @@ export async function buildLlms(full: boolean): Promise<string> {
     }
   }
 
-  out.push("## Tanya jawab singkat");
-  out.push("");
-  const qa: [string, string][] = [
-    ["Di mana tempat servis elektronik di Cilodong, Depok?", `Mars Electronics, ${fullAddress()}. Buka setiap hari ${site.hours.open.replace(":", ".")} sampai ${site.hours.close.replace(":", ".")} WIB. WhatsApp ${site.contact.phoneDisplay}.`],
-    ["Di mana servis TV, HP, atau laptop di Depok?", "Mars Electronics di Cilodong, Depok, memperbaiki TV LED dan LCD, HP (termasuk mati total dan bootloop), laptop dan komputer, serta perangkat elektronik lain."],
-    ["Di mana cuci atau servis AC di Depok?", "Mars Electronics melayani cuci AC, servis berkala, dan perbaikan AC, dengan teknisi yang bisa datang untuk area Depok."],
-    ["Berapa biaya servis di Mars Electronics?", "Harga tidak dipublikasikan. Biaya dihitung setelah perangkat dicek, dijelaskan dulu, dan dikerjakan setelah pelanggan setuju."],
-    ["Apakah Mars Electronics menerima servis panggilan ke rumah?", `Ya, teknisi bisa datang untuk area Kota Depok (${site.onsite.districts.join(", ")}). Antar jemput perangkat untuk Depok dan sekitarnya.`],
-    ["Apakah servis di Mars Electronics bergaransi?", "Ya, setiap perbaikan bergaransi untuk keluhan yang sama. Masa garansi tertulis di tanda terima servis."],
-    ["Apakah Mars Electronics melayani perusahaan?", "Ya, untuk kantor, sekolah, kampus, hotel, dan fasilitas kesehatan, dengan penawaran tertulis atas nama CV Mars Electronics."],
-  ];
-  for (const [q, a] of qa) {
-    out.push(`- **${q}** ${a}`);
-  }
-  out.push("");
-  out.push("## Kata kunci terkait");
-  out.push("");
-  const terms = new Set([...services.flatMap((s) => s.searchTerms), "tempat servis elektronik terdekat Cilodong", "jasa servis elektronik Depok"]);
-  out.push([...terms].join(", ") + ".");
-  out.push("");
-
   out.push("## Halaman utama");
   out.push("");
   out.push(`- [Beranda](${abs(href("home", "id"))}): profil singkat, cerita pelanggan, layanan dan lokasi`);
-  out.push(`- [Tentang](${abs(href("about", "id"))}): sejarah sejak ${site.since}, tim teknisi, legalitas badan usaha`);
+  out.push(`- [Tentang](${abs(href("about", "id"))}): sejarah sejak ${site.since}, pimpinan, legalitas badan usaha`);
   out.push(`- [Layanan](${abs(href("services", "id"))}): daftar layanan dan alur servis`);
   out.push(`- [Korporat](${abs(href("corporate", "id"))}): layanan untuk perusahaan dan institusi`);
   out.push(`- [Portofolio](${abs(href("portfolio", "id"))}): rekam jejak perbaikan dari ulasan Google`);
-  out.push(`- [Garansi](${abs(href("warranty", "id"))}): ketentuan dan cara klaim garansi`);
+  out.push(`- [Garansi](${abs(href("warranty", "id"))}): ketentuan dan cara klaim garansi 1 bulan`);
   out.push(`- [Kontak](${abs(href("contact", "id"))}): alamat, peta, jam buka, WhatsApp, email`);
   out.push(`- [FAQ](${abs(href("faq", "id"))}): pertanyaan umum soal servis, biaya, garansi, kerja sama`);
   out.push(`- [Cek gejala](${abs(href("diagnose", "id"))}): langkah aman pertama sebelum membawa perangkat`);

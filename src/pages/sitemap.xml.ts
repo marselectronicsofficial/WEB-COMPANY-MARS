@@ -39,7 +39,7 @@ export const GET: APIRoute = async () => {
       entries(
         { id: articleHref(a.data.slug, "id"), en: articleHref(en.data.slug, "en") },
         "0.5",
-        (a.data.updatedAt ?? a.data.publishedAt).toISOString().slice(0, 10),
+        a.data.publishedAt.toISOString().slice(0, 10),
       ),
     );
   }

@@ -37,8 +37,8 @@ const knowsAbout = {
 };
 
 const blurb = {
-  id: "Bengkel servis elektronik di Cilodong, Depok sejak 2011 (CV Mars Electronics sejak 2021). Memperbaiki laptop, komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat kantor. Perangkat diperiksa dulu, biaya disepakati, baru dikerjakan. Bergaransi.",
-  en: "Electronics repair workshop in Cilodong, Depok, operating since 2011 (registered as CV Mars Electronics in 2021). Repairs laptops, computers, smartphones, TVs, home appliances, air conditioners and office electronics. Devices are inspected first, the cost is agreed, then the work starts. Warranty included.",
+  id: "Bengkel servis elektronik di Cilodong, Depok sejak 2011 (CV Mars Electronics sejak 2021). Memperbaiki laptop, komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat kantor. Perangkat diperiksa dulu, biaya disepakati, baru dikerjakan. Garansi 1 bulan.",
+  en: "Electronics repair workshop in Cilodong, Depok, operating since 2011 (registered as CV Mars Electronics in 2021). Repairs laptops, computers, smartphones, TVs, home appliances, air conditioners and office electronics. Devices are inspected first, the cost is agreed, then the work starts. One-month warranty.",
 };
 
 const logo = () => ({
@@ -62,6 +62,7 @@ export function organizationSchema(lang: Lang) {
     foundingDate: String(site.since),
     slogan: site.tagline,
     address: postalAddress(),
+    founder: { "@type": "Person", name: site.owner.name, jobTitle: site.owner.role[lang] },
     knowsAbout: knowsAbout[lang],
     contactPoint: [
       {
@@ -97,8 +98,8 @@ export function localBusinessSchema(lang: Lang) {
     geo: { "@type": "GeoCoordinates", latitude: site.address.geo.lat, longitude: site.address.geo.lng },
     hasMap: site.address.mapsUrl,
     areaServed: [
-      { "@type": "City", name: "Depok", containedInPlace: { "@type": "AdministrativeArea", name: "Jawa Barat" } },
-      ...site.onsite.districts.map((d) => ({ "@type": "AdministrativeArea", name: `Kecamatan ${d}, Depok` })),
+      { "@type": "City", name: "Depok" },
+      { "@type": "AdministrativeArea", name: "Jawa Barat" },
     ],
     foundingDate: String(site.since),
     slogan: site.tagline,

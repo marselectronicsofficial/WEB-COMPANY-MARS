@@ -59,4 +59,4 @@ Regular servicing is about more than cleanliness. While cleaning the unit, a tec
 
 Make a note of what you have noticed, when it started and when the unit was last cleaned. These simple details help the technician decide whether a clean is enough or a closer inspection is needed.
 
-Mars Electronics in Cilodong, Depok provides AC cleaning, scheduled servicing and repairs whenever a fault is found, for both homes and offices. We inspect the unit first, explain the estimated cost before any work begins, and every completed service comes with a warranty.
+Mars Electronics in Cilodong, Depok provides AC cleaning, scheduled servicing and repairs whenever a fault is found, for both homes and offices. We inspect the unit first, explain the estimated cost before any work begins, and every completed service comes with a one-month warranty.

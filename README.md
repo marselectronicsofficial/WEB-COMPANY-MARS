@@ -130,18 +130,3 @@ contracts. The healthcare client stays anonymous. Prices are never shown publicl
 The public site is static and data-driven, so later phases can be added alongside it without a
 rebuild: service tracking and a customer dashboard (D1), media and CMS (R2 / EmDash), quotations
 and invoices, technician management.
-
-## Rating Google otomatis (opsional)
-
-Angka rating dan jumlah ulasan Google di web diambil dari `src/config/site.ts` (`googleReviews`).
-Supaya ikut berubah sendiri saat ulasan bertambah:
-
-1. Di Google Cloud Console, aktifkan **Places API (New)** dan buat API key. Batasi key itu hanya untuk Places API.
-2. Cari Place ID bisnis lewat Place ID Finder Google (cari "Mars Electronics (Official)").
-3. Di Cloudflare, buka Worker `mars-electronics-web`, lalu **Settings > Variables & Secrets**:
-   - `GOOGLE_PLACES_API_KEY` sebagai **Secret**
-   - `GOOGLE_PLACE_ID` sebagai variabel biasa
-4. Deploy ulang. Endpoint `/api/google-rating/` menyimpan hasilnya 12 jam di cache Cloudflare,
-   jadi pemanggilan API hanya sekitar 2 kali sehari.
-
-Tanpa langkah ini web tetap jalan dan memakai angka di `site.ts`.

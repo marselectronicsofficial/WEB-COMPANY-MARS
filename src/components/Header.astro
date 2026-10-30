@@ -28,7 +28,7 @@ const helpItems: { key: PageKey; icon: IconName; desc: string }[] = [
   { key: "faq", icon: "doc", desc: x.nav.faqDesc },
 ];
 const isHelp = page !== null && helpNav.includes(page);
-const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] font-medium transition-colors xl:px-3 xl:text-[0.92rem]";
+const navLink = "relative rounded-md px-3 py-2 text-[0.92rem] font-medium transition-colors";
 ---
 
 <header
@@ -36,9 +36,9 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
   class="group/header sticky top-0 z-40 border-b border-line/70 bg-white/90 text-ink backdrop-blur-xl transition-[background-color,box-shadow] duration-300 data-[scrolled]:bg-white/95 data-[scrolled]:shadow-[0_10px_30px_-22px_rgba(33,33,97,0.45)]"
 >
   <div class="container-site flex h-[5rem] items-center justify-between gap-4">
-    <Logo href={href("home", lang)} label={`${site.brand}, ${t.nav.home}`} class="h-11 shrink-0 sm:h-12 xl:h-[3.75rem]" />
+    <Logo href={href("home", lang)} label={`${site.brand}, ${t.nav.home}`} class="h-12 sm:h-14 xl:h-[3.75rem]" />
 
-    <nav aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} class="hidden lg:block">
+    <nav aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} class="hidden xl:block">
       <ul class="flex items-center gap-0.5">
         {
           mainNav.map((key) =>
@@ -90,7 +90,7 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
                   class:list={[navLink, page === key ? "text-blue-700" : "text-body hover:text-blue-700"]}
                 >
                   {label(key)}
-                  {page === key && <span class="absolute inset-x-2 -bottom-[1.3rem] xl:inset-x-3 h-[2px] rounded-full bg-blue" aria-hidden="true" />}
+                  {page === key && <span class="absolute inset-x-3 -bottom-[1.3rem] h-[2px] rounded-full bg-blue" aria-hidden="true" />}
                 </a>
               </li>
             ),
@@ -135,18 +135,18 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
 
     <div class="flex items-center gap-2">
       <a
-        class="hidden items-center gap-1.5 rounded-md px-2 py-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-muted hover:text-blue-700 md:inline-flex"
+        class="hidden items-center gap-1.5 rounded-md px-2.5 py-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-muted hover:text-blue-700 md:inline-flex"
         href={switchHref}
         hreflang={other}
         lang={other}
         aria-label={t.switchLangLabel}
       >
-        <Icon name="globe" class="size-4 lg:hidden xl:block" />{other.toUpperCase()}
+        <Icon name="globe" class="size-4" />{other.toUpperCase()}
       </a>
-      <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa-pill hidden !min-h-11 !px-4 !py-2 text-[0.9rem] sm:inline-flex xl:!px-5"><Icon name="whatsapp" />{x.nav.contactUs}<Icon name="arrow" class="hidden size-4 xl:block" /></a>
+      <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa-pill hidden !min-h-11 !py-2 text-[0.9rem] sm:inline-flex"><Icon name="whatsapp" />{x.nav.contactUs}<Icon name="arrow" class="size-4" /></a>
       <button
         type="button"
-        class="inline-flex size-11 items-center justify-center rounded-xl border border-line text-navy lg:hidden"
+        class="inline-flex size-11 items-center justify-center rounded-xl border border-line text-navy xl:hidden"
         aria-controls="mobile-nav"
         aria-expanded="false"
         data-nav-toggle
@@ -160,16 +160,16 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
     </div>
   </div>
 
-  <div id="mobile-nav" class="hidden max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-line bg-white shadow-[0_24px_40px_-30px_rgba(33,33,97,0.5)] lg:hidden" data-nav-panel>
+  <div id="mobile-nav" class="hidden max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-line bg-white xl:hidden" data-nav-panel>
     <nav aria-label={lang === "id" ? "Navigasi seluler" : "Mobile navigation"} class="container-site py-4">
-      <ul class="grid md:grid-cols-2 md:gap-x-10">
+      <ul class="divide-y divide-line">
         {
           (["home", ...mainNav] as PageKey[]).map((key) => (
             <li>
               <a
                 href={href(key, lang)}
                 aria-current={page === key ? "page" : undefined}
-                class:list={["flex items-center justify-between border-b border-line py-3 text-[1rem] font-medium", page === key ? "text-blue-700" : "text-ink"]}
+                class:list={["flex items-center justify-between py-3.5 text-[1.05rem] font-medium", page === key ? "text-blue-700" : "text-ink"]}
               >
                 {label(key)}
                 <Icon name="arrow" class="size-4 text-muted" />
@@ -179,11 +179,11 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
         }
       </ul>
       <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted">{x.nav.help}</p>
-      <ul class="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
+      <ul class="mt-3 grid grid-cols-2 gap-2">
         {
           helpItems.map((h) => (
             <li>
-              <a href={href(h.key, lang)} class="flex h-full items-center gap-2.5 rounded-xl border border-line bg-section px-3 py-2.5 text-[0.88rem] text-ink">
+              <a href={href(h.key, lang)} class="flex h-full items-center gap-2.5 rounded-xl border border-line bg-section p-3 text-[0.9rem] text-ink">
                 <Icon name={h.icon} class="size-4 shrink-0 text-blue-700" />
                 {label(h.key)}
               </a>
@@ -191,7 +191,7 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
           ))
         }
       </ul>
-      <div class="mt-6 grid gap-2 pb-4 sm:grid-cols-2 sm:gap-3">
+      <div class="mt-6 grid gap-2 pb-4">
         <a href={waLink(t.wa.general)} class="btn btn-wa" rel="noopener" target="_blank"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
         <a href={switchHref} hreflang={other} lang={other} class="btn btn-outline" aria-label={t.switchLangLabel}><Icon name="globe" />{t.switchLang}</a>
       </div>

@@ -1,27 +1,23 @@
 ---
-/**
- * Phones only: one small round WhatsApp button in the corner instead of a
- * full-width bar, so the page is not covered by a second big green button.
- */
 import { waLink, type Lang } from "@/config/site";
 import { useT } from "@/i18n";
+import { href } from "@/i18n/routes";
 import Icon from "./Icon.astro";
 
 interface Props {
   lang: Lang;
   hideRequest?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, hideRequest = false } = Astro.props;
 const t = useT(lang);
 ---
 
-<a
-  data-float-wa
-  href={waLink(t.wa.general)}
-  target="_blank"
-  rel="noopener"
-  aria-label={t.cta.whatsapp}
-  class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-30 inline-flex size-14 items-center justify-center rounded-full bg-green-700 text-white shadow-[0_10px_24px_-8px_rgba(20,80,35,0.6)] transition-[opacity,transform,background-color] duration-300 hover:bg-[#1b6c2f] md:hidden"
+<div
+  class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur md:hidden"
 >
-  <Icon name="whatsapp" class="size-7" />
-</a>
+  <div class="grid grid-cols-1 gap-2">
+    <a href={waLink(t.wa.general)} class="btn btn-wa !min-h-11 !px-3 text-[0.92rem]" target="_blank" rel="noopener">
+      <Icon name="whatsapp" />{t.cta.whatsapp}
+    </a>
+  </div>
+</div>

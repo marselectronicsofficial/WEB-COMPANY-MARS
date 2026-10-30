@@ -1,0 +1,48 @@
+---
+/** Director profile on a flat navy band, matching the homepage owner section. */
+import { site, type Lang } from "@/config/site";
+import { useT } from "@/i18n";
+import { useHome } from "@/i18n/home";
+import PhotoSlot from "./PhotoSlot.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const m = useHome(lang);
+---
+
+<div class="grid gap-12 md:grid-cols-[minmax(0,22rem)_1fr] md:items-center lg:gap-20">
+  <figure class="max-w-[22rem]">
+    <PhotoSlot
+      src={site.owner.photo}
+      alt={`${site.owner.name}, ${site.owner.role[lang]} ${site.legalName}`}
+      label={m.owner.photoPending}
+      ratio="portrait"
+      width={960}
+      height={1200}
+      tone="dark"
+      spec={m.owner.photoSpec}
+    />
+  </figure>
+  <div>
+    <p class="eyebrow eyebrow-dark">{t.about.owner.eyebrow}</p>
+    <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-white sm:text-[2.6rem]">{site.owner.name}</h2>
+    <p class="mt-2 text-white/65">{site.owner.role[lang]}, {site.legalName}</p>
+    <div class="prose-site mt-6 max-w-xl text-[1.06rem] leading-relaxed text-white/80">
+      {t.about.owner.bio.map((p) => <p>{p}</p>)}
+    </div>
+    <ul class="mt-8 max-w-xl border-t border-white/15" role="list">
+      {
+        t.about.owner.strengths.map((s) => (
+          <li class="flex gap-4 border-b border-white/15 py-4 text-white">
+            <Icon name="check" class="mt-1 size-4 shrink-0 text-cyan" />
+            {s}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
