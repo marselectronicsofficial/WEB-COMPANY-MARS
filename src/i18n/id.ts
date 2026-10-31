@@ -444,7 +444,6 @@ export const id = {
     errorTitle: "Permintaan belum terkirim",
     errorGeneric: "Terjadi kendala saat mengirim. Silakan coba lagi atau hubungi kami langsung melalui WhatsApp.",
     errorWa: "Kirim lewat WhatsApp",
-    turnstileNote: "Formulir ini dilindungi Cloudflare Turnstile.",
     errors: {
       name: "Mohon isi nama Anda.",
       phone: "Mohon isi nomor WhatsApp yang valid.",

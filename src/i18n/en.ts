@@ -442,7 +442,6 @@ export const en: Dict = {
     errorTitle: "Your request was not sent",
     errorGeneric: "Something went wrong while sending. Please try again or contact us directly on WhatsApp.",
     errorWa: "Send via WhatsApp",
-    turnstileNote: "This form is protected by Cloudflare Turnstile.",
     errors: {
       name: "Please enter your name.",
       phone: "Please enter a valid WhatsApp number.",
