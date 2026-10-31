@@ -73,7 +73,7 @@ npm run build                 # production build
 
 | Name | Kind | Required | Purpose |
 | --- | --- | --- | --- |
-| `PUBLIC_TURNSTILE_SITE_KEY` | public, **build time** | yes in prod | Renders the Turnstile widget |
+| `PUBLIC_TURNSTILE_SITE_KEY` | public, **build time** | built in | Renders the Turnstile widget. The production key is the default in `astro.config.mjs`; override it in `.env` (e.g. the test key) for local work |
 | `TURNSTILE_SECRET_KEY` | Worker secret | yes in prod | Verifies Turnstile tokens |
 | `RESEND_API_KEY` | Worker secret | yes in prod | Sends request notifications |
 | `MAIL_TO` | Worker var | no | Default `mars@marselectronics.co.id` |
@@ -98,7 +98,7 @@ npm run build                 # production build
    ```
 6. **Build and deploy** (the site key is read at build time):
    ```bash
-   PUBLIC_TURNSTILE_SITE_KEY=<site-key> npm run deploy
+   npm run deploy   # the production site key is built in
    ```
 7. **Custom domain.** Uncomment the `routes` block in `wrangler.jsonc` and deploy again, or attach
    the domain under *Workers & Pages → mars-electronics-web → Settings → Domains & Routes*.
@@ -106,7 +106,7 @@ npm run build                 # production build
    website field on the Google Business Profile, Instagram bio and LinkedIn page.
 
 For Git-based deploys (Workers Builds), set the build command to `npm run build`, the deploy
-command to `npx wrangler deploy`, and add `PUBLIC_TURNSTILE_SITE_KEY` as a build variable.
+command to `npx wrangler deploy`.
 
 ## Security notes
 

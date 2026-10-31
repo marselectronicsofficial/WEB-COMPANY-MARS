@@ -23,7 +23,8 @@ export default defineConfig({
   },
   env: {
     schema: {
-      PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: "client", access: "public", optional: true }),
+      // Public by design (it is printed in the page). The default keeps the widget on every deploy.
+      PUBLIC_TURNSTILE_SITE_KEY: envField.string({ context: "client", access: "public", default: "0x4AAAAAAFtqyMn0wobAa82L" }),
       TURNSTILE_SECRET_KEY: envField.string({ context: "server", access: "secret", optional: true }),
       RESEND_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
       MAIL_FROM: envField.string({

@@ -264,6 +264,7 @@ const req = `<span class="font-normal text-muted">(${f.required})</span>`;
         if (res.ok && body.ok) {
           if (waContinue) waContinue.href = summaryForWa(fd);
           form.reset();
+          (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
           syncPickup();
           show(sent);
           form.classList.add("hidden");
