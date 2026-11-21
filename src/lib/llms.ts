@@ -113,6 +113,8 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push(`- [Kontak](${abs(href("contact", "id"))}): alamat, peta, jam buka, WhatsApp, email`);
   out.push(`- [FAQ](${abs(href("faq", "id"))}): pertanyaan umum soal servis, biaya, garansi, kerja sama`);
   out.push(`- [Cek gejala](${abs(href("diagnose", "id"))}): langkah aman pertama sebelum membawa perangkat`);
+  out.push(`- [Kebijakan Privasi](${abs(href("privacy", "id"))}): data yang dikumpulkan, pemakaiannya, dan hak pelanggan sesuai UU PDP`);
+  out.push(`- [Syarat Layanan](${abs(href("terms", "id"))}): ketentuan servis, garansi, pembelian, pembayaran, dan WhatsApp resmi`);
   out.push("");
 
   out.push("## Artikel");
