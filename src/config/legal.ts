@@ -265,8 +265,9 @@ const terms: Record<Lang, LegalDoc> = {
       {
         title: "Pembayaran",
         items: [
-          `Pembayaran hanya ke rekening atau QRIS atas nama ${site.legalName}, sesuai yang dikirim lewat WhatsApp resmi kami. Kami tidak pernah meminta transfer ke rekening pribadi.`,
-          "Setelah transfer, kirim foto bukti transfer di chat WhatsApp. Pembayaran dinyatakan lunas setelah dana kami terima dan Anda menerima pesan konfirmasi dari kami.",
+          "Pembayaran bisa dilakukan secara tunai langsung di workshop kami, atau lewat transfer dan QRIS.",
+          `Pembayaran non-tunai hanya ke rekening atau QRIS atas nama ${site.legalName}, sesuai yang dikirim lewat WhatsApp resmi kami. Kami tidak pernah meminta transfer ke rekening pribadi.`,
+          "Untuk pembayaran tunai, Anda menerima nota atau bukti pembayaran dari kami. Untuk transfer atau QRIS, kirim foto bukti transfer di chat WhatsApp. Pembayaran dinyatakan lunas setelah dana kami terima dan Anda menerima pesan konfirmasi dari kami.",
           "Kami tidak pernah meminta PIN, kata sandi, atau kode OTP. Abaikan dan laporkan kepada kami jika ada pihak yang memintanya atas nama Mars Electronics.",
         ],
       },
@@ -333,8 +334,9 @@ const terms: Record<Lang, LegalDoc> = {
       {
         title: "Payment",
         items: [
-          `Payment is only made to a bank account or QRIS in the name of ${site.legalName}, as sent through our official WhatsApp. We never ask for transfers to personal accounts.`,
-          "After transferring, send a photo of the receipt in the WhatsApp chat. Payment is complete once we receive the funds and you get our confirmation message.",
+          "You can pay in cash at our workshop, or by bank transfer or QRIS.",
+          `Non-cash payments are only made to a bank account or QRIS in the name of ${site.legalName}, as sent through our official WhatsApp. We never ask for transfers to personal accounts.`,
+          "For cash payments, you receive a receipt from us. For transfer or QRIS, send a photo of the transfer receipt in the WhatsApp chat. Payment is complete once we receive the funds and you get our confirmation message.",
           "We never ask for your PIN, password or OTP code. Ignore and report anyone who asks for them in the name of Mars Electronics.",
         ],
       },
