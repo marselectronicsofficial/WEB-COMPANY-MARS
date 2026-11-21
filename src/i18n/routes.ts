@@ -12,7 +12,9 @@ export type PageKey =
   | "diagnose"
   | "status"
   | "faq"
-  | "articles";
+  | "articles"
+  | "privacy"
+  | "terms";
 
 const paths: Record<PageKey, Record<Lang, string>> = {
   home: { id: "/", en: "/en/" },
@@ -27,6 +29,8 @@ const paths: Record<PageKey, Record<Lang, string>> = {
   status: { id: "/cek-status/", en: "/en/check-status/" },
   faq: { id: "/faq/", en: "/en/faq/" },
   articles: { id: "/artikel/", en: "/en/articles/" },
+  privacy: { id: "/privasi/", en: "/en/privacy/" },
+  terms: { id: "/syarat/", en: "/en/terms/" },
 };
 
 export const pageKeys = Object.keys(paths) as PageKey[];

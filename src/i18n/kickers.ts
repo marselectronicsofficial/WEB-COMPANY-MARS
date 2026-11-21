@@ -13,6 +13,8 @@ const kickers = {
   diagnose: { id: "Langkah awal sebelum ke workshop", en: "First steps before visiting the workshop" },
   status: { id: "Pantau perbaikan Anda", en: "Follow your repair" },
   request: { id: "Formulir permintaan servis", en: "Service request form" },
+  privacy: { id: "Pelindungan data pribadi pelanggan", en: "How we protect customer data" },
+  terms: { id: "Ketentuan layanan Mars Electronics", en: "Mars Electronics service terms" },
 } as const;
 
 export type KickerKey = keyof typeof kickers;
