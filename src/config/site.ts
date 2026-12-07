@@ -54,7 +54,7 @@ export const site = {
      * Update these by hand now and then so the static pages stay close.
      */
     rating: 4.9,
-    count: 76,
+    count: 80,
     /** Reviews are 3 to 5 years old at the time of the 2026 relaunch. */
     periodLabel: { id: "2021 hingga 2023", en: "2021 to 2023" },
   },
@@ -119,7 +119,7 @@ export const site = {
   },
 
   social: {
-    instagram: "https://www.instagram.com/marselectonics.official/",
+    instagram: "https://www.instagram.com/marselectronics.official/",
     googleMaps: "https://maps.app.goo.gl/vZREQs9bU5Zfy6Ny6",
     linkedin: "https://www.linkedin.com/company/mars-electronics-official/",
     crunchbase: "https://www.crunchbase.com/organization/mars-electronics-a482",
