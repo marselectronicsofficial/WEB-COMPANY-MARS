@@ -31,7 +31,7 @@ const dot = { low: "bg-green", medium: "bg-orange", high: "bg-pink" } as const;
 ---
 
 <BaseLayout lang={lang} page="diagnose" title={d.title} description={d.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} eyebrow={kicker("diagnose", lang)} color="orange" title={d.heading} lead={d.lead} crumb={x.nav.diagnose} />
+  <PageHero variant="compact" icon="scan" lang={lang} eyebrow={kicker("diagnose", lang)} color="orange" title={d.heading} lead={d.lead} crumb={x.nav.diagnose} />
 
   <section class="relative py-16 lg:py-20">
     <div class="container-site relative">

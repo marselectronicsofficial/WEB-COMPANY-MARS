@@ -1,0 +1,47 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import Icon from "@/components/Icon.astro";
+import {site,waLink,type Lang} from "@/config/site";
+import {homeService} from "@/config/home-service";
+import {href,serviceHref,articleHref} from "@/i18n/routes";
+import {graph,organizationSchema,breadcrumbSchema} from "@/lib/schema";
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const id=lang==="id";
+const h=homeService[lang];
+const title=id?"Home Service Elektronik di Depok":"Home Electronics Repair in Depok";
+const description=id?"Pesan teknisi panggilan Mars Electronics untuk kulkas, TV besar, mesin cuci dan perangkat lain di Depok. Cek jadwal dan ketentuan biaya lewat WhatsApp.":"Request a technician for your refrigerator, TV or washing machine in Depok. Confirm the schedule and inspection terms via WhatsApp.";
+const message=(id?"Halo Mars Electronics, saya ingin pesan Home Service.\nArea di Depok: \nPerangkat dan merek: \nKeluhan: \nPilihan waktu: \n":"Hello, I would like to book Home Service.\nArea in Depok: \nDevice and brand: \nIssue: \nPreferred time: \n")+h.request;
+const url=site.url+href("visit",lang);
+const org=organizationSchema(lang);
+const qa=[
+ [id?"Bagaimana cara memesan teknisi?":"How do I book a technician?",id?"Kirim area, jenis perangkat, merek, dan keluhan lewat WhatsApp. Cantumkan waktu yang Anda inginkan. Jadwal kunjungan berlaku setelah admin mengonfirmasinya.":"Send your area, device type, brand, symptoms and preferred time via WhatsApp. Wait for our team to confirm the visit."],
+ [id?"Kapan biaya pengecekan berlaku?":"When is there an inspection fee?",h.cancellation],
+ [id?"Bagaimana jika saya datang ke workshop?":"Can I bring the device to the workshop?",h.workshop],
+ [id?"Apakah Mars Electronics buka hari Minggu?":"Are you open on Sundays?",id?"Ya, workshop di Sukamaju, Cilodong, Depok buka setiap hari pukul 09.00–16.00 WIB. Untuk kunjungan hari Minggu, konfirmasikan jadwal teknisi melalui WhatsApp.":"Yes. Our workshop in Sukamaju, Cilodong, Depok opens daily from 09:00 to 16:00 WIB. Confirm Sunday visits via WhatsApp."]
+];
+const jsonLd=graph([org,{"@type":"Service",url,name:title,description:h.description,provider:{"@id":org["@id"]},areaServed:"Depok"},breadcrumbSchema([{name:id?"Beranda":"Home",url:site.url+href("home",lang)},{name:title,url}])]);
+const links=[
+ [id?"Kulkas tidak dingin":"Fridge not cooling",articleHref(id?"kulkas-tidak-dingin":"fridge-not-cooling",lang)],
+ [id?"Mesin cuci tidak bisa spin":"Washing machine not spinning",articleHref(id?"mesin-cuci-tidak-berputar":"washing-machine-not-spinning",lang)],
+ [id?"TV bersuara tanpa gambar":"TV sound but no picture",serviceHref("tv",lang)],
+ [id?"AC bocor atau kurang dingin":"Leaking AC or poor cooling",serviceHref("ac",lang)]
+];
+---
+<BaseLayout lang={lang} page="visit" title={title+" | Mars Electronics"} description={description} jsonLd={jsonLd}>
+ <PageHero variant="guide" icon="wrench" lang={lang} eyebrow="Mars Electronics" color="orange" title={title} lead={h.description} crumb="Home Service">
+  <a class="btn btn-wa mt-6" href={waLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp"/>{id?"Cek jadwal teknisi":"Check availability"}</a>
+ </PageHero>
+ <section class="container-site grid gap-12 py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+  <div>
+   <h2 class="text-3xl font-bold text-navy">{id?"Apa keluhannya?":"What’s wrong?"}</h2>
+   <ul class="mt-6 border-t border-navy/15">{links.map(([label,path])=><li><a class="flex items-center justify-between gap-3 border-b border-navy/15 py-4 font-medium text-navy hover:text-blue-700" href={path}>{label}<Icon name="arrow" class="size-4"/></a></li>)}</ul>
+   <a class="link mt-6 inline-flex" href={href("corporate",lang)}>{id?"Butuh servis untuk kantor?":"Need office repairs?"}</a>
+  </div>
+  <div><h2 class="text-3xl font-bold text-navy">{id?"Jadwal dan biaya kunjungan":"Scheduling and fees"}</h2>
+   {qa.map(([q,a])=><div class="mt-6"><h3 class="font-bold text-navy">{q}</h3><p class="mt-2 leading-relaxed">{a}</p></div>)}
+   <a class="link mt-6 inline-flex" href={href("contact",lang)}>{id?"Lihat lokasi workshop":"Workshop directions"}</a>
+  </div>
+ </section>
+</BaseLayout>

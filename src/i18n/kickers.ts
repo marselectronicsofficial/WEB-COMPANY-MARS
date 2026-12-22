@@ -1,3 +1,4 @@
+import {site} from "@/config/site";
 import type { Lang } from "@/config/site";
 
 /** Short line above each inner-page headline, mirroring the homepage kicker. */
@@ -7,7 +8,7 @@ const kickers = {
   corporate: { id: "Untuk kantor, sekolah, dan institusi", en: "For offices, schools and institutions" },
   portfolio: { id: "Diambil dari ulasan Google pelanggan", en: "Taken from customers' Google reviews" },
   articles: { id: "Catatan dari meja workshop", en: "Notes from the workshop bench" },
-  contact: { id: "Cilodong, Depok · Buka setiap hari 09.00 sampai 17.00", en: "Cilodong, Depok · Open daily 09:00 to 17:00" },
+  contact: { id: `Cilodong, Depok · Buka setiap hari ${site.hours.open.replace(":",".")} sampai ${site.hours.close.replace(":",".")}`, en: `Cilodong, Depok · Open daily ${site.hours.open} to ${site.hours.close}` },
   faq: { id: "Bantuan", en: "Help" },
   warranty: { id: "Garansi untuk setiap perbaikan", en: "A warranty on every repair" },
   diagnose: { id: "Langkah awal sebelum ke workshop", en: "First steps before visiting the workshop" },

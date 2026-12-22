@@ -1,4 +1,5 @@
 ---
+import Instagram from "@/components/Instagram.astro";
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site, waLink, fullAddress, type Lang } from "@/config/site";
@@ -46,16 +47,23 @@ const quick =
   lang === "id"
     ? [
         {
-          q: `Di mana servis ${noun} di Depok?`,
-          a: `Di workshop Mars Electronics, ${fullAddress()}. Buka setiap hari pukul ${open} sampai ${close} WIB. Bisa datang langsung, atau chat WhatsApp ${site.contact.phoneDisplay} dulu.`,
+          q: slug==="laptop-komputer" ? "Bagaimana mencari jasa service laptop terdekat di Depok?" : `Di mana servis ${noun} di Depok?`,
+          a: slug==="laptop-komputer" ? `Pilih Rute ke bengkel, lalu ketuk Petunjuk Arah untuk melihat jarak dan waktu tempuh dari lokasi Anda. Workshop Mars Electronics ada di ${fullAddress()}. Buka setiap hari pukul ${open} sampai ${close} WIB.` : `Di workshop Mars Electronics, ${fullAddress()}. Buka setiap hari pukul ${open} sampai ${close} WIB. Bisa datang langsung, atau chat WhatsApp ${site.contact.phoneDisplay} dulu.`,
         },
         {
           q: `Berapa biaya servis ${noun}?`,
           a: `Biayanya baru bisa dihitung setelah ${noun} dicek, karena bergantung pada merek, model, dan kerusakannya. Estimasi kami jelaskan dulu, lalu dikerjakan setelah Anda setuju.`,
         },
         {
-          q: "Bisa dijemput atau teknisi datang ke rumah?",
-          a: "Bisa. Perangkat bisa dijemput untuk wilayah Depok dan sekitarnya, dan teknisi bisa datang untuk area Depok. Jadwal dan biayanya dikonfirmasi lewat WhatsApp.",
+          q: ({
+            "laptop-komputer": "Bisakah saya memesan jasa service laptop panggilan di Depok?",
+            smartphone: "Apakah teknisi bisa memeriksa HP di rumah?",
+            tv: "Apakah tersedia jasa service TV panggilan untuk TV berukuran besar?",
+            "rumah-tangga": "Apakah teknisi bisa datang untuk servis kulkas dan mesin cuci?",
+            ac: "Bagaimana cara memesan jasa service AC panggilan di Depok?",
+            "perangkat-kantor": "Bisakah teknisi memeriksa perangkat di kantor?",
+          } as Record<string,string>)[slug] ?? "Bisakah teknisi datang ke rumah?",
+          a: "Untuk area Depok, pilih Servis di lokasi Anda pada formulir pengajuan. Kirim jenis perangkat dan keluhan lewat WhatsApp untuk mengonfirmasi jadwal dan ketentuan Home Service.",
         },
         {
           q: `Apakah servis ${noun} di Mars Electronics bergaransi?`,
@@ -72,8 +80,8 @@ const quick =
           a: `The cost can only be worked out after we check the device, because it depends on the brand, model and fault. We explain the estimate first and start once you agree.`,
         },
         {
-          q: "Can you collect the device or send a technician?",
-          a: "Yes. We collect devices within Depok and nearby areas, and a technician can visit within Depok. We confirm the schedule and charges on WhatsApp.",
+          q: "Can a technician visit my home?",
+          a: "Yes, within Depok. Confirm the schedule and Home Service terms via WhatsApp.",
         },
         {
           q: `Do ${noun} repairs at Mars Electronics come with a warranty?`,
@@ -107,7 +115,9 @@ const jsonLd = graph([
   ]),
 ]);
 const clip = (text: string, max = 165) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(" ", max - 1))}…`);
-const metaDesc = clip(
+const metaDesc = lang==="id" && slug==="laptop-komputer"
+  ? "Cari jasa service laptop terdekat di Depok? Cek rute ke workshop Mars di Cilodong, lihat layanan untuk laptop mati total atau layar gelap, dan ajukan servis."
+  : clip(
   lang === "id"
     ? `${service.name[lang]} di Cilodong, Depok. ${service.summary[lang]} Bergaransi.`
     : `${service.name[lang]} in Cilodong, Depok. ${service.summary[lang]} Warranty included.`,
@@ -123,7 +133,7 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
   description={metaDesc}
   jsonLd={jsonLd}
 >
-  <PageHero
+  <PageHero icon={service.icon}
     lang={lang}
     title={service.keyword[lang]}
     lead={detail.intro[lang]}
@@ -133,6 +143,7 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
   >
     <div class="mt-9 flex flex-col gap-3 sm:flex-row">
       <a href={waLink(waMsg)} target="_blank" rel="noopener" class="btn btn-wa !min-h-[3.4rem] !px-7 text-[1.02rem]"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
+      <a class="btn btn-outline bg-white text-navy" href={href("contact",lang)+"#map-title"}><Icon name="pin"/>{lang==="id"?"Rute ke bengkel":"Workshop directions"}</a>
     </div>
   </PageHero>
 
@@ -166,6 +177,9 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
                 <span class={`rounded-full px-2.5 py-0.5 text-[0.75rem] font-semibold ${urgencyStyle[sym.urgency]}`}>{x.quick.urgency[sym.urgency]}</span>
               </div>
               <p class="mt-2 max-w-xl text-[0.97rem] leading-relaxed">{sym.advice[lang]}</p>
+              <a class="symptom-action" href={href("request",lang)+"?kategori="+encodeURIComponent(slug)+"&kendala="+encodeURIComponent(sym.label[lang])}>
+                {lang==="id"?"Ajukan servis":"Book a repair"}<span class="sr-only"> {sym.label[lang]}</span><Icon name="arrow" class="size-4"/>
+              </a>
             </li>
           ))
         }
@@ -249,5 +263,6 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
     </div>
   </section>
 
+  {slug==="laptop-komputer" && <Instagram lang={lang}/>}
   <CtaBand lang={lang} waMessage={waMsg} />
 </BaseLayout>

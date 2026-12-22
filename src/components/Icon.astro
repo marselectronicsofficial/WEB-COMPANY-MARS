@@ -10,7 +10,15 @@ import {
   Laptop,
   Smartphone,
   Tv,
-  House,
+  WashingMachine,
+  ClipboardCheck,
+  CircleHelp,
+  BookOpen,
+  ChevronDown,
+  ArrowUp,
+  ScanLine,
+  Camera,
+  History,
   AirVent,
   Printer,
   Cpu,
@@ -68,7 +76,7 @@ export type IconName =
   | "users"
   | "calendar"
   | "trophy"
-  | "gear";
+  | "gear" | "receipt" | "help" | "read" | "down" | "up" | "scan" | "camera" | "history";
 
 interface Props {
   name: IconName;
@@ -81,7 +89,9 @@ const lucide: Partial<Record<IconName, string>> = {
   laptop: Laptop,
   phone: Smartphone,
   tv: Tv,
-  home: House,
+  home: WashingMachine,
+  receipt: ClipboardCheck, help: CircleHelp, read: BookOpen, down: ChevronDown,
+  up: ArrowUp, scan: ScanLine, camera: Camera, history: History,
   ac: AirVent,
   office: Printer,
   chip: Cpu,
@@ -127,16 +137,16 @@ const strokeBody = brandPath ? "" : inner(lucide[name] ?? "");
 
 {
   brandPath ? (
-    <svg class={cls} viewBox="0 0 24 24" fill="currentColor" focusable="false" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
+    <svg data-icon={name} class={cls} viewBox="0 0 24 24" fill="currentColor" focusable="false" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
       <path d={brandPath} />
     </svg>
   ) : (
     <svg
-      class={cls}
+      data-icon={name} class={cls}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width="1.75"
+      stroke-width="1.7"
       stroke-linecap="round"
       stroke-linejoin="round"
       focusable="false"

@@ -15,7 +15,7 @@ const Tag = level;
 const dark = tone === "dark";
 ---
 
-<div class:list={["max-w-2xl", center && "mx-auto text-center"]}>
+<div class:list={["section-heading max-w-2xl", center && "mx-auto text-center"]}>
   {eyebrow && <p class:list={["eyebrow", dark && "eyebrow-dark", color !== "cyan" && `eyebrow-${color}`, center && "justify-center"]}>{eyebrow}</p>}
   <Tag id={id} class:list={["mt-5 text-[2.1rem] font-extrabold leading-[1.08] sm:text-[2.6rem]", dark ? "!text-white" : "!text-navy"]}>
     {title}

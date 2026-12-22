@@ -49,4 +49,4 @@ Hindari membongkar laptop sendiri tanpa alat dan pengalaman. Konektor yang patah
 
 Mars Electronics menangani laptop dan PC yang mati total, layar bermasalah, sampai kerusakan di level mainboard. Laptop dicek dulu di workshop kami di Cilodong, Depok, estimasi biayanya dijelaskan, lalu dikerjakan setelah Anda setuju. Setiap perbaikan bergaransi.
 
-Chat WhatsApp kami di 0851-7673-0848 untuk konsultasi atau penjemputan perangkat.
+Chat WhatsApp kami di 0851-7673-0848 untuk konsultasi atau menjadwalkan kunjungan teknisi.

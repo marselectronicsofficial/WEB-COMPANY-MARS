@@ -27,7 +27,7 @@ export const services: Service[] = [
     icon: "laptop",
     periodic: false,
     name: { id: "Servis Laptop & Komputer", en: "Laptop & Computer Repair" },
-    keyword: { id: "Servis Laptop & Komputer di Depok", en: "Laptop & Computer Repair in Depok" },
+    keyword: { id: "Jasa Service Laptop dan Komputer di Depok", en: "Laptop & Computer Repair in Depok" },
     noun: { id: "laptop dan komputer", en: "laptops and computers" },
     searchTerms: ["servis laptop Depok", "service laptop Depok", "servis komputer Depok", "servis PC Depok", "reparasi laptop Cilodong"],
     summary: {

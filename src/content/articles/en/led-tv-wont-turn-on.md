@@ -48,6 +48,6 @@ If you smell burning, unplug the TV and don't switch it on again until it has be
 
 ## TV repair in Depok
 
-Mars Electronics repairs LED and LCD TVs that won't turn on, have no picture, or show lines on screen. We check the TV at our workshop in Cilodong, Depok, explain the estimated cost, and start once you agree. Every repair comes with a warranty. Large TVs can be collected within Depok and nearby areas.
+Mars Electronics repairs LED and LCD TVs that won't turn on, have no picture, or show lines on screen. We check the TV at our workshop in Cilodong, Depok, explain the estimated cost, and start once you agree. Every repair comes with a warranty. For large TVs, request a technician visit within Depok.
 
 Message us on WhatsApp at +62 851-7673-0848 with the brand, size and the state of the standby light.

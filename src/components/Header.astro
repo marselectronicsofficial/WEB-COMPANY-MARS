@@ -27,21 +27,31 @@ const helpItems: { key: PageKey; icon: IconName; desc: string }[] = [
   { key: "warranty", icon: "shield", desc: x.nav.warrantyDesc },
   { key: "faq", icon: "doc", desc: x.nav.faqDesc },
 ];
-const isHelp = page !== null && helpNav.includes(page);
+const id = lang === "id";
+const desktop: PageKey[] = ["services", "laptops", "corporate", "about", "contact"];
+const isHelp = page !== null && !desktop.includes(page) && (helpNav.includes(page) || ["request","portfolio","articles"].includes(page));
 const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] font-medium transition-colors xl:px-3 xl:text-[0.92rem]";
 ---
 
+<div class="workshop-info">
+  <div class="container-site">
+    <a href={href("contact",lang)}><Icon name="pin" class="size-4"/>Cilodong, Depok</a>
+    <a href={href("warranty",lang)}>{id ? "Garansi servis" : "Repair warranty"}</a>
+    <span><Icon name="clock" class="size-4"/>{id ? "Setiap hari" : "Daily"}, {site.hours.open.replace(":", ".")}–{site.hours.close.replace(":", ".")} WIB</span>
+  </div>
+</div>
 <header
   data-header
+  id="site-header"
   class="group/header sticky top-0 z-40 border-b border-line/70 bg-white/90 text-ink backdrop-blur-xl transition-[background-color,box-shadow] duration-300 data-[scrolled]:bg-white/95 data-[scrolled]:shadow-[0_10px_30px_-22px_rgba(33,33,97,0.45)]"
 >
   <div class="container-site flex h-[5rem] items-center justify-between gap-4">
-    <Logo href={href("home", lang)} label={`${site.brand}, ${t.nav.home}`} class="h-11 shrink-0 sm:h-12 xl:h-[3.75rem]" />
+    <Logo href={href("home", lang)} label={`${site.brand}, ${t.nav.home}`} class="h-11 shrink-0 sm:h-12 xl:h-[3.2rem]" />
 
     <nav aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} class="hidden lg:block">
       <ul class="flex items-center gap-0.5">
         {
-          mainNav.map((key) =>
+          desktop.map((key) =>
             key === "services" ? (
               <li class="relative" data-dropdown>
                 <button
@@ -56,7 +66,7 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
                     <path d="m6 9 6 6 6-6" />
                   </svg>
                 </button>
-                <div id="dd-services" data-dropdown-panel class="absolute left-1/2 top-full hidden w-[40rem] -translate-x-1/2 pt-3">
+                <div id="dd-services" data-dropdown-panel class="absolute -left-24 top-full hidden w-[40rem] pt-3">
                   <div class="overflow-hidden rounded-2xl border border-line bg-white p-3 shadow-2xl shadow-navy/15">
                     <ul class="grid grid-cols-2 gap-1">
                       {services.map((s) => (
@@ -74,6 +84,7 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
                           </a>
                         </li>
                       ))}
+<li><a class="flex items-center gap-3 rounded-lg p-3 text-sm font-semibold text-navy hover:bg-section" href={href("laptops",lang)}><Icon name="laptop" class="size-5 text-blue-700"/>{lang==="id"?"Cari laptop":"Find a laptop"}</a></li>
                     </ul>
                     <a href={href("services", lang)} class="mt-2 flex items-center justify-between rounded-lg bg-mist px-4 py-3 text-[0.88rem] font-semibold text-navy hover:bg-[#e3e8f4]">
                       {x.nav.allServices}
@@ -89,7 +100,7 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
                   aria-current={page === key ? "page" : undefined}
                   class:list={[navLink, page === key ? "text-blue-700" : "text-body hover:text-blue-700"]}
                 >
-                  {label(key)}
+                  {key === "laptops" ? (id ? "Cari laptop" : "Find a laptop") : label(key)}
                   {page === key && <span class="absolute inset-x-2 -bottom-[1.3rem] xl:inset-x-3 h-[2px] rounded-full bg-blue" aria-hidden="true" />}
                 </a>
               </li>
@@ -114,7 +125,7 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
               <p class="px-3 pb-1 pt-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted">{x.nav.helpLead}</p>
               <ul>
                 {
-                  helpItems.map((h) => (
+                  helpItems.filter(h => h.key !== "status").map((h) => (
                     <li>
                       <a href={href(h.key, lang)} class="flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-section">
                         <Icon name={h.icon} class="mt-0.5 size-[1.15rem] shrink-0 text-blue-700" />
@@ -126,6 +137,8 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
                     </li>
                   ))
                 }
+                {(["request","portfolio","articles"] as PageKey[]).map(k =>
+                  <li><a class="flex items-center gap-3 rounded-lg p-3 text-sm font-semibold hover:bg-section" href={href(k,lang)}><Icon name="arrow" class="size-4 text-blue-700"/>{label(k)}</a></li>)}
               </ul>
             </div>
           </div>
@@ -139,11 +152,11 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
         href={switchHref}
         hreflang={other}
         lang={other}
-        aria-label={t.switchLangLabel}
+        aria-label={other.toUpperCase() + ", " + t.switchLangLabel}
       >
         <Icon name="globe" class="size-4 lg:hidden xl:block" />{other.toUpperCase()}
       </a>
-      <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa-pill hidden !min-h-11 !px-4 !py-2 text-[0.9rem] sm:inline-flex xl:!px-5"><Icon name="whatsapp" />{x.nav.contactUs}<Icon name="arrow" class="hidden size-4 xl:block" /></a>
+      <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="workshop-chat">{id ? "Chat WhatsApp" : "WhatsApp"}<Icon name="whatsapp" class="hidden size-4 xl:block" /></a>
       <button
         type="button"
         class="inline-flex size-11 items-center justify-center rounded-xl border border-line text-navy lg:hidden"
@@ -164,19 +177,20 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
     <nav aria-label={lang === "id" ? "Navigasi seluler" : "Mobile navigation"} class="container-site py-4">
       <ul class="grid md:grid-cols-2 md:gap-x-10">
         {
-          (["home", ...mainNav] as PageKey[]).map((key) => (
+          (["home", "request", ...mainNav] as PageKey[]).map((key) => (
             <li>
               <a
                 href={href(key, lang)}
                 aria-current={page === key ? "page" : undefined}
                 class:list={["flex items-center justify-between border-b border-line py-3 text-[1rem] font-medium", page === key ? "text-blue-700" : "text-ink"]}
               >
-                {label(key)}
+                {key === "request" ? (lang === "id" ? "Ajukan servis" : "Book a repair") : label(key)}
                 <Icon name="arrow" class="size-4 text-muted" />
               </a>
             </li>
           ))
         }
+<li><a class="flex items-center gap-3 rounded-lg p-3 text-sm font-semibold text-navy hover:bg-section" href={href("laptops",lang)}><Icon name="laptop" class="size-5 text-blue-700"/>{lang==="id"?"Cari laptop":"Find a laptop"}</a></li>
       </ul>
       <p class="mt-6 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted">{x.nav.help}</p>
       <ul class="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
@@ -193,7 +207,7 @@ const navLink = "relative whitespace-nowrap rounded-md px-2 py-2 text-[0.88rem] 
       </ul>
       <div class="mt-6 grid gap-2 pb-4 sm:grid-cols-2 sm:gap-3">
         <a href={waLink(t.wa.general)} class="btn btn-wa" rel="noopener" target="_blank"><Icon name="whatsapp" />{t.cta.whatsapp}</a>
-        <a href={switchHref} hreflang={other} lang={other} class="btn btn-outline" aria-label={t.switchLangLabel}><Icon name="globe" />{t.switchLang}</a>
+        <a href={switchHref} hreflang={other} lang={other} class="btn btn-outline" aria-label={t.switchLang + ", " + t.switchLangLabel}><Icon name="globe" />{t.switchLang}</a>
       </div>
     </nav>
   </div>

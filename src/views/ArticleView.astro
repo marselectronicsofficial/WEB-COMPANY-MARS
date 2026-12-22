@@ -6,6 +6,7 @@ import { services } from "@/config/services";
 import { useT } from "@/i18n";
 import { useX } from "@/i18n/extra";
 import { href, articleHref, serviceHref, type AltPaths } from "@/i18n/routes";
+import { socialImage } from "@/lib/social";
 import { graph, breadcrumbSchema } from "@/lib/schema";
 import PageHero from "@/components/PageHero.astro";
 import ArticleCard from "@/components/ArticleCard.astro";
@@ -50,7 +51,7 @@ const jsonLd = graph([
     mainEntityOfPage: url,
     author: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.brand },
     publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.brand },
-    image: `${site.url}/og-default.png`,
+    image: import.meta.env.DEV ? `${site.url}/og-default.png` : socialImage(url),
   },
   ...(d.faq?.length
     ? [{ "@type": "FAQPage", mainEntity: d.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]
@@ -64,7 +65,7 @@ const jsonLd = graph([
 ---
 
 <BaseLayout lang={lang} page="articles" alt={alt} title={`${d.title} | ${site.brand}`} description={d.description} jsonLd={jsonLd} ogType="article">
-  <PageHero lang={lang} title={d.title} lead={d.description} crumb={d.category} parent={{ label: x.nav.articles, href: href("articles", lang) }}>
+  <PageHero variant="reading" icon={svc?.icon ?? "read"} lang={lang} title={d.title} lead={d.description} crumb={d.category} parent={{ label: x.nav.articles, href: href("articles", lang) }}>
     <p class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9rem] text-muted">
       <span>{a.published} <time datetime={d.publishedAt.toISOString().slice(0, 10)}>{date}</time></span>
       <span>{x.articlesTeaser.minutes(d.readingMinutes)}</span>

@@ -3,7 +3,7 @@ import { waLink, type Lang } from "@/config/site";
 import { services } from "@/config/services";
 import { serviceDetails } from "@/config/service-details";
 import { useX } from "@/i18n/extra";
-import { href, serviceHref } from "@/i18n/routes";
+import { serviceHref } from "@/i18n/routes";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -36,7 +36,7 @@ const groups = services.map((s) => ({
           <span class="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-white font-mono text-[0.72rem] text-muted ring-1 ring-line transition-colors data-[active]:bg-navy data-[active]:text-white data-[active]:ring-navy" data-qc-dot>
             {i + 1}
           </span>
-          <span class="truncate font-medium text-ink">{label}</span>
+          <span class="font-medium text-ink leading-tight">{label}</span>
         </li>
       ))
     }
@@ -136,7 +136,11 @@ const groups = services.map((s) => ({
     const emptySym = root.querySelector<HTMLElement>("[data-qc-empty-symptoms]");
     const dots = root.querySelectorAll<HTMLElement>("[data-qc-dot]");
 
-    const setStep = (n: number) => dots.forEach((d, i) => d.toggleAttribute("data-active", i <= n));
+    const setStep = (n: number) => dots.forEach((d, i) => {
+      d.toggleAttribute("data-active", i <= n);
+      if (i === n) d.parentElement?.setAttribute("aria-current","step");
+      else d.parentElement?.removeAttribute("aria-current");
+    });
     const showResult = (key: string | null) => {
       results.forEach((r) => r.classList.toggle("hidden", r.dataset.qcResult !== key));
       placeholder?.classList.toggle("hidden", key !== null);
@@ -163,11 +167,23 @@ const groups = services.map((s) => ({
         showResult(b.dataset.qcSymptom ?? null);
         setStep(2);
         if (window.matchMedia("(max-width: 1023px)").matches) {
-          root.querySelector(`[data-qc-result="${b.dataset.qcSymptom}"]`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          root.querySelector(`[data-qc-result="${b.dataset.qcSymptom}"]`)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" });
         }
       }),
     );
     root.querySelectorAll("[data-qc-reset]").forEach((r) => r.addEventListener("click", () => selectDevice(null)));
     setStep(0);
+    const key = new URLSearchParams(location.search).get("check");
+    const chosen = Array.from(symptomBtns).find(b => b.dataset.qcSymptom === key);
+    if (chosen && key) {
+      selectDevice(key.split(":")[0]);
+      chosen.click();
+      const result = Array.from(results).find(r => r.dataset.qcResult === key);
+      if (result) {
+        result.tabIndex = -1;
+        result.focus({ preventScroll: true });
+        result.scrollIntoView({block:"center", behavior:"instant"});
+      }
+    }
   });
 </script>

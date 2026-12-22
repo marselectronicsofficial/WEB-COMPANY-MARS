@@ -1,3 +1,5 @@
+import { homeService } from "@/config/home-service";
+import {site} from "@/config/site";
 /**
  * Indonesian copy (default language). The English file must keep the same shape.
  * Keep claims factual: no invented clients, staff, numbers or coverage.
@@ -12,6 +14,7 @@ export const id = {
   switchLangLabel: "Lihat situs dalam bahasa Inggris",
 
   nav: {
+    laptops: "Stok laptop",
     home: "Beranda",
     about: "Tentang",
     services: "Layanan",
@@ -28,7 +31,6 @@ export const id = {
     services: "Lihat Layanan",
     profile: "Profil Perusahaan",
     directions: "Petunjuk Arah",
-    pickup: "Antar Jemput",
     corporate: "Hubungi untuk Kerja Sama",
   },
 
@@ -37,7 +39,6 @@ export const id = {
     corporate:
       "Halo Mars Electronics, saya mewakili instansi/perusahaan dan ingin berdiskusi tentang kebutuhan perbaikan perangkat elektronik.\n\nNama instansi: \nJenis dan jumlah perangkat: ",
     ac: "Halo Mars Electronics, saya ingin menanyakan layanan cuci/servis AC.\n\nJumlah unit: \nLokasi: ",
-    pickup: "Halo Mars Electronics, saya ingin menggunakan layanan antar jemput untuk servis.\n\nPerangkat: \nAlamat penjemputan: ",
     warranty: "Halo Mars Electronics, saya ingin mengajukan klaim garansi servis.\n\nNama: \nPerangkat: \nTanggal servis: ",
   },
 
@@ -90,7 +91,7 @@ export const id = {
       rows: {
         entity: "Badan usaha",
         since: "Beroperasi sejak",
-        registered: "Berbadan hukum",
+        registered: "Terdaftar sebagai CV",
         workshop: "Workshop",
         warranty: "Garansi servis",
         hours: "Jam operasional",
@@ -101,14 +102,14 @@ export const id = {
       { title: "Diperiksa sebelum dikerjakan", text: "Diagnosis dan estimasi biaya dijelaskan lebih dulu. Pengerjaan berjalan setelah Anda setuju." },
       { title: "Bergaransi", text: "Setiap hasil servis dilindungi garansi sesuai ketentuan." },
       { title: "Badan usaha resmi", text: "Beroperasi sejak 2011 dan terdaftar sebagai CV Mars Electronics sejak 2021." },
-      { title: "Antar jemput tersedia", text: "Perangkat bisa diantar ke workshop atau dijemput untuk wilayah Depok dan sekitarnya." },
+      { title: "Servis di lokasi Anda", text: "Jadwalkan kunjungan teknisi ke rumah atau kantor di Depok." },
     ],
     about: {
       eyebrow: "01 · Tentang kami",
       title: "Workshop elektronik yang tumbuh dari kerja tangan.",
       body: [
         "Mars Electronics dimulai pada 2011 sebagai bengkel perbaikan elektronik di Depok. Selama bertahun-tahun, pelanggan datang membawa perangkat yang sering kali sudah ditolak tempat lain, dan pulang dengan perangkat yang kembali berfungsi.",
-        "Pada 2021 usaha ini resmi berbadan hukum sebagai CV Mars Electronics. Tahun 2026 menjadi babak baru: kami membangun kembali layanan dengan cara kerja yang lebih rapi, komunikasi yang lebih jelas, dan arah untuk melayani perusahaan serta institusi.",
+        "Pada 2021 usaha ini terdaftar sebagai CV Mars Electronics. Tahun 2026 menjadi babak baru: kami membangun kembali layanan dengan cara kerja yang lebih rapi, komunikasi yang lebih jelas, dan arah untuk melayani perusahaan serta institusi.",
       ],
     },
     services: {
@@ -130,8 +131,8 @@ export const id = {
       eyebrow: "04 · Perusahaan & institusi",
       title: "Mitra perbaikan elektronik untuk kantor dan institusi.",
       body:
-        "Kami terbuka berdiskusi dengan perusahaan, sekolah, kampus, hotel, fasilitas kesehatan dan organisasi yang membutuhkan perbaikan perangkat elektronik. Penawaran disusun berdasarkan hasil diagnosis, dan perangkat bisa dijemput dari lokasi Anda.",
-      points: ["Diagnosis dan penawaran tertulis", "Antar jemput perangkat", "Cuci dan servis AC berkala", "Surat penawaran atas nama CV"],
+        "Kami terbuka berdiskusi dengan perusahaan, sekolah, kampus, hotel, fasilitas kesehatan dan organisasi yang membutuhkan perbaikan perangkat elektronik. Penawaran disusun berdasarkan hasil diagnosis.",
+      points: ["Diagnosis dan penawaran tertulis", "Kunjungan teknisi", "Cuci dan servis AC berkala", "Surat penawaran atas nama CV"],
     },
     documentation: {
       eyebrow: "05 · Dokumentasi",
@@ -148,11 +149,6 @@ export const id = {
       title: "Dipercaya pelanggan, tercatat di Google.",
       note: "Cuplikan ulasan Google Maps yang ditulis pelanggan antara 2021 dan 2023, sebelum fase pembangunan ulang.",
       seeAll: "Lihat semua ulasan di Google Maps",
-    },
-    pickup: {
-      eyebrow: "Antar jemput",
-      title: "Tidak sempat datang? Perangkat bisa kami jemput.",
-      body: "Untuk wilayah Depok dan sekitarnya, perangkat dapat dijemput dan diantar kembali setelah selesai. Ketersediaan dan biayanya dikonfirmasi saat Anda menghubungi kami.",
     },
     ac: {
       eyebrow: "Servis AC",
@@ -172,36 +168,36 @@ export const id = {
     },
     final: {
       title: "Ceritakan kendala perangkat Anda.",
-      body: "Isi formulir singkat atau langsung chat WhatsApp. Kami akan menghubungi Anda untuk menjadwalkan pemeriksaan.",
+      body: "Siapkan pesan lewat formulir atau langsung chat tim kami di WhatsApp.",
     },
   },
 
   timeline: [
     { year: "2011", title: "Mulai beroperasi", text: "Mars Electronics berdiri sebagai usaha perbaikan elektronik di Depok." },
-    { year: "2021", title: "Resmi berbadan hukum", text: "Usaha terdaftar sebagai CV Mars Electronics." },
-    { year: "2026", title: "Membangun kembali", text: "Fase relaunch: layanan ditata ulang, kehadiran digital diperkuat, dan arah kerja sama dengan perusahaan serta institusi mulai dibuka." },
+    { year: "2021", title: "Pendaftaran CV", text: "Usaha terdaftar sebagai CV Mars Electronics." },
+    { year: "2026", title: "Layanan untuk institusi", text: "Mars Electronics menata layanan digital dan membuka kerja sama dengan perusahaan serta institusi." },
   ],
 
   about: {
-    title: "Tentang Mars Electronics | CV Mars Electronics Depok",
+    title: "Profil dan Legalitas CV Mars Electronics | Cilodong, Depok",
     description:
-      "Profil CV Mars Electronics: usaha perbaikan elektronik di Cilodong, Depok sejak 2011, berbadan hukum sejak 2021. Ditangani teknisi berpengalaman, bergaransi.",
-    heading: "Tentang Mars Electronics",
-    lead: "Usaha perbaikan elektronik dari Depok yang sedang membangun kembali dirinya menjadi mitra servis yang lebih profesional.",
+      "Profil CV Mars Electronics: usaha perbaikan elektronik di Cilodong, Depok sejak 2011, terdaftar sebagai CV sejak 2021. Ditangani teknisi berpengalaman, bergaransi.",
+    heading: "Profil CV Mars Electronics",
+    lead: "Sejak 2011, bengkel kami di Cilodong, Depok, melayani perbaikan elektronik untuk pelanggan perorangan, kantor, dan institusi.",
     overview: {
       eyebrow: "Gambaran umum",
       body: [
         "CV Mars Electronics adalah perusahaan jasa perbaikan elektronik yang berlokasi di Sukamaju, Cilodong, Kota Depok. Kami menangani laptop dan komputer, smartphone, TV, peralatan elektronik rumah tangga, AC, serta perangkat elektronik kantor.",
-        "Setiap perbaikan dikerjakan langsung di workshop kami oleh teknisi berpengalaman, lalu dites ulang sebelum diserahkan.",
+        "Kami memeriksa kerusakan dan menyampaikan estimasi biaya sebelum Anda memutuskan. Setelah diperbaiki, perangkat diuji ulang. Ketentuan garansi tercantum pada nota servis.",
       ],
     },
     story: {
       eyebrow: "Cerita kami",
-      title: "Berawal dari bengkel, bertahan karena kepercayaan.",
+      title: "Dari bengkel di Cilodong ke layanan untuk kantor",
       body: [
         "Sejak 2011, Mars Electronics dikenal dari mulut ke mulut. Banyak pelanggan menemukan kami setelah perangkatnya dinyatakan tidak bisa diperbaiki di tempat lain. Ada yang datang dari Bekasi, Tangerang dan Bogor hanya untuk memastikan perangkatnya mendapat kesempatan kedua.",
         "Rekam jejak itu menjadi modal kami. Pada 2021 usaha ini diresmikan sebagai CV agar bisa bekerja dengan standar administrasi yang lebih baik.",
-        "Kini kami sedang membangun kembali: menata proses kerja, memperbaiki cara berkomunikasi dengan pelanggan, dan bersiap melayani kebutuhan perusahaan serta institusi.",
+        "Untuk kantor dan institusi, kami menyediakan penawaran tertulis berdasarkan hasil pemeriksaan. Jadwalkan kunjungan teknisi melalui WhatsApp.",
       ],
     },
     timelineTitle: "Tonggak perjalanan",
@@ -216,12 +212,12 @@ export const id = {
     },
     legal: {
       eyebrow: "Informasi perusahaan",
-      title: "Legalitas",
+      title: "Legalitas CV Mars Electronics",
       rows: {
         name: "Nama badan usaha",
         form: "Bentuk usaha",
         formValue: "Persekutuan Komanditer (CV)",
-        registered: "Pengesahan Kemenkumham (AHU)",
+        registered: "Pendaftaran CV (AHU)",
         nib: "Nomor Induk Berusaha (OSS)",
         nibValue: "Terbit 18 November 2021",
         npwp: "NPWP badan usaha",
@@ -249,17 +245,17 @@ export const id = {
   },
 
   services: {
-    title: "Layanan Servis Elektronik di Depok | Mars Electronics",
+    title: "Jasa Service Panggilan di Depok dan Workshop | Mars Electronics",
     description:
-      "Servis laptop, komputer, smartphone, TV, elektronik rumah tangga, AC dan perangkat kantor di Cilodong, Depok. Diagnosis dulu, estimasi jelas, bergaransi.",
+      "Butuh jasa service elektronik panggilan di Depok? Jadwalkan kunjungan teknisi untuk TV, AC, kulkas, atau mesin cuci. Anda juga bisa ke workshop di Cilodong.",
     heading: "Layanan servis elektronik di Depok",
-    lead: "Kami memperbaiki perangkat yang bermasalah. Untuk AC, tersedia juga pencucian dan servis berkala.",
+    lead: "Bawa perangkat ke workshop kami di Cilodong atau gunakan jasa service panggilan di Depok. Untuk AC, tersedia juga layanan cuci dan servis berkala.",
     process: {
       eyebrow: "Proses kerja",
       title: "Dari keluhan sampai serah terima.",
       steps: [
         { title: "Hubungi kami", text: "Isi formulir permintaan servis atau chat WhatsApp, ceritakan perangkat dan kendalanya." },
-        { title: "Antar, jemput, atau panggil", text: "Bawa perangkat ke workshop, gunakan antar jemput, atau jadwalkan kunjungan teknisi untuk area Depok." },
+        { title: "Dua cara servis", text: "Bawa sendiri perangkat ke workshop atau panggil teknisi ke lokasi Anda di Depok." },
         { title: "Pemeriksaan", text: "Perangkat diperiksa dan didiagnosis untuk menemukan sumber masalah." },
         { title: "Estimasi & persetujuan", text: "Kami jelaskan kerusakan dan estimasi biayanya. Pengerjaan dimulai setelah Anda setuju." },
         { title: "Perbaikan & pengujian", text: "Perangkat diperbaiki lalu diuji ulang untuk memastikan berfungsi normal." },
@@ -278,14 +274,14 @@ export const id = {
   },
 
   corporate: {
-    title: "Servis Elektronik untuk Perusahaan & Institusi di Depok | Mars Electronics",
+    title: "Jasa Service Elektronik Perusahaan di Depok | CV Mars Electronics",
     description:
-      "Mars Electronics membuka kerja sama perbaikan perangkat elektronik dan servis AC berkala untuk kantor, sekolah, kampus, hotel, fasilitas kesehatan dan institusi di Depok.",
-    heading: "Untuk perusahaan & institusi",
-    lead: "Perbaikan perangkat elektronik dengan diagnosis jelas, penawaran tertulis, dan komunikasi yang bisa dipertanggungjawabkan.",
+      "CV Mars Electronics melayani servis laptop, komputer, proyektor dan AC kantor di Depok. Minta penawaran tertulis dan dokumen untuk pendaftaran vendor.",
+    heading: "Servis elektronik untuk perusahaan di Depok",
+    lead: "CV Mars Electronics menangani laptop, komputer, proyektor, TV dan AC kantor. Kirim daftar perangkat untuk meminta penawaran tertulis.",
     intro: [
       "Mars Electronics sedang memperluas layanan dari pelanggan perorangan ke perusahaan dan institusi. Kami siap mendiskusikan kebutuhan perbaikan perangkat elektronik dan servis AC di lingkungan kerja Anda.",
-      "Kami belum memiliki kontrak perawatan jangka panjang dengan perusahaan, dan kami lebih memilih mengatakannya terus terang. Yang kami tawarkan adalah pengalaman teknis sejak 2011, proses kerja yang jelas, dan keseriusan untuk membangun kerja sama yang baik.",
+      "Untuk meminta penawaran, kirim jenis perangkat, jumlah unit, lokasi, dan kendala yang Anda temui. Kami akan mengatur pemeriksaan dan menyiapkan penawaran tertulis atas nama CV Mars Electronics.",
     ],
     who: {
       eyebrow: "Siapa yang bisa kami layani",
@@ -298,7 +294,7 @@ export const id = {
         { title: "Perbaikan perangkat elektronik", text: "Laptop, komputer, perangkat presentasi, TV dan elektronik operasional lain." },
         { title: "Diagnosis perangkat", text: "Pemeriksaan untuk mengetahui sumber kerusakan sebelum keputusan perbaikan." },
         { title: "Konsultasi perbaikan", text: "Pertimbangan teknis apakah perangkat layak diperbaiki atau sebaiknya diganti." },
-        { title: "Antar jemput perangkat", text: "Perangkat dijemput dari lokasi Anda dan diantar kembali setelah selesai." },
+        { title: "Servis di kantor", text: "Jadwalkan pemeriksaan perangkat di kantor Anda di Depok." },
         { title: "Cuci & servis AC berkala", text: "Jadwal pencucian dan pemeriksaan AC untuk ruang kerja." },
       ],
       bulkBadge: "Dalam pengembangan",
@@ -309,7 +305,7 @@ export const id = {
       eyebrow: "Alur kerja sama",
       steps: [
         "Diskusi kebutuhan dan jenis perangkat",
-        "Pengantaran atau penjemputan perangkat",
+        "Pemeriksaan di workshop atau kantor Anda",
         "Diagnosis",
         "Penawaran atau proposal servis tertulis",
         "Persetujuan",
@@ -388,26 +384,26 @@ export const id = {
   },
 
   contact: {
-    title: "Kontak & Lokasi Workshop | Mars Electronics Depok",
+    title: "Alamat & Jam Buka Mars Electronics di Cilodong, Depok",
     description:
-      "Hubungi Mars Electronics melalui WhatsApp 0851-7673-0848 atau mars@marselectronics.co.id. Workshop di Sukamaju, Cilodong, Kota Depok, buka setiap hari 09.00 sampai 17.00 WIB.",
-    heading: "Kontak",
-    lead: "Konsultasikan kendala perangkat Anda, atau datang langsung ke workshop kami di Cilodong.",
+      `Hubungi Mars Electronics melalui WhatsApp 0851-7673-0848 atau mars@marselectronics.co.id. Workshop di Sukamaju, Cilodong, Kota Depok, buka setiap hari ${site.hours.open.replace(":",".")} sampai ${site.hours.close.replace(":",".")} WIB.`,
+    heading: "Lokasi dan kontak Mars Electronics",
+    lead: "Mencari tempat service elektronik terdekat di Depok? Cek rute ke bengkel kami di Sukamaju, Cilodong, atau tanyakan jadwal kunjungan teknisi.",
     mapTitle: "Lokasi workshop",
     requestTitle: "Lebih suka mengisi formulir?",
-    requestBody: "Ajukan permintaan servis secara online dan kami akan menghubungi Anda.",
+    requestBody: "Susun pesan servis di sini, lalu kirim melalui WhatsApp.",
   },
 
   request: {
     title: "Ajukan Permintaan Servis | Mars Electronics",
     description:
-      "Formulir permintaan servis Mars Electronics. Ceritakan perangkat dan kendalanya, pilih datang ke workshop atau antar jemput, dan kami akan menghubungi Anda.",
+      "Ajukan servis ke Mars Electronics melalui WhatsApp. Pilih perangkat, tulis keluhan dan tentukan metode servis.",
     heading: "Permintaan servis",
-    lead: "Isi data berikut. Kami akan menghubungi Anda melalui WhatsApp untuk menjadwalkan pemeriksaan.",
+    lead: "Isi formulir dan periksa pesan Anda. Tekan Kirim di WhatsApp agar tim Mars bisa membalas di chat yang sama.",
     aside: {
       title: "Yang terjadi setelah ini",
       steps: [
-        "Kami menghubungi Anda pada jam operasional.",
+        "Kirim pesan di WhatsApp. Tim kami membalas di chat yang sama pada jam operasional.",
         "Perangkat diperiksa dan didiagnosis.",
         "Estimasi biaya dijelaskan untuk Anda setujui.",
         "Perbaikan, pengujian, lalu serah terima bergaransi.",
@@ -416,7 +412,7 @@ export const id = {
   },
 
   form: {
-    sections: { you: "Data Anda", device: "Perangkat", method: "Metode servis" },
+    sections: { you: "Data Anda", device: "Perangkat", method: "Pilih Metode Servis" },
     name: "Nama lengkap",
     phone: "Nomor WhatsApp",
     phoneHint: "Contoh: 0812 3456 7890",
@@ -429,9 +425,8 @@ export const id = {
     problem: "Kendala yang dialami",
     problemHint: "Ceritakan gejalanya, sejak kapan, dan apa yang sudah dicoba.",
     method: "Metode servis",
-    methods: { workshop: "Datang ke workshop", pickup: "Antar jemput" },
-    pickupAddress: "Alamat penjemputan",
-    pickupHint: "Ketersediaan dan biaya antar jemput kami konfirmasi lewat WhatsApp.",
+    methods: { home: "Servis di lokasi Anda", workshop: "Bawa sendiri ke workshop" },
+    methodDetails: { home: homeService.id.description, workshop: "Kunjungi workshop Mars Electronics di Cilodong, Depok." },
     attachment: "Foto perangkat atau kerusakan (opsional)",
     attachmentHint: "JPG, PNG, WEBP atau PDF, maksimal 5 MB.",
     consent: "Saya setuju data ini digunakan Mars Electronics untuk menindaklanjuti permintaan servis saya.",
@@ -452,7 +447,6 @@ export const id = {
       brandModel: "Mohon isi merek dan model perangkat.",
       problem: "Mohon jelaskan kendalanya (minimal 10 karakter).",
       method: "Mohon pilih metode servis.",
-      pickupAddress: "Mohon isi alamat penjemputan.",
       attachment: "Lampiran harus berupa gambar atau PDF, maksimal 5 MB.",
       consent: "Mohon centang persetujuan.",
       turnstile: "Verifikasi keamanan gagal. Muat ulang halaman dan coba lagi.",

@@ -17,15 +17,15 @@ interface Props {
   };
   index?: number;
 }
-const { lang, article, index = 0 } = Astro.props;
+const { lang, article } = Astro.props;
 const x = useX(lang);
 const date = article.publishedAt.toLocaleDateString(lang === "en" ? "en-GB" : "id-ID", { day: "numeric", month: "long", year: "numeric" });
-const tints = ["text-blue-700", "text-[#1b6c2f]", "text-[#7d4700]", "text-pink-700"];
+
 ---
 
-<article class="group relative flex h-full flex-col border-t-[3px] border-navy pt-6">
+<article class="reading-card group relative flex h-full flex-col">
   <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.85rem]">
-    <span class={`font-semibold ${tints[index % tints.length]}`}>{article.category}</span>
+    <span class="inline-flex items-center gap-2 font-semibold text-blue-700"><Icon name="read" class="size-4"/>{article.category}</span>
     <span class="text-muted"><time datetime={article.publishedAt.toISOString().slice(0, 10)}>{date}</time> · {x.articlesTeaser.minutes(article.readingMinutes)}</span>
   </p>
   <h3 class="mt-4 text-[1.35rem] font-bold leading-snug !text-navy group-hover:!text-blue-700">

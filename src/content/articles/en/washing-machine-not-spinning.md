@@ -14,7 +14,7 @@ faq:
   - q: "Why won't it spin dry when washing works fine?"
     a: "Common causes are a lid or door that isn't fully latched, laundry bunched on one side, water that isn't draining, or a worn drive belt."
   - q: "Can a washing machine be repaired at home?"
-    a: "For heavy machines a technician can visit or the machine can be collected, depending on the fault. Ask on WhatsApp first with the brand and the symptoms."
+    a: "For heavy machines a technician can visit within Depok. Ask on WhatsApp first with the brand and the symptoms."
 ---
 
 **A washing machine that powers on but won't spin is most often caused by a lid or door that isn't latched, an overloaded or unbalanced drum, a blocked drain, or a worn drive belt.** More serious causes include a weak motor capacitor, a failed motor or a faulty control board. Start with the simple checks, and stop using it if you hear a loud hum or smell burning.
@@ -44,6 +44,6 @@ faq:
 
 ## Home appliance repair in Depok
 
-Mars Electronics repairs washing machines and other household electronics when they develop faults. We check the problem first, explain the estimated cost, and start once you agree. Every repair comes with a warranty. For large appliances we can collect them, or a technician can visit within Depok.
+Mars Electronics repairs washing machines and other household electronics when they develop faults. We check the problem first, explain the estimated cost, and start once you agree. Every repair comes with a warranty. For large appliances a technician can visit within Depok.
 
 Message us on WhatsApp at +62 851-7673-0848 with the brand, the model and the symptoms.

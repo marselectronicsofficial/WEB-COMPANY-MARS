@@ -12,7 +12,7 @@ const embed = `https://www.google.com/maps?q=${site.address.geo.lat},${site.addr
 const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.close.replace(":", "."));
 ---
 
-<div class="card-shadow grid overflow-hidden rounded-2xl border border-line bg-white lg:grid-cols-[1fr_1.35fr]">
+<div class="location-panel card-shadow grid overflow-hidden rounded-2xl border border-line bg-white lg:grid-cols-[1fr_1.35fr]">
   <div class="p-6 sm:p-8">
     <dl class="space-y-5">
       <div>
@@ -26,10 +26,10 @@ const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.
       </div>
       <div>
         <dt class="flex items-center gap-2 text-[0.85rem] font-semibold text-muted"><Icon name="whatsapp" class="size-4" />{t.common.whatsapp}</dt>
-        <dd class="mt-2 text-ink">{site.contact.phoneDisplay}</dd>
+        <dd class="mt-2 text-ink"><a class="link" href={"https://wa.me/"+site.contact.whatsapp}>{site.contact.phoneDisplay}</a></dd>
       </div>
     </dl>
-    <a href={site.address.mapsUrl} target="_blank" rel="noopener" class="btn btn-outline mt-7 w-full sm:w-auto">
+    <a href={`https://www.google.com/maps/dir/?api=1&destination=${site.address.geo.lat},${site.address.geo.lng}`} target="_blank" rel="noopener" class="btn btn-outline mt-7 w-full sm:w-auto">
       <Icon name="pin" />{t.cta.directions}
     </a>
   </div>

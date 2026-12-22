@@ -2,7 +2,8 @@
 import { site, type Lang } from "@/config/site";
 import type { AltPaths } from "@/i18n/routes";
 import { locales } from "@/i18n";
-import { websiteSchema } from "@/lib/schema";
+import { socialImage } from "@/lib/social";
+import { websiteSchema, organizationSchema } from "@/lib/schema";
 
 interface Props {
   lang: Lang;
@@ -20,7 +21,11 @@ const alternates = alt
   ? (["id", "en"] as Lang[]).map((l) => ({ hreflang: locales[l].hreflang, href: new URL(alt[l], site.url).href }))
   : [];
 const xDefault = alt ? new URL(alt.id, site.url).href : null;
-const ogImage = new URL("/og-default.png", site.url).href;
+const cardUrl = canonical.replace(/(\/(?:laptop|en\/laptops)\/)[a-z0-9-]+\/$/,"$1");
+const ogImage = noindex || import.meta.env.DEV ? new URL("/og-default.png", site.url).href : socialImage(cardUrl);
+const isRoot = canonical === site.url + "/";
+const google = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const bing = import.meta.env.PUBLIC_BING_SITE_VERIFICATION?.trim();
 
 // Every page carries WebSite + WebPage nodes so search engines and AI
 // assistants can tie the page to the business entity.
@@ -34,13 +39,18 @@ const pageNode = {
   isPartOf: { "@id": `${site.url}/#website` },
   about: { "@id": `${site.url}/#organization` },
   primaryImageOfPage: { "@type": "ImageObject", url: ogImage, width: 1200, height: 630 },
-  dateModified: new Date().toISOString().slice(0, 10),
+
 };
 const baseGraph = (jsonLd as { "@graph"?: object[] } | undefined)?.["@graph"] ?? (jsonLd ? [jsonLd] : []);
-const fullLd = noindex ? jsonLd : { "@context": "https://schema.org", "@graph": [websiteSchema(), pageNode, ...baseGraph] };
+const org = baseGraph.some(item => "@id" in item && item["@id"] === site.url+"/#organization") ? [] : [organizationSchema(lang)];
+const fullLd = noindex ? jsonLd : { "@context": "https://schema.org", "@graph": [websiteSchema(), ...org, pageNode, ...baseGraph] };
 ---
 
 <title>{title}</title>
+{isRoot && google && <meta name="google-site-verification" content={google} />}
+{isRoot && bing && <meta name="msvalidate.01" content={bing} />}
+<link rel="me" href={site.social.instagram} />
+<link rel="me" href={site.social.linkedin} />
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {
@@ -70,11 +80,12 @@ const fullLd = noindex ? jsonLd : { "@context": "https://schema.org", "@graph": 
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content={`${site.brand}, ${site.tagline}`} />
+<meta property="og:image:alt" content={`${title} · ${site.domain}`} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
+<meta name="twitter:image:alt" content={`${title} · ${site.domain}`} />
 <meta name="twitter:image" content={ogImage} />
 
-{fullLd && <script type="application/ld+json" set:html={JSON.stringify(fullLd)} />}
+{fullLd && <script type="application/ld+json" set:html={JSON.stringify(fullLd).replaceAll("<","\\u003c")} />}

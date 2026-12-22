@@ -8,7 +8,7 @@ export async function verifyTurnstile(secret: string, token: string, ip?: string
   body.append("response", token);
   if (ip) body.append("remoteip", ip);
   try {
-    const res = await fetch(VERIFY_URL, { method: "POST", body });
+    const res = await fetch(VERIFY_URL, { method: "POST", signal: AbortSignal.timeout(8000), body });
     if (!res.ok) return false;
     const result = (await res.json()) as { success?: boolean; "error-codes"?: string[] };
     if (!result.success) console.warn("[turnstile] verification failed", result["error-codes"]);

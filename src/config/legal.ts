@@ -1,3 +1,4 @@
+import { homeService } from "@/config/home-service";
 import { site, fullAddress, type Lang } from "@/config/site";
 
 /**
@@ -5,7 +6,7 @@ import { site, fullAddress, type Lang } from "@/config/site";
  *
  * Written to follow UU No. 27 Tahun 2022 (Pelindungan Data Pribadi) and the way the
  * WhatsApp assistant and request form actually handle data. Business decisions that are
- * not settled yet (inspection fee, retention period, unclaimed devices, product warranty,
+ * not settled yet (retention period, unclaimed devices, product warranty,
  * returns) use neutral wording that stays true until the owner fills in the exact policy.
  * Update `effectiveDate` whenever the text changes.
  */
@@ -25,7 +26,8 @@ export type LegalDoc = {
   sections: LegalSection[];
 };
 
-export const effectiveDate = { id: "21 November 2026", en: "21 November 2026" } as const;
+export const effectiveDate = { id: "20 Desember 2026", en: "20 December 2026" } as const;
+export const termsUpdated = { id: "22 Desember 2026", en: "22 December 2026" } as const;
 
 const contactLine = {
   id: `email ${site.contact.email} atau WhatsApp ${site.contact.phoneDisplay}`,
@@ -48,11 +50,11 @@ const privacy: Record<Lang, LegalDoc> = {
       },
       {
         title: "Data yang kami kumpulkan",
-        paragraphs: ["Saat Anda mengisi formulir di website atau menghubungi kami lewat WhatsApp, termasuk lewat asisten otomatis (bot) kami, kami dapat menerima dan menyimpan:"],
+        paragraphs: ["Formulir servis menyusun draf di perangkat Anda. Saat Anda membuka WhatsApp, teks draf diteruskan ke WhatsApp. Tim Mars menerima pesan setelah Anda menekan Kirim. Data yang dapat kami terima dan simpan meliputi:"],
         items: [
           "Identitas kontak: nama, nomor WhatsApp, nama profil WhatsApp, dan email jika Anda memberikannya.",
           "Data permintaan servis: jenis, merk dan model perangkat, keluhan, riwayat kerusakan, serta foto, video, atau dokumen yang Anda kirim.",
-          "Data pengambilan dan pengiriman: alamat atau lokasi yang Anda bagikan, dan jadwal yang Anda pilih.",
+          "Data kunjungan teknisi dan pengiriman barang berupa alamat dan jadwal yang Anda bagikan.",
           "Data pesanan dan pembayaran: produk yang dipesan, nominal tagihan, status pembayaran, dan foto bukti transfer. Kami tidak meminta dan tidak menyimpan PIN, kata sandi, kode OTP, atau nomor kartu Anda.",
           "Data layanan korporat: nama instansi, nama dan jabatan penanggung jawab, serta daftar perangkat.",
           "Isi percakapan yang diperlukan untuk melayani Anda, termasuk pesan yang diteruskan ke admin kami.",
@@ -63,7 +65,7 @@ const privacy: Record<Lang, LegalDoc> = {
         items: [
           "Membuat dan memproses permintaan servis, klaim garansi, pesanan, dan permintaan penawaran.",
           "Menghubungi Anda soal jadwal, estimasi biaya, status pengerjaan, tagihan, dan konfirmasi pembayaran.",
-          "Mengatur penjemputan, kunjungan teknisi, atau pengiriman barang.",
+          "Mengatur kunjungan teknisi atau pengiriman barang.",
           "Memeriksa klaim garansi berdasarkan riwayat servis.",
           "Memenuhi kewajiban hukum, misalnya pencatatan transaksi.",
         ],
@@ -81,8 +83,9 @@ const privacy: Record<Lang, LegalDoc> = {
         items: [
           "Meta Platforms (WhatsApp Business Platform), untuk mengirim dan menerima pesan WhatsApp.",
           "Penyedia layanan otomasi dan penyimpanan data, untuk menjalankan asisten otomatis dan mencatat tiket.",
-          "Cloudflare, untuk menjalankan website dan melindungi formulir dari spam.",
-          "Penyedia layanan email, untuk meneruskan isi formulir website kepada kami.",
+          "Cloudflare, untuk menjalankan website.",
+          "Instagram (Meta) menerima informasi koneksi seperti alamat IP ketika Anda membuka pratinjau profil atau postingan. Instagram dapat meminta Anda masuk.",
+          "Penyedia email, bila Anda menghubungi kami langsung melalui email.",
           "Jasa kurir atau ekspedisi, hanya nama, nomor telepon, dan alamat, jika Anda meminta pengiriman.",
         ],
       },
@@ -139,11 +142,11 @@ const privacy: Record<Lang, LegalDoc> = {
       },
       {
         title: "Data we collect",
-        paragraphs: ["When you fill in a form on our website or contact us on WhatsApp, including through our automated assistant (bot), we may receive and store:"],
+        paragraphs: ["The repair form prepares a draft on your device. Opening WhatsApp passes the draft to WhatsApp. Mars receives it when you press Send. We may receive and store:"],
         items: [
           "Contact details: name, WhatsApp number, WhatsApp profile name, and email if you provide it.",
           "Service request details: device type, brand and model, the problem, damage history, and any photos, videos or documents you send.",
-          "Pickup and delivery details: the address or location you share and the schedule you choose.",
+          "Technician visit and delivery details include the address and schedule you share.",
           "Order and payment details: the product ordered, the invoice amount, payment status and a photo of your transfer receipt. We never ask for or store your PIN, password, OTP code or card number.",
           "Corporate service details: organisation name, the contact person's name and role, and the list of devices.",
           "Conversation content needed to serve you, including messages forwarded to our admin.",
@@ -154,7 +157,7 @@ const privacy: Record<Lang, LegalDoc> = {
         items: [
           "To create and process service requests, warranty claims, orders and quotation requests.",
           "To contact you about schedules, cost estimates, repair status, invoices and payment confirmation.",
-          "To arrange pickups, technician visits or deliveries.",
+          "To arrange technician visits or deliveries.",
           "To check warranty claims against your service history.",
           "To meet legal obligations, such as keeping transaction records.",
         ],
@@ -172,8 +175,9 @@ const privacy: Record<Lang, LegalDoc> = {
         items: [
           "Meta Platforms (WhatsApp Business Platform), to send and receive WhatsApp messages.",
           "Automation and data storage providers, to run the automated assistant and record tickets.",
-          "Cloudflare, to run the website and protect forms from spam.",
-          "An email provider, to forward website form submissions to us.",
+          "Cloudflare, to run the website.",
+          "Instagram (Meta) receives connection details such as your IP address when you open a profile or post preview. Instagram may ask you to sign in.",
+          "An email provider if you contact us directly by email.",
           "Couriers, only your name, phone number and address, if you ask for delivery.",
         ],
       },
@@ -223,7 +227,7 @@ const terms: Record<Lang, LegalDoc> = {
     description: `Syarat penggunaan layanan servis, pembelian, pembayaran, dan WhatsApp resmi ${site.legalName}.`,
     heading: "Syarat Layanan",
     lead: "Ketentuan yang berlaku untuk semua layanan kami, baik di workshop, lewat website, maupun lewat WhatsApp resmi dan asisten otomatisnya.",
-    effectiveLabel: "Berlaku sejak",
+    effectiveLabel: "Terakhir diperbarui",
     sections: [
       {
         title: "Asisten otomatis WhatsApp",
@@ -237,10 +241,12 @@ const terms: Record<Lang, LegalDoc> = {
         title: "Layanan servis",
         items: [
           "Setiap perangkat kami periksa terlebih dahulu. Kerusakan, pilihan perbaikan, dan estimasi biaya kami jelaskan sebelum pengerjaan.",
-          "Perbaikan baru dikerjakan setelah Anda menyetujui biayanya. Biaya pengecekan, jika ada, kami informasikan sebelum perangkat diperiksa.",
+          "Perbaikan baru dikerjakan setelah Anda menyetujui biayanya. Untuk Home Service, kami menjelaskan ketentuan biaya pengecekan sebelum pemeriksaan.",
           "Estimasi harga yang kami sampaikan lewat WhatsApp bersifat awal. Biaya final ditentukan setelah pengecekan.",
           "Anda bertanggung jawab mencadangkan data penting sebelum menyerahkan perangkat. Kami menjaga perangkat dengan hati-hati, tetapi tidak bertanggung jawab atas kehilangan data yang tidak dicadangkan.",
-          "Layanan jemput tersedia untuk Depok dan sekitarnya, dan kunjungan teknisi khusus area Depok. Biayanya dikonfirmasi admin sebelum jadwal ditetapkan.",
+          "Untuk Home Service di Depok, konfirmasikan lokasi dan jadwal dengan admin melalui WhatsApp.",
+          homeService.id.workshop,
+          homeService.id.cancellation,
           "Untuk perangkat yang dikirim lewat ekspedisi, risiko kerusakan selama pengiriman menuju workshop menjadi tanggung jawab pengirim dan pihak ekspedisi.",
           "Kami akan menghubungi Anda saat perangkat selesai. Ketentuan untuk perangkat yang lama tidak diambil kami sampaikan saat serah terima.",
         ],
@@ -292,7 +298,7 @@ const terms: Record<Lang, LegalDoc> = {
     description: `Terms for ${site.legalName}'s repair services, purchases, payments and official WhatsApp.`,
     heading: "Terms of Service",
     lead: "The terms that apply to all our services, whether at the workshop, through the website, or through our official WhatsApp and its automated assistant.",
-    effectiveLabel: "Effective from",
+    effectiveLabel: "Last updated",
     sections: [
       {
         title: "WhatsApp automated assistant",
@@ -306,10 +312,12 @@ const terms: Record<Lang, LegalDoc> = {
         title: "Repair services",
         items: [
           "Every device is inspected first. We explain the fault, the repair options and the cost estimate before any work starts.",
-          "Repairs only start after you approve the cost. Any inspection fee is communicated before the device is checked.",
+          "Repairs only start after you approve the cost. For Home Service, we explain the inspection fee policy before checking your device.",
           "Price estimates we share on WhatsApp are preliminary. The final cost is set after inspection.",
           "You are responsible for backing up important data before handing over a device. We handle devices with care but are not liable for loss of data that was not backed up.",
-          "Pickup is available in Depok and the surrounding area, and technician visits are for the Depok area only. The fee is confirmed by our admin before the schedule is set.",
+          "For Home Service in Depok, confirm your location and schedule with our team via WhatsApp.",
+          homeService.en.workshop,
+          homeService.en.cancellation,
           "For devices sent by courier, the risk of damage in transit to the workshop rests with the sender and the courier.",
           "We will contact you when the device is ready. Terms for devices left uncollected for a long time are explained at handover.",
         ],

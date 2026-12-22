@@ -30,7 +30,7 @@ const aspect = { portrait: "aspect-[4/5]", landscape: "aspect-[4/3]", square: "a
       height={height}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
-      class={`${aspect} w-full rounded-md object-cover`}
+      class={`${aspect} w-full rounded-xl object-cover`}
     />
   ) : (
     <div
@@ -42,7 +42,7 @@ const aspect = { portrait: "aspect-[4/5]", landscape: "aspect-[4/3]", square: "a
       role="img"
       aria-label={`${alt}. ${label}`}
     >
-      <Icon name="doc" class:list={["size-8", tone === "dark" ? "text-white/40" : "text-[#9aa1b8]"]} />
+      <Icon name="camera" class:list={["size-8", tone === "dark" ? "text-white/40" : "text-[#9aa1b8]"]} />
       <span class="font-mono text-[0.72rem] uppercase tracking-[0.14em]">{label}</span>
       {spec && <span class="max-w-[16rem] px-6 text-center text-[0.85rem] leading-relaxed">{spec}</span>}
     </div>

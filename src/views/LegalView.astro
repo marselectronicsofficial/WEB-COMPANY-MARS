@@ -6,7 +6,7 @@ import { href } from "@/i18n/routes";
 import { graph, breadcrumbSchema } from "@/lib/schema";
 import { kicker } from "@/i18n/kickers";
 import PageHero from "@/components/PageHero.astro";
-import { legalDocs, effectiveDate, type LegalKind } from "@/config/legal";
+import { legalDocs, effectiveDate, termsUpdated, type LegalKind } from "@/config/legal";
 
 interface Props {
   lang: Lang;
@@ -28,14 +28,14 @@ const slug = (i: number) => `bagian-${i + 1}`;
 ---
 
 <BaseLayout lang={lang} page={page} title={`${doc.title} | ${site.brand}`} description={doc.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} eyebrow={kicker(page, lang)} color="blue" title={doc.heading} lead={doc.lead} crumb={doc.title} />
+  <PageHero variant="reading" icon="doc" lang={lang} eyebrow={kicker(page, lang)} color="blue" title={doc.heading} lead={doc.lead} crumb={doc.title} />
 
   <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site grid gap-12 lg:grid-cols-[16rem_1fr] lg:gap-20">
       <aside class="lg:sticky lg:top-28 lg:self-start">
         <p class="font-mono text-[0.78rem] text-muted">{doc.effectiveLabel}</p>
-        <p class="mt-1 font-heading text-[1.1rem] font-bold text-navy">{effectiveDate[lang]}</p>
-        <nav aria-label={doc.title} class="mt-8 hidden lg:block">
+        <p class="mt-1 font-heading text-[1.1rem] font-bold text-navy">{kind === "terms" ? termsUpdated[lang] : effectiveDate[lang]}</p>
+        <nav aria-label={doc.title} class="section-nav mt-8 hidden lg:block">
           <ol class="space-y-2.5 border-l border-navy/15 pl-4 text-[0.92rem]" role="list">
             {
               doc.sections.map((s, i) => (

@@ -1,3 +1,4 @@
+import {site} from "@/config/site";
 import type { Lang } from "@/config/site";
 
 /**
@@ -7,9 +8,9 @@ import type { Lang } from "@/config/site";
  */
 const id = {
   meta: {
-    title: "Servis Elektronik Depok: TV, Laptop, HP & AC | Mars Electronics",
+    title: "Jasa Service Elektronik di Depok | Mars Electronics",
     description:
-      "Bengkel servis elektronik milik CV Mars Electronics di Cilodong, Depok. Laptop, HP, TV, alat rumah tangga dan AC diperiksa dulu, harga disepakati, baru dikerjakan. Bergaransi.",
+      "Jasa service elektronik di Cilodong, Depok untuk laptop, HP, TV, AC, dan peralatan rumah tangga. Bawa ke workshop Mars atau jadwalkan Home Service.",
   },
   hero: {
     kicker: "Bengkel elektronik di Cilodong, Depok, sejak 2011",
@@ -18,7 +19,7 @@ const id = {
       "Kami memperbaiki laptop, HP, TV, alat rumah tangga, dan AC. Perangkat dicek dulu, biayanya kami jelaskan, lalu dikerjakan setelah Anda setuju.",
     primary: "Chat WhatsApp",
     secondary: "Isi formulir servis",
-    note: "Buka setiap hari, 09.00 sampai 17.00 WIB. Bisa datang langsung, antar jemput, atau panggil teknisi untuk area Depok.",
+    note: `Buka setiap hari, ${site.hours.open.replace(":",".")} sampai ${site.hours.close.replace(":",".")} WIB. Bisa datang langsung atau panggil teknisi untuk area Depok.`,
     quote: "HP Black Shark 2 saya 1 tahun lebih mati total, sekarang sudah hidup lagi.",
     quoteBy: "Adhe S., ulasan Google",
     photoAlt: "Teknisi Mars Electronics memperbaiki papan sirkuit di workshop Cilodong",
@@ -66,7 +67,7 @@ const id = {
     marker: "Cara kerja",
     title: "Cara servis di Mars Electronics.",
     steps: [
-      { title: "Hubungi kami", text: "Chat lewat WhatsApp. Perangkat bisa dibawa ke workshop, dijemput, atau teknisi datang (area Depok)." },
+      { title: "Hubungi kami", text: "Chat lewat WhatsApp. Perangkat bisa dibawa ke workshop atau teknisi datang (area Depok)." },
       { title: "Kami cek", text: "Teknisi mencari penyebab kerusakannya." },
       { title: "Anda setujui biayanya", text: "Kerusakan dan biayanya kami jelaskan. Dikerjakan hanya setelah Anda setuju." },
       { title: "Selesai, bergaransi", text: "Perangkat dites dulu sebelum diserahkan, lalu diberi garansi." },
@@ -90,7 +91,7 @@ const id = {
     body: "Kami melayani kantor, sekolah, kampus, hotel, dan fasilitas kesehatan di Depok. Setelah perangkat dicek, penawaran dibuat tertulis atas nama CV Mars Electronics.",
     points: [
       "Penawaran dan invoice atas nama CV Mars Electronics",
-      "Perangkat dijemput dari lokasi Anda",
+      "Kunjungan teknisi ke kantor Anda",
       "Cuci dan servis AC terjadwal untuk ruang kerja",
       "Pernah menangani perangkat fasilitas kesehatan di Depok",
     ],
@@ -99,8 +100,8 @@ const id = {
   },
   visit: {
     marker: "Datang ke workshop",
-    title: "Lokasi workshop kami.",
-    lead: "Jl. Tole Iskandar, Cilodong, Depok. Tidak sempat datang? Perangkat bisa dijemput, atau teknisi datang untuk area Depok.",
+    title: "Bengkel Mars Electronics di Cilodong, Depok",
+    lead: "Jl. Tole Iskandar, Cilodong, Depok. Tidak sempat datang? Teknisi bisa datang untuk area Depok.",
     faq: "Pertanyaan yang sering diajukan",
     storeAlt: "Tampak depan workshop Mars Electronics di Cilodong, Depok",
   },
@@ -109,9 +110,9 @@ const id = {
 
 const en: typeof id = {
   meta: {
-    title: "Electronics Repair in Depok: TV, Laptop, Phone & AC | Mars Electronics",
+    title: "Mars Electronics | Electronics Repair in Depok, Indonesia",
     description:
-      "The electronics repair workshop of CV Mars Electronics in Cilodong, Depok. Laptops, phones, TVs, home appliances and air conditioners are inspected first, the cost is agreed, then the work begins. Warranty included.",
+      "Official site of CV Mars Electronics in Cilodong, Depok. Find our workshop, request laptop, TV or phone repair, and arrange AC service or a technician visit.",
   },
   hero: {
     kicker: "Electronics workshop in Cilodong, Depok, since 2011",
@@ -120,7 +121,7 @@ const en: typeof id = {
       "We repair laptops, phones, TVs, home appliances and air conditioners. We check the device first, explain the cost, and start once you agree.",
     primary: "Chat on WhatsApp",
     secondary: "Fill in the service form",
-    note: "Open every day, 09:00 to 17:00 WIB. Drop by, use pickup and delivery, or book a technician visit within Depok.",
+    note: `Open every day, ${site.hours.open} to ${site.hours.close} WIB. Drop by or book a technician visit within Depok.`,
     quote: "My Black Shark 2 had been completely dead for over a year. Now it works again.",
     quoteBy: "Adhe S., Google review",
     photoAlt: "A Mars Electronics technician repairing a circuit board at the Cilodong workshop",
@@ -168,7 +169,7 @@ const en: typeof id = {
     marker: "How it works",
     title: "How a repair works.",
     steps: [
-      { title: "Contact us", text: "Message us on WhatsApp. Bring the device in, have it collected, or book a technician visit (Depok)." },
+      { title: "Contact us", text: "Message us on WhatsApp. Bring the device in or book a technician visit (Depok)." },
       { title: "We check it", text: "A technician finds the cause of the fault." },
       { title: "You approve the cost", text: "We explain the fault and the cost. Work starts only after you agree." },
       { title: "Done, with warranty", text: "The device is tested before handover and comes with a warranty." },
@@ -192,7 +193,7 @@ const en: typeof id = {
     body: "We serve offices, schools, universities, hotels and healthcare facilities in Depok. Once the devices are checked, we send a written quotation from CV Mars Electronics.",
     points: [
       "Quotations and invoices issued by CV Mars Electronics",
-      "Devices collected from your premises",
+      "Technician visits at your office",
       "Scheduled AC cleaning and servicing for workspaces",
       "Experience with equipment for a healthcare facility in Depok",
     ],
@@ -202,7 +203,7 @@ const en: typeof id = {
   visit: {
     marker: "Visit the workshop",
     title: "Our workshop.",
-    lead: "Jl. Tole Iskandar, Cilodong, Depok. Can't come in? We can collect the device, or send a technician within Depok.",
+    lead: "Jl. Tole Iskandar, Cilodong, Depok. Can't come in? We can send a technician within Depok.",
     faq: "Frequently asked questions",
     storeAlt: "Front of the Mars Electronics workshop in Cilodong, Depok",
   },

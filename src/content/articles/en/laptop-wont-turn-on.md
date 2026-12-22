@@ -49,4 +49,4 @@ Avoid opening a laptop yourself without the right tools and experience. A broken
 
 Mars Electronics repairs laptops and PCs that won't power on, have display faults, or have mainboard-level damage. We check the laptop at our workshop in Cilodong, Depok, explain the estimated cost, and start once you agree. Every repair comes with a warranty.
 
-Message us on WhatsApp at +62 851-7673-0848 for advice or a pickup.
+Message us on WhatsApp at +62 851-7673-0848 for advice or to schedule a technician visit.

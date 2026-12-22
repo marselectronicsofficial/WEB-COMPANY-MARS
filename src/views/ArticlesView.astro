@@ -30,15 +30,20 @@ const jsonLd = graph([
 ---
 
 <BaseLayout lang={lang} page="articles" title={a.title} description={a.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} eyebrow={kicker("articles", lang)} color="orange" title={a.heading} lead={a.lead} crumb={x.nav.articles} />
+  <PageHero variant="journal" icon="read" lang={lang} eyebrow={kicker("articles", lang)} color="orange" title={a.heading} lead={a.lead} crumb={x.nav.articles} />
 
   <section class="py-16 sm:py-20 lg:py-28">
     <div class="container-site">
       <h2 class="sr-only">{a.heading}</h2>
-      <ul class="grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3" role="list">
+      <div class="topic-filter" hidden>
+        <button type="button" aria-pressed="true" data-topic="">{lang==="id" ? "Semua artikel" : "All articles"}</button>
+        {Array.from(new Set(items.map(e=>e.data.category))).map(category=>
+          <button type="button" aria-pressed="false" data-topic={category}>{category}</button>)}
+      </div>
+      <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="list">
         {
           items.map((e, i) => (
-            <li class:list={[""]}>
+            <li data-category={e.data.category}>
               <ArticleCard lang={lang} article={e.data} index={i} />
             </li>
           ))

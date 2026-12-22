@@ -1,0 +1,8 @@
+---
+import { waLink, type Lang } from "@/config/site";
+import Icon from "./Icon.astro";
+interface Props { lang: Lang }
+const id = Astro.props.lang === "id";
+const message = id ? "Halo CV Mars Electronics, kami ingin meminta dokumen legalitas untuk pendaftaran vendor.\nNama instansi: \nDokumen yang diperlukan: \nEmail kantor: " : "Hello CV Mars Electronics, we need documents for vendor registration.\nOrganisation: \nDocuments required: \nWork email: ";
+---
+<a class="btn btn-wa max-w-full" href={waLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp" />{id?"Minta dokumen vendor":"Request vendor documents"}</a>

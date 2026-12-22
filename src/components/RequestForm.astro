@@ -1,83 +1,33 @@
 ---
-import { PUBLIC_TURNSTILE_SITE_KEY } from "astro:env/client";
-import { waLink, type Lang } from "@/config/site";
+import { site, waLink, type Lang } from "@/config/site";
 import { services } from "@/config/services";
 import { useT } from "@/i18n";
-import { LIMITS } from "@/lib/request";
+import { homeService } from "@/config/home-service";
+import { LIMITS, METHODS } from "@/lib/request";
 import Icon from "./Icon.astro";
-
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
-const t = useT(lang);
-const f = t.form;
-const siteKey = PUBLIC_TURNSTILE_SITE_KEY;
-const sentId = "request-sent";
-const failedId = "request-failed";
-const req = `<span class="font-normal text-muted">(${f.required})</span>`;
+interface Props { lang: Lang }
+const {lang}=Astro.props;
+const id=lang==="id";
+const f=useT(lang).form;
+const req=`<span class="font-normal text-muted">(${f.required})</span>`;
+const intro=id?"Halo Mars Electronics, saya ingin mengajukan servis.":"Hello Mars Electronics, I would like to request a repair.";
 ---
-
-<!-- Status blocks. Shown via :target for no-JS submissions, toggled by script otherwise. -->
-<div id={sentId} class="request-status mb-8 hidden rounded-md border border-green-700/40 bg-[#ecf7ee] p-6 target:block" role="status" tabindex="-1" data-status="sent">
-  <p class="flex items-center gap-2 font-heading text-[1.2rem] font-bold text-ink"><Icon name="check" class="size-5 text-green-700" />{f.successTitle}</p>
-  <p class="mt-2">{f.successBody}</p>
-  <a href={waLink(f.waSummary)} target="_blank" rel="noopener" class="btn btn-wa mt-4" data-wa-continue><Icon name="whatsapp" />{f.successWa}</a>
-</div>
-<div id={failedId} class="request-status mb-8 hidden rounded-md border border-pink/40 bg-[#fdeef4] p-6 target:block" role="alert" tabindex="-1" data-status="failed">
-  <p class="font-heading text-[1.2rem] font-bold text-ink">{f.errorTitle}</p>
-  <p class="mt-2" data-error-text>{f.errorGeneric}</p>
-  <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa mt-4" data-wa-fallback><Icon name="whatsapp" />{f.errorWa}</a>
-</div>
-
-<form
-  action="/api/request-service/"
-  method="post"
-  enctype="multipart/form-data"
-  novalidate
-  class="space-y-10"
-  data-request-form
-  data-lang={lang}
-  data-msg-sending={f.sending}
-  data-msg-generic={f.errorGeneric}
-  data-msg-turnstile={f.errors.turnstile}
-  data-wa-number={waLink("").split("?")[0]}
-  data-wa-intro={f.waSummary}
->
-  <input type="hidden" name="lang" value={lang} />
-  <input type="hidden" name="startedAt" value="" data-started-at />
-  <!-- Honeypot: humans never see or fill this field. -->
-  <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-    <label for="website">Website</label>
-    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
-  </div>
-
+<a class="btn btn-wa" data-direct-wa href={waLink(intro)} rel="noopener noreferrer" target="_blank"><Icon name="whatsapp"/>{id?"Chat langsung di WhatsApp":"Chat directly on WhatsApp"}</a>
+<form hidden data-request-form data-issue-lang={lang} data-home={homeService[lang].request} data-intro={intro} data-base={waLink("")} class="intake-form space-y-6" novalidate method="dialog">
   <fieldset>
     <legend class="font-heading text-[1.15rem] font-bold text-ink">{f.sections.you}</legend>
     <div class="mt-5 grid gap-5 sm:grid-cols-2">
       <div>
-        <label for="name" class="field-label">{f.name} <Fragment set:html={req} /></label>
-        <input id="name" name="name" type="text" class="field" required maxlength={LIMITS.name} autocomplete="name" aria-describedby="name-error" />
-        <p id="name-error" class="hint !text-pink-700 hidden" data-error="name">{f.errors.name}</p>
-      </div>
-      <div>
-        <label for="phone" class="field-label">{f.phone} <Fragment set:html={req} /></label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" class="field" required maxlength={LIMITS.phone} autocomplete="tel" aria-describedby="phone-hint phone-error" />
-        <p id="phone-hint" class="hint">{f.phoneHint}</p>
-        <p id="phone-error" class="hint !text-pink-700 hidden" data-error="phone">{f.errors.phone}</p>
-      </div>
-      <div>
-        <label for="email" class="field-label">{f.email}</label>
-        <input id="email" name="email" type="email" class="field" maxlength={LIMITS.email} autocomplete="email" aria-describedby="email-error" />
-        <p id="email-error" class="hint !text-pink-700 hidden" data-error="email">{f.errors.email}</p>
+        <label for="name" class="field-label">{id?"Nama":"Name"} <Fragment set:html={req}/></label>
+        <input id="name" name="name" type="text" required class="field" maxlength={LIMITS.name} autocomplete="name" aria-describedby="name-error"/>
+        <p class="hint !text-pink-700 hidden" id="name-error" data-error="name">{f.errors.name}</p>
       </div>
       <div>
         <label for="company" class="field-label">{f.company}</label>
-        <input id="company" name="company" type="text" class="field" maxlength={LIMITS.company} autocomplete="organization" />
+        <input id="company" name="company" type="text" class="field" maxlength={LIMITS.company} autocomplete="organization"/>
       </div>
     </div>
   </fieldset>
-
   <fieldset>
     <legend class="font-heading text-[1.15rem] font-bold text-ink">{f.sections.device}</legend>
     <div class="mt-5 grid gap-5 sm:grid-cols-2">
@@ -97,194 +47,143 @@ const req = `<span class="font-normal text-muted">(${f.required})</span>`;
       </div>
       <div class="sm:col-span-2">
         <label for="problem" class="field-label">{f.problem} <Fragment set:html={req} /></label>
-        <textarea id="problem" name="problem" class="field" required maxlength={LIMITS.problem} rows="5" aria-describedby="problem-hint problem-error"></textarea>
+        <textarea id="problem" name="problem" class="field" required maxlength="500" minlength="5" rows="3" aria-describedby="problem-hint problem-error"></textarea>
         <p id="problem-hint" class="hint">{f.problemHint}</p>
-        <p id="problem-error" class="hint !text-pink-700 hidden" data-error="problem">{f.errors.problem}</p>
-      </div>
-      <div class="sm:col-span-2">
-        <label for="attachment" class="field-label">{f.attachment}</label>
-        <input
-          id="attachment"
-          name="attachment"
-          type="file"
-          accept="image/jpeg,image/png,image/webp,application/pdf"
-          class="field !min-h-0 file:mr-4 file:rounded file:border-0 file:bg-mist file:px-3 file:py-2 file:font-medium file:text-navy"
-          aria-describedby="attachment-hint attachment-error"
-        />
-        <p id="attachment-hint" class="hint">{f.attachmentHint}</p>
-        <p id="attachment-error" class="hint !text-pink-700 hidden" data-error="attachment">{f.errors.attachment}</p>
+        <p id="problem-error" class="hint !text-pink-700 hidden" data-error="problem">{id?"Tulis keluhan minimal 5 karakter.":"Describe the issue in at least 5 characters."}</p>
       </div>
     </div>
   </fieldset>
-
   <fieldset aria-describedby="method-error">
     <legend class="font-heading text-[1.15rem] font-bold text-ink">{f.sections.method} <Fragment set:html={req} /></legend>
     <div class="mt-5 grid gap-3 sm:grid-cols-2">
       {
-        (["workshop", "pickup"] as const).map((m) => (
-          <label class="flex cursor-pointer items-center gap-3 rounded-md border border-[#c9cddb] bg-white p-4 has-[:checked]:border-blue has-[:checked]:bg-mist">
-            <input type="radio" name="method" value={m} class="size-5 accent-blue-700" required />
-            <Icon name={m === "workshop" ? "pin" : "truck"} class="size-5 text-blue-700" />
-            <span class="font-medium text-ink">{f.methods[m]}</span>
+        METHODS.map((m) => (
+          <label class:list={["flex cursor-pointer items-start gap-3 rounded-md border border-[#c9cddb] bg-white p-4 has-[:checked]:border-blue has-[:checked]:bg-mist"]}>
+            <input type="radio" name="method" value={m} class="mt-0.5 size-5 shrink-0 accent-blue-700" data-title={m==="home" ? f.methods[m]+" (Home Service)" : f.methods[m]} required />
+            <span class="min-w-0">
+              <span class="flex items-start gap-2 font-bold leading-6 text-ink">
+                <Icon name={m === "workshop" ? "pin" : "wrench"} class="mt-0.5 size-5 shrink-0 text-blue-700" />
+                {f.methods[m]}
+              </span>
+              <span class="mt-2 block text-sm leading-6 text-muted">{f.methodDetails[m]}</span>
+              {m==="home" && <span class="mt-2 block border-l-2 border-orange pl-3 text-sm font-medium leading-6 text-ink">{homeService[lang].cancellation}</span>}
+              {m!=="home" && <span class="mt-2 block text-sm font-semibold leading-5 text-blue-700">{lang==="id"?"Gratis pengecekan jika Anda membawa sendiri perangkat ke workshop.":"Free inspection when you bring the device to our workshop yourself."}</span>}
+            </span>
           </label>
         ))
       }
     </div>
+
     <p id="method-error" class="hint !text-pink-700 hidden" data-error="method">{f.errors.method}</p>
 
-    <div class="mt-5 hidden" data-pickup-field>
-      <label for="pickupAddress" class="field-label">{f.pickupAddress} <Fragment set:html={req} /></label>
-      <textarea id="pickupAddress" name="pickupAddress" class="field !min-h-24" rows="3" maxlength={LIMITS.pickupAddress} autocomplete="street-address" aria-describedby="pickup-hint pickupAddress-error"></textarea>
-      <p id="pickup-hint" class="hint">{f.pickupHint}</p>
-      <p id="pickupAddress-error" class="hint !text-pink-700 hidden" data-error="pickupAddress">{f.errors.pickupAddress}</p>
-    </div>
+
+    <p class="hint mt-4">{id?"Foto kerusakan dan alamat lengkap bisa Anda kirim langsung di chat. Jangan sertakan PIN atau kata sandi.":"Share damage photos and your address in the chat. Never include PINs or passwords."}</p>
   </fieldset>
-
-  <div class="space-y-6 border-t border-line pt-8">
-    <div>
-      <label class="flex cursor-pointer items-start gap-3">
-        <input type="checkbox" name="consent" class="mt-1 size-5 shrink-0 accent-blue-700" required aria-describedby="consent-error" />
-        <span class="text-[0.95rem] text-ink">{f.consent}</span>
-      </label>
-      <p id="consent-error" class="hint !text-pink-700 hidden" data-error="consent">{f.errors.consent}</p>
-    </div>
-
-    {
-      siteKey && (
-        <div>
-          <div class="cf-turnstile" data-sitekey={siteKey} data-language={lang} data-theme="light" data-size="flexible" />
-        </div>
-      )
-    }
-
-    <button type="submit" class="btn btn-primary w-full sm:w-auto" data-submit>
-      {f.submit}<Icon name="arrow" class="size-4" />
-    </button>
+  <div class="pt-4">
+    <button class="btn btn-primary w-full sm:w-auto" type="submit" data-submit>{id?"Tinjau pesan WhatsApp":"Review WhatsApp message"}<Icon name="arrow" class="size-4"/></button>
   </div>
 </form>
-
-{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
-
+<section data-review hidden class="wa-review" aria-labelledby="wa-heading">
+  <div class="wa-destination"><Icon name="whatsapp" class="size-6"/>Mars Electronics · {site.contact.phoneDisplay}</div>
+  <h2 id="wa-heading" tabindex="-1">{id?"Periksa pesan Anda":"Review your message"}</h2>
+  <p data-fee hidden class="mt-4 border-l-2 border-orange pl-3 text-sm">{homeService[lang].cancellation}</p>
+  <p data-free hidden class="mt-4 text-sm font-semibold text-blue-700">{homeService[lang].workshop}</p>
+  <p data-text></p>
+  <p data-instructions>{id?"Pesan belum terkirim. Buka WhatsApp dan tekan Kirim agar tim kami menerimanya.":"Your message has not been sent. Open WhatsApp and press Send so our team receives it."}</p>
+  <div class="flex flex-wrap gap-3 mt-5">
+    <a data-open-wa class="btn btn-wa" target="_blank" rel="noopener noreferrer" href={waLink(intro)}><Icon name="whatsapp"/>{id?"Buka WhatsApp":"Open WhatsApp"}<Icon name="arrow" class="size-4"/></a>
+    <button type="button" class="btn btn-outline" data-edit>{id?"Ubah data":"Edit details"}</button>
+  </div>
+  <button type="button" data-copy class="link mt-5">{id?"Salin pesan":"Copy message"}</button>
+  <span data-copy-note class="block text-sm mt-1" role="status"></span>
+</section>
 <script>
-  import { readForm, validate, normalizePhone, type FieldKey } from "@/lib/request";
-  import { services } from "@/config/services";
-
-  const form = document.querySelector<HTMLFormElement>("[data-request-form]");
-  if (form) {
-    const categories = services.map((s) => s.slug);
-
-    // Prefill from links such as ?kategori=tv&kendala=Mati%20total (Quick Check, service pages).
-    const params = new URLSearchParams(window.location.search);
-    const preCat = params.get("kategori");
-    const preIssue = params.get("kendala");
-    const catSelect = form.querySelector<HTMLSelectElement>("#category");
-    const problemBox = form.querySelector<HTMLTextAreaElement>("#problem");
-    if (preCat && catSelect && categories.includes(preCat)) catSelect.value = preCat;
-    if (preIssue && problemBox && !problemBox.value) problemBox.value = `${preIssue.slice(0, 120)}. `;
-    const started = form.querySelector<HTMLInputElement>("[data-started-at]");
-    if (started) started.value = String(Date.now());
-
-    const pickupBox = form.querySelector<HTMLElement>("[data-pickup-field]");
-    const pickupInput = form.querySelector<HTMLTextAreaElement>("#pickupAddress");
-    const syncPickup = () => {
-      const isPickup = form.querySelector<HTMLInputElement>('input[name="method"]:checked')?.value === "pickup";
-      pickupBox?.classList.toggle("hidden", !isPickup);
-      if (pickupInput) pickupInput.required = isPickup;
-    };
-    form.querySelectorAll('input[name="method"]').forEach((el) => el.addEventListener("change", syncPickup));
-    syncPickup();
-
-    const sent = document.querySelector<HTMLElement>('[data-status="sent"]');
-    const failed = document.querySelector<HTMLElement>('[data-status="failed"]');
-    const errorText = failed?.querySelector<HTMLElement>("[data-error-text]");
-    const waFallback = failed?.querySelector<HTMLAnchorElement>("[data-wa-fallback]");
-    const waContinue = sent?.querySelector<HTMLAnchorElement>("[data-wa-continue]");
-    const submit = form.querySelector<HTMLButtonElement>("[data-submit]");
-    const submitLabel = submit?.innerHTML ?? "";
-
-    const showErrors = (errors: Partial<Record<FieldKey, true>>) => {
-      form.querySelectorAll<HTMLElement>("[data-error]").forEach((el) => {
-        const key = el.dataset.error as FieldKey;
-        const has = Boolean(errors[key]);
-        el.classList.toggle("hidden", !has);
-        const input = form.querySelector<HTMLElement>(`[name="${key}"]`);
-        if (input) input.setAttribute("aria-invalid", String(has));
-      });
-      const first = Object.keys(errors)[0];
-      if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
-    };
-
-    const summaryForWa = (fd: FormData) => {
-      const d = readForm(fd);
-      const cat = services.find((s) => s.slug === d.category)?.name[d.lang] ?? "";
-      const lines = [
-        form.dataset.waIntro ?? "",
-        "",
-        `${d.name}`,
-        cat && `${cat}: ${d.brandModel}`,
-        d.problem,
-        d.method === "pickup" ? d.pickupAddress : "",
-      ].filter(Boolean);
-      return `${form.dataset.waNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
-    };
-
-    const show = (el: HTMLElement | null | undefined) => {
-      sent?.classList.add("hidden");
-      failed?.classList.add("hidden");
-      if (!el) return;
-      el.classList.remove("hidden");
-      el.scrollIntoView({ block: "start" });
-      el.focus({ preventScroll: true });
-    };
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const fd = new FormData(form);
-      const file = fd.get("attachment");
-      const attachment = file instanceof File && file.size > 0 ? { size: file.size, type: file.type } : null;
-      const errors = validate(readForm(fd), categories, attachment);
-      showErrors(errors);
-      if (Object.keys(errors).length) return;
-
-      if (form.querySelector(".cf-turnstile") && !fd.get("cf-turnstile-response")) {
-        if (errorText) errorText.textContent = form.dataset.msgTurnstile ?? "";
-        show(failed);
-        return;
-      }
-
-      fd.set("phone", normalizePhone(String(fd.get("phone") ?? "")));
-      if (submit) {
-        submit.disabled = true;
-        submit.textContent = form.dataset.msgSending ?? "…";
-      }
-
-      try {
-        const res = await fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" } });
-        const body = (await res.json().catch(() => ({}))) as { ok?: boolean; fields?: FieldKey[]; message?: string };
-        if (res.ok && body.ok) {
-          if (waContinue) waContinue.href = summaryForWa(fd);
-          form.reset();
-          (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
-          syncPickup();
-          show(sent);
-          form.classList.add("hidden");
-        } else {
-          if (body.fields?.length) showErrors(Object.fromEntries(body.fields.map((k) => [k, true])));
-          if (errorText) errorText.textContent = body.message ?? form.dataset.msgGeneric ?? "";
-          if (waFallback) waFallback.href = summaryForWa(fd);
-          show(failed);
-          (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
-        }
-      } catch {
-        if (errorText) errorText.textContent = form.dataset.msgGeneric ?? "";
-        if (waFallback) waFallback.href = summaryForWa(fd);
-        show(failed);
-      } finally {
-        if (submit) {
-          submit.disabled = false;
-          submit.innerHTML = submitLabel;
-        }
-      }
-    });
-  }
+ const form=document.querySelector<HTMLFormElement>("[data-request-form]");
+ if(form){
+   const id=form.dataset.issueLang==="id";
+   const category=form.querySelector<HTMLSelectElement>("#category")!;
+   const problem=form.querySelector<HTMLTextAreaElement>("#problem")!;
+   const review=document.querySelector<HTMLElement>("[data-review]")!;
+   const message=review.querySelector<HTMLElement>("[data-text]")!;
+   const note=review.querySelector<HTMLElement>("[data-copy-note]")!;
+   const hint=review.querySelector<HTMLElement>("[data-instructions]")!;
+   const initialHint=hint.textContent;
+   const link=review.querySelector<HTMLAnchorElement>("[data-open-wa]")!;
+   const params=new URLSearchParams(location.search);
+   const cat=params.get("kategori");
+   if(cat && Array.from(category.options).some(opt=>opt.value===cat)){
+     category.value=cat;
+     const issue=params.get("kendala")?.trim().slice(0,120);
+     if(issue && !problem.value){
+       problem.value=issue;
+       const banner=document.createElement("p");
+       banner.className="intake-note";
+       banner.textContent=id?"Kategori dan keluhan sudah diisi. Anda bisa mengubahnya sebelum mengirim.":"We filled in the category and issue. You can edit both before sending.";
+       form.prepend(banner);
+     }
+   }
+   function value(fd:FormData,key:string){return String(fd.get(key)??"").trim().replace(/\s+/g," ")}
+   const validate=(key:string,fd:FormData)=>{
+     const v=value(fd,key);
+     const ok=key==="method"?["workshop","home"].includes(v):v.length>=(key==="problem"?5:key==="category"?1:2);
+     form.querySelectorAll<HTMLElement>(`[name="${key}"]`).forEach(input=>input.setAttribute("aria-invalid",String(!ok)));
+     form.querySelector(`[data-error="${key}"]`)?.classList.toggle("hidden",ok);
+     return ok;
+   };
+   form.addEventListener("input",e=>{
+     const input=e.target as HTMLInputElement;
+     if(input.getAttribute("aria-invalid")==="true")validate(input.name,new FormData(form));
+   });
+   form.addEventListener("submit",event=>{
+     event.preventDefault();
+     const fd=new FormData(form);
+     const invalid=["name","category","brandModel","problem","method"].filter(k=>!validate(k,fd));
+     if(invalid.length){form.querySelector<HTMLElement>(`[name="${invalid[0]}"]`)?.focus();return;}
+     const get=(key:string)=>value(fd,key);
+     const lines=[form.dataset.intro,"",
+       (id?"Nama: ":"Name: ")+get("name"),
+       ...(get("company")?[(id?"Instansi: ":"Company: ")+get("company")]:[]),
+       (id?"Perangkat: ":"Device: ")+category.selectedOptions[0].textContent,
+       (id?"Merek/model: ":"Brand/model: ")+get("brandModel"),
+       (id?"Keluhan: ":"Issue: ")+get("problem"),
+       (id?"Metode: ":"Method: ")+form.querySelector<HTMLInputElement>('input[name="method"]:checked')!.dataset.title,"",
+       get("method")==="home"?form.dataset.home:(id?"Kapan saya bisa membawa perangkat ke workshop untuk diperiksa?":"When can I bring my device to the workshop for inspection?")];
+     const draft=lines.join("\n");
+     const url=form.dataset.base!+encodeURIComponent(draft);
+     message.textContent=draft;
+     review.querySelector<HTMLElement>("[data-free]")!.hidden=get("method")==="home";
+     review.querySelector<HTMLElement>("[data-fee]")!.hidden=get("method")!=="home";
+     const long=url.length>1900;
+     link.href=long?form.dataset.base!.split("?")[0]:url;
+     hint.textContent=long?(id?"Pesan panjang. Salin pesan di atas, buka WhatsApp, tempel, lalu tekan Kirim.":"Long message. Copy the text, open WhatsApp, paste it and press Send."):initialHint;
+     note.textContent="";
+     form.hidden=true;review.hidden=false;
+     review.querySelector<HTMLElement>("h2")!.focus();
+   });
+   review.querySelector("[data-edit]")!.addEventListener("click",()=>{
+     review.hidden=true;form.hidden=false;link.removeAttribute("href");message.textContent="";
+     form.querySelector<HTMLInputElement>("#name")!.focus();
+   });
+   review.querySelector("[data-copy]")!.addEventListener("click",async()=>{
+     try{await navigator.clipboard.writeText(message.textContent??"");note.textContent=id?"Pesan disalin.":"Message copied."}
+     catch{
+       const range=document.createRange();range.selectNodeContents(message);
+       const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range);
+       note.textContent=id?"Salin teks yang dipilih secara manual.":"Copy the selected text manually.";
+     }
+   });
+   document.querySelector("[data-direct-wa]")?.remove();
+   form.hidden=false;
+ }
 </script>
+<style>
+[hidden]{display:none!important}
+.wa-review{padding:clamp(18px,3vw,36px);background:white;border:1px solid #ccdaea;border-radius:18px;box-shadow:0 12px 34px -24px #08264444}
+.wa-destination{display:flex;gap:9px;align-items:center;font-weight:600;font-size:.91rem;color:#096542}
+.wa-review h2{scroll-margin-top:130px;margin:22px 0 16px;font-weight:750;font-size:clamp(1.45rem,3vw,2rem);color:#09213c;line-height:1.2}
+.wa-review [data-text]{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:1rem;color:#10304a;padding:18px;background:#f1f7fd;border-radius:12px;margin-bottom:20px;user-select:text}
+.wa-review [data-instructions]{font-size:.95rem;color:#324c66;line-height:1.55}
+.wa-review button{cursor:pointer}
+.wa-review [data-copy]{min-height:44px}
+@media(max-width:550px){.wa-review .btn{width:100%}}
+</style>

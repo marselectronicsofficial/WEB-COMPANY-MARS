@@ -41,6 +41,7 @@ const body = [
   "Disallow: /api/",
   "",
   `Sitemap: ${site.url}/sitemap.xml`,
+  `Sitemap: ${site.url}/sitemap-laptops.xml`,
   "",
 ].join("\n");
 

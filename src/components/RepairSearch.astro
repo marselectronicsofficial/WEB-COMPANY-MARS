@@ -1,0 +1,180 @@
+---
+import Icon from "./Icon.astro";
+import type { Lang } from "@/config/site";
+import { services } from "@/config/services";
+import { serviceDetails } from "@/config/service-details";
+import { href, serviceHref, articleHref } from "@/i18n/routes";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const id = lang === "id";
+const diagnose = href("diagnose",lang);
+const checkLink = (key: string) => diagnose + "?check=" + encodeURIComponent(key);
+const costGuide = {title:id?"Panduan biaya servis elektronik":"Repair cost guide",words:"murah terjangkau hemat biaya ongkos tarif estimasi affordable budget cost",url:articleHref(id?"biaya-servis-elektronik":"repair-cost-factors",lang)};
+const aliases: Record<string,string> = {
+  phone: "hp smartphone ponsel handphone phone android iphone",
+  laptop: "pc laptop komputer computer notebook",
+  tv: "televisi tv television led lcd",
+  ac: "ac air conditioner pendingin ruangan",
+  home: "appliances",
+  office: "kantor office",
+};
+const extra: Record<string,string> = {
+  "mesin-cuci-tidak-berputar": "washing machine",
+  "kurang-dingin": "tidak dingin gak dingin ga dingin panas not cooling warm",
+  "mati-total": "tidak menyala mati total matot no power dead won't turn on",
+  "tidak-mengisi": "tidak bisa dicas cas charge charging",
+  "suara-ada-gambar-tidak": "tidak ada gambar gelap black screen",
+  "air-menetes": "bocor leaking",
+  "lambat-panas": "lemot panas slow hot",
+};
+const records = services.flatMap(s => {
+  const words = [s.name.id,s.name.en,aliases[s.icon]].join(" ");
+  const symptoms = serviceDetails.find(d => d.slug === s.slug)?.symptoms ?? [];
+  return [
+    { title:s.name[lang], words:[words, ...s.searchTerms, ...s.examples.id, ...s.examples.en, s.icon === "office" ? "printer proyektor monitor" : "", s.icon === "home" ? "mesin cuci kulkas washing machine fridge tidak bisa spin berputar dingin bocor dua pintu" : ""].join(" "), url:serviceHref(s.slug,lang) },
+    ...symptoms.map(sym => ({
+      title:s.noun[lang] + " · " + sym.label[lang],
+      words:[words,sym.label.id,sym.label.en,extra[sym.key]].join(" "),
+      url:checkLink(s.slug + ":" + sym.key),
+    }))
+  ];
+});
+records.unshift(
+  {title:id?"Lokasi, rute dan jam buka Mars Electronics":"Mars Electronics directions and opening hours",words:"service servis repair tempat bengkel terdekat near me nearby lokasi alamat maps kontak jam buka whatsapp wa nomor telepon rute mars elektronik electronics depok cilodong sukamaju",url:href("contact",lang)},
+  {title:id?"Layanan Mars Electronics":"Mars Electronics repair services",words:"service servis repair layanan jasa mars elektronik electronics depok cilodong",url:href("services",lang)},
+  {title:id?"Stok laptop Mars Electronics":"Mars Electronics laptop stock",words:"stok stock harga beli jual laptop instagram mars electronics depok",url:href("laptops",lang)},
+  costGuide,
+  {title:id?"Home Service Elektronik di Depok":"Home Service in Depok",words:"jasa service home service elektronik panggilan electronics servis teknisi kunjungan rumah depok cilodong",url:href("visit",lang)},
+  {title:id?"Jasa service elektronik perusahaan di Depok":"Corporate electronics repair", words:"jasa service elektronik perusahaan servis kantor vendor institusi pengadaan corporate office maintenance penawaran depok mars electronics",url:href("corporate",lang)},
+  {title:id?"Profil dan legalitas CV Mars Electronics":"Company registration",words:"legalitas cv mars electronics ahu nib npwp profil kbli dokumen registration",url:href("about",lang)+"#registration"}
+);
+const prompt = id ? "Cari perangkat atau gejala" : "Search devices or symptoms";
+---
+<div class="repair-search" data-request={href("request",lang)} data-search data-records={JSON.stringify(records)} data-lang={lang}>
+  <form role="search" action={diagnose}>
+    <Icon name="search" />
+    <input type="search" maxlength="90" autocomplete="off" aria-label={prompt} placeholder={prompt} aria-controls="repair-results" />
+    <button type="submit">{id ? "Cari" : "Search"} <Icon name="arrow" class="size-4"/></button>
+  </form>
+  <div class="repair-examples">
+    {id ? "Contoh" : "Try"}
+    <a href={checkLink("laptop-komputer:mati-total")}>{id ? "Laptop mati total" : "Laptop won't power on"}</a>
+    <a href={checkLink("ac:kurang-dingin")}>{id ? "AC tidak dingin" : "AC not cooling"}</a>
+  </div>
+  <div id="repair-results" hidden>
+    <div role="status" aria-live="polite"></div>
+    <ul role="list"></ul>
+    <a href={diagnose}>{id ? "Lihat semua gejala" : "Browse all symptoms"} →</a>
+  </div>
+</div>
+<script>
+  const host = document.querySelector<HTMLElement>("[data-search]");
+  if (host) {
+    const id = host.dataset.lang === "id";
+    const requestUrl=host.dataset.request!;
+    const input = host.querySelector("input")!;
+    const panel = host.querySelector<HTMLElement>("#repair-results")!;
+    const status = panel.querySelector('[role="status"]')!;
+    const list = panel.querySelector("ul")!;
+    type Entry = { title:string; words:string; url:string };
+    const normalize = (text:string) => text.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").trim();
+    const records = (JSON.parse(host.dataset.records!) as Entry[]).map(r => ({
+      ...r, tokens:normalize(r.words).split(" ")
+    }));
+    function search(submit = false) {
+      const term = normalize(input.value);
+      if (!term) {
+        panel.hidden = true;
+        if (submit) input.focus();
+        return;
+      }
+      const words=term.split(" ");
+      const generic = new Set(["jasa","terbaik","service","servis","repair","mars","di","depok","cilodong","terdekat","near","me","electronics","elektronik"]);
+      const priceGuide = records.find(r=>r.url.includes("/artikel/") || r.url.includes("/articles/"))!;
+      const cost = words.some(w=>priceGuide.tokens.includes(w));
+      const specific = words.filter(w=>!generic.has(w) && !priceGuide.tokens.includes(w));
+      const intent=words.some(w=>["panggilan","kunjungan","home"].includes(w));
+      const specificDevice=specific.filter(w=>!["panggilan","kunjungan","home","rumah","teknisi"].includes(w));
+      const parts = intent && specificDevice.length ? specificDevice : specific.length && records.some(r=>specific.every(w=>r.tokens.includes(w))) ? specific : words.filter(w=>w!=="di");
+      const matches = records.filter(r => (!["/laptop/","/en/laptops/"].includes(r.url) || words.some(w=>["harga","beli","jual","stok","stock","instagram"].includes(w))) && parts.every(t =>
+        r.tokens.some(word => word === t || (t.length >= 3 && word.startsWith(t)))
+      ));
+      if(cost && !specific.length) matches.splice(0,matches.length,priceGuide);
+      else if(cost && matches.length && !matches.includes(priceGuide)) matches.splice(1,0,priceGuide);
+      if (intent) {
+        const home=records.find(r=>r.url.endsWith("/home-service/"))!;
+        if(!matches.includes(home)) matches.push(home);
+        if(!specificDevice.length) matches.splice(0,matches.length,home);
+        else if(matches.indexOf(home)>1) {
+          matches.splice(matches.indexOf(home),1);
+          matches.splice(1,0,home);
+        }
+      }
+      if (words.includes("terdekat")) {
+        const locationEntry = records[0];
+        if(matches.includes(locationEntry)) matches.splice(matches.indexOf(locationEntry),1);
+        matches.splice(specificDevice.length ? 1 : 0,0,locationEntry);
+      }
+      if (!matches.length && !specific.length && words.includes("jasa")) matches.push(records[1]);
+      if (/^(service|servis|repair) (mars|electronics|elektronik)/.test(term) && !specific.length && !words.includes("terdekat")) {
+        matches.sort((a,b)=>Number(b.url===records[1].url)-Number(a.url===records[1].url));
+      }
+      const priority = /\b(legalitas|nib|npwp|ahu|kbli|cv|registration)\b/.test(term) ? "#registration"
+        : /\b(perusahaan|korporat|pengadaan|vendor|corporate|institusi)\b/.test(term) ? (records.some(r=>r.url==="/korporat/")?"/korporat/":"/en/corporate/")
+        : /\b(minggu|sunday|hari ini|jam buka)\b/.test(term) ? records[0].url : "";
+      const first = priority && records.find(r=>r.url.endsWith(priority));
+      if(first) matches.splice(0,matches.length,first,...matches.filter(r=>r!==first));
+      if (submit && matches.length === 1) {
+        location.assign(matches[0].url);
+        return;
+      }
+      list.replaceChildren();
+      list.scrollTop = 0;
+      for (const match of matches) {
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.textContent = match.title;
+        link.href = match.url;
+        li.append(link);
+        list.append(li);
+      }
+      if(!matches.length){
+        const link=document.createElement("a");
+        link.href=requestUrl;
+        link.textContent=id?"Ceritakan kendala ke teknisi →":"Describe your issue →";
+        list.append(link);
+      }
+      panel.hidden = false;
+      status.textContent = matches.length
+        ? (id ? "Hasil pencarian" : "Search results") + " (" + matches.length + ")"
+        : (id ? "Belum ada hasil. Coba nama perangkat atau gejala lain." : "No results. Try another device or symptom.");
+      if (submit) panel.scrollIntoView({block:"nearest"});
+    }
+    input.addEventListener("input", () => search());
+    input.addEventListener("focus", () => { if (input.value) search(); });
+    host.querySelector("form")!.addEventListener("submit", e => { e.preventDefault(); search(true); });
+
+    document.addEventListener("click", e => {
+      if (e.target instanceof Node && !host.contains(e.target)) panel.hidden = true;
+    });
+    host.addEventListener("focusout", e => {
+      if(e.relatedTarget instanceof Node && !host.contains(e.relatedTarget)) panel.hidden=true;
+    });
+    host.addEventListener("keydown", e => {
+      if (!panel.hidden && e.target instanceof HTMLAnchorElement && panel.contains(e.target) &&
+          (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        e.preventDefault();
+        const links = Array.from(panel.querySelectorAll("a"));
+        const next = links.indexOf(e.target) + (e.key === "ArrowUp" ? -1 : 1);
+        (links[next] ?? input).focus();
+        return;
+      }
+      if (e.key === "Escape") { input.focus(); panel.hidden = true; }
+      if (e.key === "ArrowDown" && !panel.hidden && e.target === input) {
+        e.preventDefault();
+        panel.querySelector("a")?.focus();
+      }
+    });
+  }
+</script>

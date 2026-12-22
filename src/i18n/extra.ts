@@ -27,7 +27,7 @@ const id = {
     titleB: "sejak 2011.",
     lead:
       "Laptop, smartphone, TV, AC sampai perangkat kantor. Setiap perangkat didiagnosis dulu, estimasinya dijelaskan, dan dikerjakan setelah Anda setuju. Untuk rumah tangga, kantor, dan institusi.",
-    chips: ["Diagnosis dulu", "Bergaransi", "Antar jemput"],
+    chips: ["Diagnosis dulu", "Bergaransi", "Servis panggilan"],
     cardSince: "Beroperasi sejak",
     cardRating: "Rating Google",
     cardWarranty: "Garansi servis",
@@ -155,7 +155,7 @@ const id = {
     title: "Kepercayaan yang tumbuh dari mulut ke mulut.",
   },
 
-  support: { eyebrow: "Layanan pendukung", title: "Dari antar jemput sampai garansi, semuanya jelas." },
+  support: { eyebrow: "Layanan pendukung", title: "Pilihan servis dan garansi." },
   faqTeaser: {
     eyebrow: "Pertanyaan umum",
     title: "Yang sering ditanyakan",
@@ -268,7 +268,7 @@ const en: Extra = {
     titleB: "since 2011.",
     lead:
       "Laptops, smartphones, TVs, air conditioners and office equipment. Every device is diagnosed first, the estimate is explained, and work begins only once you approve. For households, offices and institutions.",
-    chips: ["Diagnosis first", "Warranty included", "Pickup & delivery"],
+    chips: ["Diagnosis first", "Warranty included", "Home Service"],
     cardSince: "Operating since",
     cardRating: "Google rating",
     cardWarranty: "Service warranty",
@@ -327,7 +327,7 @@ const en: Extra = {
       { title: "Individuals & Businesses", text: "From households to institutions" },
       { title: "Based in Depok", text: "Serving Depok and nearby areas, including on-site visits" },
       { title: "Warranty", text: "Every repair comes with a warranty" },
-      { title: "Registered Company", text: "Incorporated as a CV in November 2021" },
+      { title: "Registered Company", text: "Registered as a CV in November 2021" },
     ],
   },
 
@@ -396,7 +396,7 @@ const en: Extra = {
     title: "Trust built by word of mouth.",
   },
 
-  support: { eyebrow: "Support services", title: "From pickup to warranty, everything is clear." },
+  support: { eyebrow: "Support services", title: "Repair options and warranty." },
   faqTeaser: {
     eyebrow: "Common questions",
     title: "Frequently asked",

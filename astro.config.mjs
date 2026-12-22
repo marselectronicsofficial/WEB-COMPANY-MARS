@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig, envField } from "astro/config";
+import {publishPolicy} from "./scripts/security-headers.mjs";
+import { socialCards } from "./scripts/social-cards.mjs";
 import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -10,6 +12,7 @@ const CF_RUM = "https://cloudflareinsights.com";
 
 export default defineConfig({
   site: "https://marselectronics.co.id",
+  integrations: [{name:"mars-social-cards",hooks:{"astro:build:done":async()=>{await socialCards();await publishPolicy();}}}],
   trailingSlash: "always",
   output: "static",
   adapter: cloudflare({
@@ -34,6 +37,7 @@ export default defineConfig({
       }),
       MAIL_TO: envField.string({ context: "server", access: "public", default: "mars@marselectronics.co.id" }),
       // Optional: live Google rating via Places API (New). Without these the site shows the numbers in site.ts.
+      STOCK_CSV_URL: envField.string({ context:"server", access:"secret", optional:true }),
       GOOGLE_PLACES_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
       GOOGLE_PLACE_ID: envField.string({ context: "server", access: "public", optional: true }),
     },
@@ -47,7 +51,7 @@ export default defineConfig({
         "img-src 'self' data:",
         "font-src 'self'",
         `connect-src 'self' ${TURNSTILE} ${CF_RUM}`,
-        `frame-src ${TURNSTILE} https://www.google.com https://maps.google.com`,
+        `frame-src https://www.instagram.com ${TURNSTILE} https://www.google.com https://maps.google.com`,
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",

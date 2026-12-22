@@ -1,0 +1,120 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/Icon.astro";
+import {waLink,type Lang} from "@/config/site";
+import {href,serviceHref} from "@/i18n/routes";
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const id=lang==="id";
+const label=id?"Cari laptop di Depok":"Find a laptop in Depok";
+const desc=id?"Pilih kebutuhan dan anggaran Anda. Tim Mars Electronics akan mengonfirmasi pilihan laptop, spesifikasi dan harga melalui WhatsApp.":"Choose your budget and needs. Our team will confirm laptop options, specifications and prices on WhatsApp.";
+const msg=id?"Halo Mars Electronics, saya ingin rekomendasi laptop.":"Hello Mars Electronics, please recommend a laptop.";
+---
+<Layout lang={lang} page="laptops" title={label+" | Mars Electronics"} description={desc}>
+ <div data-laptop-page data-lang={lang} data-base={href("laptops",lang)} data-msg={msg} data-wa={waLink("")}>
+  <section class="lhero">
+   <div class="container-site grid items-center gap-7 md:grid-cols-2">
+    <div>
+     <p class="eyebrow eyebrow-blue">Mars Electronics · Cilodong</p>
+     <h1>{label}</h1>
+     <p class="max-w-xl leading-relaxed">{desc}</p>
+     <a class="mt-6 inline-flex items-center gap-2 font-semibold text-blue-700" href="https://www.instagram.com/stories/highlights/18156162376510265/" target="_blank" rel="noopener noreferrer"><Icon name="instagram"/>{id?"Lihat sorotan stok di Instagram":"View stock highlights on Instagram"} ↗</a>
+    </div>
+    <img src="/images/devices.webp" srcset="/images/devices-compact.webp 760w, /images/devices.webp 1280w" sizes="(max-width:767px) 95vw, 45vw" width="1280" height="427" alt="" class="w-full mix-blend-multiply"/>
+   </div>
+  </section>
+  <div class="container-site py-10 md:py-14">
+   <section hidden data-list class="mb-12">
+    <h2>{id?"Daftar laptop":"Laptop listings"}</h2>
+    <div class="grid gap-5 sm:grid-cols-3 my-5">
+     <label>{id?"Merek":"Brand"}<select class="field" data-brand><option value="">{id?"Semua merek":"All brands"}</option></select></label>
+     <label>{id?"Harga maksimal (Rp)":"Maximum price (Rp)"}<input class="field" type="number" min="0" inputmode="numeric" data-max placeholder={id?"Tanpa batas":"No limit"}/></label>
+     <label>Status<select class="field" data-state><option value="">{id?"Semua status":"All"}</option><option value="yes">{id?"Tersedia":"Available"}</option><option value="no">{id?"Terjual":"Sold"}</option></select></label>
+    </div>
+    <div class="stock-tools">
+      <p role="status" data-total></p>
+      <button type="button" data-clear>{id?"Hapus filter":"Clear filters"}</button>
+    </div><div data-grid class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+   </section>
+   <div class="grid gap-9 lg:grid-cols-[1fr_1.32fr]">
+    <section>
+     <h2>{id?"Laptop untuk apa?":"What will you use it for?"}</h2>
+     <p class="mt-4 leading-relaxed" data-note>{id?"Stok berubah sewaktu-waktu. Tanyakan pilihan yang tersedia sebelum datang ke bengkel.":"Stock changes frequently. Confirm availability before visiting."}</p>
+     <a class="inline-block mt-5 link" href={serviceHref("laptop-komputer",lang)}>{id?"Butuh servis laptop?":"Need laptop repair?"} →</a>
+    </section>
+    <section class="border border-line rounded-xl p-6" data-inquiry-box>
+     <div class="grid gap-5 sm:grid-cols-2">
+      <label>{id?"Kebutuhan utama":"Main use"}<select data-use class="field">{(id?["Kuliah dan sekolah","Kerja kantor","Desain dan video","Gaming","Penggunaan sehari-hari"]:["Education","Office work","Design and video","Gaming","Everyday use"]).map(s=><option>{s}</option>)}</select></label>
+      <label>{id?"Anggaran maksimal (Rp)":"Budget limit (Rp)"}<input type="number" min="1" max="99999999999" inputmode="numeric" data-budget class="field" placeholder={id?"Opsional":"Optional"}/></label>
+     </div>
+     <label class="block mt-5">{id?"Preferensi lain":"Other preferences"}<input data-pref class="field" maxlength="160" placeholder={id?"Misalnya ringan, layar 14 inci":"Lightweight, 14-inch screen"}/></label>
+     <details class="message-preview" hidden data-preview>
+       <summary>{id?"Lihat draf WhatsApp":"Preview WhatsApp message"}</summary>
+       <p data-draft></p>
+     </details>
+     <a href={waLink(msg)} data-inquiry class="btn btn-wa mt-6 w-full" target="_blank" rel="noopener"><Icon name="whatsapp"/>{id?"Minta rekomendasi":"Ask for recommendations"}</a>
+     <p class="mt-3 text-sm text-muted">{id?"Periksa pesan di WhatsApp sebelum mengirim.":"Review your message in WhatsApp before sending."}</p>
+    </section>
+   </div>
+  </div>
+ </div>
+</Layout>
+<style>
+.lhero{background:#edf5fc;padding:clamp(34px,5vw,80px) 0}
+h1,h2{font-weight:750;letter-spacing:-.045em;line-height:1.12;color:#071e39}
+h1{font-size:clamp(2.35rem,4vw,4rem);margin:18px 0}
+h2{font-size:clamp(1.65rem,3vw,2.3rem)}
+label{font-weight:600;color:#082644;font-size:.91rem;min-width:0}
+.field{margin-top:8px;font-weight:400;width:100%;min-width:0}
+</style>
+<script>
+ import type {inventory} from "@/lib/parse-stock";
+ const root=document.querySelector<HTMLElement>("[data-laptop-page]")!;
+ const id=root.dataset.lang==="id";
+ const field=(attr:string)=>root.querySelector<HTMLInputElement>("[data-"+attr+"]")!;
+ const inquiry=root.querySelector<HTMLAnchorElement>("[data-inquiry]")!;
+ function message(){
+   const b=field("budget");
+   const budget=b.value&&b.checkValidity()? "Rp"+Number(b.value).toLocaleString("id-ID"):"";
+   const lines=[root.dataset.msg,(id?"Kebutuhan: ":"Use: ")+field("use").value,budget&&((id?"Anggaran: ":"Budget: ")+budget),field("pref").value.trim(),id?"Boleh minta pilihan yang tersedia beserta harga dan spesifikasinya?":"Which models are available, at what prices and specifications?"];
+   const draft=lines.filter(Boolean).join("\n");
+   field("draft").textContent=b.checkValidity()?draft:(id?"Periksa kembali anggaran Anda.":"Check your budget.");
+   field("preview").hidden=false;
+   inquiry.href=root.dataset.wa+encodeURIComponent(draft);
+ }
+ root.addEventListener("input",message);message();
+ inquiry.addEventListener("click",e=>{if(!field("budget").reportValidity())e.preventDefault()});
+ async function list(){
+  const res=await fetch("/api/laptops/",{signal:AbortSignal.timeout(8000)});
+  if(!res.ok)throw Error();
+  const items:ReturnType<typeof inventory>=(await res.json()).items;
+  if(!items.length){
+    field("note").textContent=id?"Daftar stok belum tersedia. Beri tahu kami kebutuhan dan anggaran Anda untuk mendapat pilihan terbaru lewat WhatsApp.":"No stock list is available yet. Share your needs and budget to ask about current options on WhatsApp.";
+    return;
+  }
+  items.sort((a,b)=>Number(b.available)-Number(a.available));
+  const brand=root.querySelector<HTMLSelectElement>("[data-brand]")!;
+  for(const name of [...new Set(items.map(i=>i.brand))].sort())brand.add(new Option(name,name));
+  function draw(){
+   const max=field("max").value,state=field("state").value;
+   const matches=items.filter(i=>(!brand.value||brand.value===i.brand)&&(!max||i.price<=Number(max))&&(!state||i.available===(state==="yes")));
+   field("total").textContent=matches.length?matches.length+(id?" unit cocok":" matching laptops"):(id?"Tidak ada yang cocok. Coba ubah filter.":"No matches. Adjust your filters.");
+   const grid=field("grid");grid.replaceChildren();
+   for(const i of matches){
+    const card=document.createElement("a");card.href=root.dataset.base+i.sku+"/";
+    card.className="block rounded-xl border border-line p-5 hover:border-blue-700";
+    if(i.photo){const img=new Image();img.loading="lazy";img.src=i.photo;img.alt=i.brand+" "+i.model;img.className="h-44 w-full object-contain mb-4";img.onerror=()=>img.remove();card.append(img)}
+    const name=document.createElement("h3");name.className="text-xl font-bold text-navy";name.textContent=i.brand+" "+i.model;
+    const info=document.createElement("p");info.className="my-3";info.textContent=[i.cpu,i.ram+" GB RAM",i.disk].join(" · ");
+    const price=document.createElement("strong");price.className=i.available?"text-blue-700":"text-muted";
+    price.textContent=(i.available?(id?"Tersedia":"Available"):(id?"Terjual":"Sold"))+" · Rp"+i.price.toLocaleString("id-ID")+" →";
+    card.append(name,info,price);grid.append(card);
+   }
+  }
+  field("clear").addEventListener("click",()=>{
+    brand.value="";field("max").value="";field("state").value="";draw();brand.focus();
+  });
+  field("list").hidden=false;field("list").addEventListener("input",draw);draw();
+ }
+ list().catch(()=>{field("note").textContent=id?"Daftar stok belum bisa dimuat. Tanyakan pilihan terbaru melalui WhatsApp.":"The list is unavailable. Ask us on WhatsApp for current options."});
+</script>

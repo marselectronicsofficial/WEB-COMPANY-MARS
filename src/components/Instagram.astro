@@ -1,0 +1,92 @@
+---
+import {site,type Lang} from "@/config/site";
+import {href} from "@/i18n/routes";
+import Icon from "./Icon.astro";
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const id=lang==="id";
+const profile=site.social.instagram;
+const handle=new URL(profile).pathname.split("/")[1];
+const stock="https://www.instagram.com/stories/highlights/18156162376510265/";
+const posts=[
+ ["DfWEuQOmkgm","laptop","5 tanda laptop perlu diservis","5 signs your laptop needs a repair","04 Nov 2026"],
+ ["Dgq6zLlkxEp","wrench","Bagaimana alur servis di Mars?","How repairs work at Mars",id?"07 Des 2026":"07 Dec 2026"],
+ ["DfgKWNtDy12","phone","5 kebiasaan yang bisa merusak HP","5 habits that can damage your phone","08 Nov 2026"]
+] as const;
+---
+<section id="instagram" aria-labelledby="ig-title" class="border-y border-line bg-white">
+ <div class="container-site py-12 md:py-16">
+  <header class="flex flex-wrap items-center gap-4">
+   <img src="/apple-touch-icon.png" loading="lazy" width="56" height="56" alt="" class="rounded-full border border-line"/>
+   <div class="grow">
+    <h2 id="ig-title" class="text-xl font-bold text-navy sm:text-2xl">Mars Electronics</h2>
+    <a href={profile} target="_blank" rel="noopener noreferrer" class="text-sm text-blue-700 hover:underline">@{handle}</a>
+   </div>
+   <a href={profile} data-ig={profile+"embed/"} class="ig-view"><Icon name="instagram"/>{id?"Lihat profil & postingan":"View profile & posts"}</a>
+  </header>
+  <div class="stock">
+   <div>
+    <span class="flex items-center gap-2 text-sm font-semibold text-blue-700"><Icon name="instagram" class="size-4"/>{id?"Sorotan Instagram":"Instagram highlight"}</span>
+    <h3>{id?"Stok laptop":"Laptop stock"}</h3>
+    <p>{id?"Lihat pilihan laptop di Instagram. Tanyakan harga, spesifikasi, dan ketersediaan langsung ke tim Mars.":"Browse laptops on Instagram. Ask our team for current prices, specifications and availability."}</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+     <a href={href("laptops",lang)} class="btn btn-primary">{id?"Cari laptop":"Find a laptop"}<Icon name="arrow" class="size-4"/></a>
+     <a href={stock} target="_blank" rel="noopener noreferrer" class="ig-view"><Icon name="instagram"/>{id?"Sorotan stok":"Stock highlight"}</a>
+    </div>
+   </div>
+   <img src="/images/devices-compact.webp" loading="lazy" width="480" height="320" alt={id?"Ilustrasi laptop dan perangkat elektronik":"Illustration of laptops and electronics"}/>
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-2 py-5">
+   <h3 class="text-lg font-bold text-navy">{id?"Postingan pilihan":"Featured posts"}</h3>
+   <a href={profile} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-blue-700 hover:underline">{id?"Buka Instagram":"Open Instagram"} ↗</a>
+  </div>
+  <div class="grid gap-3 md:grid-cols-3">
+   {posts.map(([code,icon,indo,en,date])=>
+    <a class="post" href={profile+"p/"+code+"/"} data-ig={"https://www.instagram.com/p/"+code+"/embed/captioned/"} data-title={id?indo:en}>
+     <Icon name={icon} class="size-7 shrink-0"/>
+     <span><small>{date}</small>{id?indo:en}</span><Icon name="arrow" class="ml-auto size-4 shrink-0"/>
+    </a>)}
+  </div>
+  <dialog aria-label="Instagram" data-ig-dialog>
+   <div class="flex items-center justify-between gap-2 p-3">
+    <a target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-blue-700 underline" href={profile}>{id?"Buka di Instagram":"Open in Instagram"} ↗</a>
+    <form method="dialog"><button class="ig-view">{id?"Tutup":"Close"}</button></form>
+   </div>
+   <p class="px-4 pb-3 text-sm">{id?"Jika konten tidak muncul, buka di Instagram dan masuk ke akunmu.":"If the content is unavailable, open Instagram and sign in."}</p>
+   <iframe title="Instagram" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </dialog>
+ </div>
+</section>
+<script>
+ const modal=document.querySelector<HTMLDialogElement>('[data-ig-dialog]');
+ if(modal && typeof modal.showModal==="function"){
+   const frame=modal.querySelector('iframe')!;
+   document.querySelectorAll<HTMLAnchorElement>('a[data-ig]').forEach(link=>link.addEventListener('click',event=>{
+     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+     event.preventDefault();
+     modal.querySelector('a')!.href=link.href;
+     frame.title=link.dataset.title||"Instagram Mars Electronics";
+     frame.src=link.dataset.ig!;
+     modal.showModal();
+   }));
+   modal.addEventListener('close',()=>frame.removeAttribute('src'));
+   modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+ }
+</script>
+<style>
+ #instagram{scroll-margin-top:110px}
+ .ig-view,.post{display:flex;align-items:center;gap:10px;font-size:.91rem;font-weight:650;color:#092749;background:white;padding:11px 16px;border:1px solid #cedbe8;border-radius:8px;cursor:pointer;min-height:46px}
+ .stock{margin-top:24px;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;padding:28px 4%;background:#eff5fc;border-radius:14px}
+ .stock h3{color:#092749;font-size:clamp(2rem,4vw,3rem);font-weight:750;letter-spacing:-.045em;line-height:1.14;margin:12px 0}
+ .stock p{max-width:51ch;color:#374e68}
+ .stock img{width:100%;height:240px;object-fit:contain;mix-blend-mode:multiply}
+ .stock .btn-primary{background:#005ab5;color:white;border-radius:8px}
+ .stock .btn-primary:hover{background:#003e85}
+ .post{padding:20px 16px;gap:14px;line-height:1.35}
+ .post small{display:block;margin-bottom:5px;color:#4a6076;font-weight:450}
+ .post:hover,.ig-view:hover{background:#eff6ff;border-color:#1766ab}
+ dialog{width:min(520px,96vw);max-width:96vw;margin:auto;border:0;border-radius:12px;color:#263e58;max-height:93dvh;overflow:auto}
+ dialog::backdrop{background:#061932bf}
+ iframe{width:100%;height:min(675px,70dvh);border:0}
+ @media(max-width:760px){.stock{grid-template-columns:1fr;padding:22px 16px}.stock img{height:155px;grid-row:1;margin-bottom:12px}.stock a{width:100%;justify-content:center}.post{padding:14px}}
+</style>

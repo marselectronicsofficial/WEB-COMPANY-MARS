@@ -55,6 +55,7 @@ export function organizationSchema(lang: Lang) {
     name: site.brand,
     alternateName: ["Mars Electronics (Official)", site.legalName],
     legalName: site.legalName,
+    mainEntityOfPage: site.url + (lang === "id" ? "/tentang/" : "/en/about/"),
     description: blurb[lang],
     url: site.url,
     email: site.contact.email,
@@ -64,6 +65,7 @@ export function organizationSchema(lang: Lang) {
     address: postalAddress(),
     knowsAbout: knowsAbout[lang],
     contactPoint: [
+      { "@type":"ContactPoint", contactType:"sales", url:site.url+(lang==="id"?"/korporat/":"/en/corporate/"), email:site.contact.email, telephone:site.contact.phoneE164, areaServed:"Depok" },
       {
         "@type": "ContactPoint",
         contactType: "customer service",

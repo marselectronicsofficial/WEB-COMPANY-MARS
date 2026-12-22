@@ -1,13 +1,15 @@
 ---
-/**
- * Inner-page hero in the homepage language: breadcrumb, circuit-node marker,
- * a large navy headline and one lead paragraph. No decorative art.
- */
+import DeviceArt from "./DeviceArt.astro";
+import DeviceGuide from "./DeviceGuide.astro";
+import { site } from "@/config/site";
+import Icon, { type IconName } from "./Icon.astro";
 import type { Lang } from "@/config/site";
 import { useT } from "@/i18n";
 import { href } from "@/i18n/routes";
 
 interface Props {
+  variant?: "circuit" | "guide" | "fleet" | "profile" | "compact" | "reading" | "journal";
+  icon: IconName;
   lang: Lang;
   title: string;
   lead: string;
@@ -17,14 +19,15 @@ interface Props {
   eyebrow?: string;
   color?: "cyan" | "green" | "orange" | "pink" | "blue";
 }
-const { lang, title, lead, crumb, parent, eyebrow, color = "cyan" } = Astro.props;
+const { variant = "circuit", icon, lang, title, lead, crumb, parent, eyebrow, color = "cyan" } = Astro.props;
 const t = useT(lang);
 const node = color === "cyan" ? "" : `eyebrow-${color}`;
 ---
 
-<section class="hero-light relative overflow-hidden border-b border-line">
-  <div class="container-site relative pb-16 pt-10 sm:pb-24 sm:pt-14">
-    <nav aria-label="Breadcrumb">
+<section data-intro={variant} class="page-intro relative overflow-hidden">
+  <div class="container-site relative pb-10 pt-6 sm:pb-14 sm:pt-8">
+    <div class="intro-text">
+    <nav aria-label={lang==="id" ? "Jejak halaman" : "Breadcrumb"}>
       <ol class="flex flex-wrap items-center gap-2 text-[0.85rem] text-muted">
         <li><a class="hover:text-blue-700" href={href("home", lang)}>{t.common.breadcrumbHome}</a></li>
         {
@@ -39,9 +42,36 @@ const node = color === "cyan" ? "" : `eyebrow-${color}`;
         <li aria-current="page" class="font-medium text-navy">{crumb}</li>
       </ol>
     </nav>
-    <p class:list={["eyebrow mt-10", node]}>{eyebrow ?? crumb}</p>
-    <h1 class="mt-6 max-w-4xl text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.03em] !text-navy sm:text-[3.4rem] xl:text-[4rem]">{title}</h1>
-    <p class="mt-6 max-w-2xl text-[1.1rem] leading-relaxed text-body">{lead}</p>
+    <p class:list={["eyebrow mt-6", node]}>{eyebrow ?? crumb}</p>
+    <h1 class="mt-3 max-w-4xl text-[2.15rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-white sm:text-[3rem] xl:text-[3.5rem]">{title}</h1>
+    <p class="mt-4 max-w-2xl text-[1.1rem] leading-relaxed text-body">{lead}</p>
     <slot />
+    </div>
+    {variant === "guide" && <DeviceGuide lang={lang}/>}
+    {variant === "profile" && (
+      <a href="#history" class="year-link">
+        <span>{lang==="id"?"Bengkel kami sejak":"Our workshop since"}</span>
+        <strong>{site.since}</strong>
+        <span>{lang==="id"?"Lihat perjalanan kami":"Explore our history"}<Icon name="down" class="size-5"/></span>
+      </a>
+    )}
+    {variant === "fleet" && <img class="fleet-image" src="/images/devices.webp" width="1280" height="427" alt={lang==="id"?"Ilustrasi perangkat elektronik kantor":"Illustration of office electronics"}/>}
+    {variant === "journal" && <img class="journal-photo" src="/images/bench-laptop.webp" width="1100" height="1100" alt=""/>}
+    {variant === "circuit" && parent && <div class="hero-device"><DeviceArt device={icon}/></div>}
+    {variant === "circuit" && !parent && <div class="trace-art" aria-hidden="true">
+      <svg viewBox="0 0 360 240" fill="none" stroke="currentColor" stroke-width="1.5">
+        <defs><g id="lead-lines">
+          <path d="M0 120H112M20 83H60L77 100H112M0 33H47L91 77H113M41 187H63L91 159H113M0 214H61L88 187H125L144 168"/>
+          <circle cx="16" cy="83" r="4"/><circle cx="37" cy="187" r="4"/>
+          <path d="M159 52V34L147 22V0M179 52V0M199 52V38L215 22V7"/>
+          <circle cx="215" cy="5" r="4"/>
+        </g></defs>
+        <use href="#lead-lines"/><use href="#lead-lines" transform="rotate(180 180 120)"/>
+        <rect x="112" y="52" width="136" height="136" rx="18"/>
+        <rect x="120" y="60" width="120" height="120" rx="13" fill="#10355b"/>
+        <path class="pulse" d="M0 33H47L91 77H112M248 120H360"/>
+      </svg>
+      <Icon name={icon} class="trace-symbol" />
+    </div>}
   </div>
 </section>

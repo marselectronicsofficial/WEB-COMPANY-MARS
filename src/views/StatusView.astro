@@ -27,11 +27,11 @@ const req = `<span class="font-normal text-muted">(${t.form.required})</span>`;
 ---
 
 <BaseLayout lang={lang} page="status" title={s.title} description={s.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} eyebrow={kicker("status", lang)} color="blue" title={s.heading} lead={s.lead} crumb={x.nav.status} />
+  <PageHero variant="compact" icon="history" lang={lang} eyebrow={kicker("status", lang)} color="blue" title={lang === "id" ? "Tanyakan status servis via WhatsApp" : "Ask about your repair on WhatsApp"} lead={s.lead} crumb={x.nav.status} />
 
   <section class="relative py-16 lg:py-20">
     <div class="container-site grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-      <form
+      <form method="post"
         class="card-shadow min-w-0 rounded-3xl border border-line bg-white p-5 sm:p-10"
         data-status-form
         data-wa={waLink("").split("?")[0]}
@@ -67,7 +67,11 @@ const req = `<span class="font-normal text-muted">(${t.form.required})</span>`;
             <p id="device-error" class="hint !text-pink-700 hidden" data-err="device">{s.errDevice}</p>
           </div>
         </div>
-        <button type="submit" class="btn btn-wa mt-8 w-full sm:w-auto"><Icon name="whatsapp" />{s.submit}</button>
+        <details class="message-preview" hidden data-status-preview>
+          <summary>{lang==="id"?"Lihat draf WhatsApp":"Preview WhatsApp message"}</summary>
+          <p data-status-text></p>
+        </details>
+        <button type="submit" disabled class="btn btn-wa mt-8 w-full sm:w-auto"><Icon name="whatsapp" />{s.submit}</button>
         <noscript><a href={waLink(s.waIntro)} class="link mt-4 block">{s.submit}</a></noscript>
         <p class="mt-5 flex gap-2 text-[0.85rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{s.note}</p>
       </form>
@@ -101,9 +105,29 @@ const req = `<span class="font-normal text-muted">(${t.form.required})</span>`;
 
 <script>
   const form = document.querySelector<HTMLFormElement>("[data-status-form]");
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
+  if(form){
     const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | null)?.value.trim() ?? "";
+    const message=()=>{
+    const d = form.dataset;
+    const lines = [
+      d.intro ?? "",
+      "",
+      v("receipt") && `${d.lReceipt}: ${v("receipt").toUpperCase()}`,
+      v("owner") && `${d.lName}: ${v("owner")}`,
+      v("device") && `${d.lDevice}: ${v("device")}`,
+      v("date") && `${d.lDate}: ${v("date")}`,
+    ].filter(Boolean);
+      return lines.join("\n");
+    };
+    const preview=form.querySelector<HTMLDetailsElement>("[data-status-preview]")!;
+    const draft=form.querySelector<HTMLElement>("[data-status-text]")!;
+    preview.hidden=false;
+    const refresh=()=>{draft.textContent=message()};
+    form.addEventListener("input",refresh);
+    preview.addEventListener("toggle",refresh);
+    refresh();
+    form.addEventListener("submit",(e)=>{
+      e.preventDefault();
     const missing = (["owner", "device"] as const).filter((n) => v(n).length < 2);
     form.querySelectorAll<HTMLElement>("[data-err]").forEach((el) => {
       const bad = missing.includes(el.dataset.err as "owner" | "device");
@@ -114,15 +138,8 @@ const req = `<span class="font-normal text-muted">(${t.form.required})</span>`;
       (form.elements.namedItem(missing[0]) as HTMLElement).focus();
       return;
     }
-    const d = form.dataset;
-    const lines = [
-      d.intro ?? "",
-      "",
-      v("receipt") && `${d.lReceipt}: ${v("receipt").toUpperCase()}`,
-      `${d.lName}: ${v("owner")}`,
-      `${d.lDevice}: ${v("device")}`,
-      v("date") && `${d.lDate}: ${v("date")}`,
-    ].filter(Boolean);
-    window.open(`${d.wa}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+    window.open(`${form.dataset.wa}?text=${encodeURIComponent(message())}`, "_blank", "noopener");
   });
+  form.querySelector("button[type=submit]")?.removeAttribute("disabled");
+  }
 </script>

@@ -48,6 +48,6 @@ Kalau tercium bau terbakar, cabut listriknya dan jangan dinyalakan lagi sampai d
 
 ## Servis TV di Depok
 
-Mars Electronics memperbaiki TV LED dan LCD yang mati total, tidak ada gambar, atau bergaris di layar. TV dicek dulu di workshop kami di Cilodong, Depok, estimasi biayanya dijelaskan, lalu dikerjakan setelah Anda setuju. Setiap perbaikan bergaransi. Untuk TV berukuran besar, perangkat bisa dijemput di wilayah Depok dan sekitarnya.
+Mars Electronics memperbaiki TV LED dan LCD yang mati total, tidak ada gambar, atau bergaris di layar. TV dicek dulu di workshop kami di Cilodong, Depok, estimasi biayanya dijelaskan, lalu dikerjakan setelah Anda setuju. Setiap perbaikan bergaransi. Untuk TV berukuran besar, Anda dapat meminta kunjungan teknisi di Depok.
 
 Chat WhatsApp kami di 0851-7673-0848 dan sebutkan merek, ukuran, serta kondisi lampu standby TV Anda.

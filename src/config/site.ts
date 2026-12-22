@@ -41,7 +41,7 @@ export const site = {
 
   hours: {
     open: "09:00",
-    close: "17:00",
+    close: "16:00",
     timezone: "Asia/Jakarta",
     /** Open every day (confirmed by the client, Oct 2026). Schema.org day names. */
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as string[],
@@ -54,7 +54,7 @@ export const site = {
      * Update these by hand now and then so the static pages stay close.
      */
     rating: 4.9,
-    count: 76,
+    count: 81, // Public listing, 20 December 2026
     /** Reviews are 3 to 5 years old at the time of the 2026 relaunch. */
     periodLabel: { id: "2021 hingga 2023", en: "2021 to 2023" },
   },
@@ -90,10 +90,10 @@ export const site = {
 
   /**
    * Real photos. Drop files in public/images/ and set the paths.
-   * Until then the layout shows a branded panel, never stock or AI imagery.
+   * Workshop photographs appear in the visit section. The interactive diagram stays in the hero.
    */
   photos: {
-    // TEMPORARY: crops from the client's mockup, shown with a visible "contoh" badge.
+    // Sample images remain hidden on the homepage.
     // Replace with real photos and set `sample` to false before going live.
     hero: "/images/sample/hero-teknisi-contoh.webp" as string | null, // real: portrait 6:7, at least 1200x1400
     storefront: "/images/sample/toko-contoh.webp" as string | null, // real: landscape 16:9, at least 1600x900
@@ -119,7 +119,7 @@ export const site = {
   },
 
   social: {
-    instagram: "https://www.instagram.com/marselectonics.official/",
+    instagram: "https://www.instagram.com/marselectronics.official/",
     googleMaps: "https://maps.app.goo.gl/vZREQs9bU5Zfy6Ny6",
     linkedin: "https://www.linkedin.com/company/mars-electronics-official/",
     crunchbase: "https://www.crunchbase.com/organization/mars-electronics-a482",

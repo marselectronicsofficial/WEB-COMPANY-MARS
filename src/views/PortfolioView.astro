@@ -28,13 +28,13 @@ const jsonLd = graph([
 ---
 
 <BaseLayout lang={lang} page="portfolio" title={p.title} description={p.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} eyebrow={kicker("portfolio", lang)} color="green" title={p.heading} lead={p.lead} crumb={t.nav.portfolio} />
+  <PageHero icon="gear" lang={lang} eyebrow={kicker("portfolio", lang)} color="green" title={p.heading} lead={p.lead} crumb={t.nav.portfolio} />
 
   <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site">
       <SectionHead eyebrow={p.cases.eyebrow} title={p.cases.title} color="orange" />
       <p class="mt-4 flex max-w-3xl gap-2 text-[0.92rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{p.cases.note}</p>
-      <ul class="mt-12 border-t border-navy/15" role="list">
+      <ul class="case-list mt-10" role="list">
         {
           repairCases.map((c, i) => (
             <li class="grid gap-4 border-b border-navy/15 py-7 md:grid-cols-[3rem_14rem_1fr_1fr] md:gap-8">

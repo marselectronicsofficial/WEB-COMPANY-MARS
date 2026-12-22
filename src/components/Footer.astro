@@ -16,21 +16,23 @@ const t = useT(lang);
 const x = useX(lang);
 const year = new Date().getFullYear();
 const hours = t.common.hoursValue(site.hours.open.replace(":", "."), site.hours.close.replace(":", "."));
-const companyLinks: PageKey[] = ["about", "corporate", "portfolio", "articles", "contact"];
+const companyLinks: PageKey[] = ["laptops", "about", "corporate", "portfolio", "articles", "contact"];
 const helpLinks: PageKey[] = ["diagnose", "status", "warranty", "faq", "request"];
 const label = (k: PageKey) => (k in t.nav ? t.nav[k as keyof typeof t.nav] : x.nav[k as keyof typeof x.nav]);
 const heading = "font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-white/65";
 ---
 
-<footer class="relative overflow-hidden bg-navy-950 text-white/70">
+<footer class="site-footer relative overflow-hidden bg-navy-950 text-white/70">
   <div class="grid-lines pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
   <div class="container-site relative">
     <div class="flex flex-col gap-8 border-b border-white/10 py-14 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-md">
-        <Logo href={href("home", lang)} variant="light" label={`${site.brand}, ${t.nav.home}`} class="h-16" />
-        <p class="mt-5 text-[0.95rem] leading-relaxed">{t.footer.about}</p>
+        <Logo href={href("home", lang)} variant="light" label={`${site.brand}, ${t.nav.home}`} class="h-14" />
+        <p class="mt-4 font-semibold text-white">{site.legalName}</p>
+        <p class="mt-2 text-[0.95rem] leading-relaxed">{t.footer.about}</p>
+        <a class="profile-link" href={href("about",lang)+"#registration"}>{t.about.legal.eyebrow}<Icon name="arrow" class="size-4"/></a>
       </div>
-      <ul class="flex flex-col gap-3 text-[0.98rem] sm:flex-row sm:gap-8" role="list">
+      <ul class="footer-contact flex flex-col gap-3 text-[0.98rem]" role="list">
         <li>
           <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 font-medium text-white hover:underline">
             <Icon name="whatsapp" class="size-[1.1rem] text-green" />{site.contact.phoneDisplay}
@@ -68,6 +70,7 @@ const heading = "font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em]
         <address class="mt-4 space-y-3 text-[0.93rem] not-italic">
           <p class="flex gap-2.5"><Icon name="pin" class="mt-1 size-4 shrink-0 text-cyan" />{fullAddress()}</p>
           <p class="flex gap-2.5"><Icon name="clock" class="mt-1 size-4 shrink-0 text-cyan" />{hours}</p>
+          <p><a class="font-semibold text-white hover:underline" href={href("home",lang)}>{site.domain}</a></p>
         </address>
         <div class="mt-5 flex gap-2.5" role="group" aria-label={t.footer.social}>
           <a href={site.social.instagram} target="_blank" rel="noopener" class="inline-flex size-10 items-center justify-center rounded-lg border border-white/15 hover:border-cyan hover:text-white">
@@ -80,10 +83,12 @@ const heading = "font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em]
             <Icon name="googlemaps" label="Google Maps" />
           </a>
         </div>
+        {Astro.url.pathname !== "/404.html" && <button type="button" data-share-official hidden class="mt-3 min-h-11 text-left text-sm font-semibold text-white underline underline-offset-4">{lang==="id"?"Bagikan halaman ini":"Share this page"}</button>}
+        <p data-share-status role="status" class="break-all text-sm text-white"></p>
       </div>
     </div>
 
-    <div class="flex flex-col gap-3 border-t border-white/10 py-7 text-[0.82rem] text-white/50 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-col gap-3 border-t border-white/10 py-7 text-[0.82rem] text-white/75 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
         <p>&copy; {year} {site.legalName}. {t.footer.rights}</p>
         <ul class="flex gap-4" role="list">
@@ -93,9 +98,35 @@ const heading = "font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em]
       </div>
       <div class="flex items-center gap-4">
         <span class="font-mono text-[0.7rem] uppercase tracking-[0.16em]">{site.tagline}</span>
-        <div class="brand-rule !w-12" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <a href="#main" class="back-top" aria-label={lang === "id" ? "Kembali ke atas" : "Back to top"}><Icon name="up" /></a>
       </div>
     </div>
   </div>
   <div class="h-[4.5rem] md:hidden" aria-hidden="true"></div>
 </footer>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-share-official]");
+  const result = document.querySelector<HTMLElement>("[data-share-status]");
+  const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+  if (button && result && url && !document.querySelector('meta[name="robots"][content^="noindex"]')) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      result.textContent = "";
+      try {
+        if (navigator.share) {
+          await navigator.share({title:document.title, url});
+          return;
+        }
+      } catch (error) {
+        if (error instanceof Error && error.name==="AbortError") return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        result.textContent = document.documentElement.lang.startsWith("id") ? "Tautan resmi disalin." : "Official link copied.";
+      } catch {
+        result.textContent = url;
+      }
+    });
+  }
+</script>

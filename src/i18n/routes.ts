@@ -1,6 +1,8 @@
 import type { Lang } from "@/config/site";
 
 export type PageKey =
+  | "visit"
+  | "laptops"
   | "home"
   | "about"
   | "services"
@@ -17,6 +19,8 @@ export type PageKey =
   | "terms";
 
 const paths: Record<PageKey, Record<Lang, string>> = {
+  visit: { id: "/home-service/", en: "/en/home-service/" },
+  laptops: { id: "/laptop/", en: "/en/laptops/" },
   home: { id: "/", en: "/en/" },
   about: { id: "/tentang/", en: "/en/about/" },
   services: { id: "/layanan/", en: "/en/services/" },
@@ -54,5 +58,5 @@ export function altFor(page: PageKey): AltPaths {
   return { id: paths[page].id, en: paths[page].en };
 }
 
-export const mainNav: PageKey[] = ["about", "services", "corporate", "portfolio", "articles", "contact"];
+export const mainNav: PageKey[] = ["services", "corporate", "portfolio", "about", "articles", "contact"];
 export const helpNav: PageKey[] = ["diagnose", "status", "warranty", "faq"];

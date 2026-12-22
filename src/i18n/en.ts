@@ -1,3 +1,5 @@
+import { homeService } from "@/config/home-service";
+import {site} from "@/config/site";
 import type { Dict } from "./id";
 
 export const en: Dict = {
@@ -10,6 +12,7 @@ export const en: Dict = {
   switchLangLabel: "View this site in Indonesian",
 
   nav: {
+    laptops: "Laptop stock",
     home: "Home",
     about: "About",
     services: "Services",
@@ -26,7 +29,6 @@ export const en: Dict = {
     services: "View Services",
     profile: "Company Profile",
     directions: "Get Directions",
-    pickup: "Pickup & Delivery",
     corporate: "Discuss a Partnership",
   },
 
@@ -35,7 +37,6 @@ export const en: Dict = {
     corporate:
       "Hello Mars Electronics, I am contacting you on behalf of a company/institution about electronic device repairs.\n\nOrganisation: \nDevice types and quantity: ",
     ac: "Hello Mars Electronics, I would like to ask about AC cleaning/servicing.\n\nNumber of units: \nLocation: ",
-    pickup: "Hello Mars Electronics, I would like to use your pickup and delivery service.\n\nDevice: \nPickup address: ",
     warranty: "Hello Mars Electronics, I would like to make a warranty claim.\n\nName: \nDevice: \nService date: ",
   },
 
@@ -46,7 +47,7 @@ export const en: Dict = {
     address: "Workshop address",
     email: "Email",
     whatsapp: "WhatsApp",
-    legalEntity: "Legal entity",
+    legalEntity: "Business name",
     warranty: "Service warranty",
     warrantyValue: "Included",
     location: "Location",
@@ -86,9 +87,9 @@ export const en: Dict = {
     factsheet: {
       title: "Company data",
       rows: {
-        entity: "Legal entity",
+        entity: "Business name",
         since: "Operating since",
-        registered: "Incorporated",
+        registered: "Registered",
         workshop: "Workshop",
         warranty: "Service warranty",
         hours: "Opening hours",
@@ -99,14 +100,14 @@ export const en: Dict = {
       { title: "Inspected before repair", text: "We explain the diagnosis and estimated cost first. Work starts only once you approve." },
       { title: "Warranty included", text: "Every completed repair is covered by a warranty, subject to our terms." },
       { title: "Registered company", text: "Operating since 2011 and registered as CV Mars Electronics since 2021." },
-      { title: "Pickup and delivery", text: "Bring your device to the workshop, or have it collected within Depok and nearby areas." },
+      { title: "On-site repair", text: "Book a technician visit to your home or office in Depok." },
     ],
     about: {
       eyebrow: "01 · About us",
       title: "An electronics workshop built on hands-on work.",
       body: [
         "Mars Electronics started in 2011 as an electronics repair workshop in Depok. Over the years, customers brought in devices that other shops had often given up on, and left with devices that worked again.",
-        "In 2021 the business was formally incorporated as CV Mars Electronics. 2026 marks a new chapter: we are rebuilding the service with tidier processes, clearer communication and a direction towards serving companies and institutions.",
+        "In 2021 the business was formally registered as CV Mars Electronics. 2026 marks a new chapter: we are rebuilding the service with tidier processes, clearer communication and a direction towards serving companies and institutions.",
       ],
     },
     services: {
@@ -128,8 +129,8 @@ export const en: Dict = {
       eyebrow: "04 · Companies & institutions",
       title: "An electronics repair partner for offices and institutions.",
       body:
-        "We are open to working with companies, schools, universities, hotels, healthcare facilities and organisations that need electronic equipment repaired. Quotations are based on the diagnosis, and devices can be collected from your site.",
-      points: ["Diagnosis and written quotation", "Device pickup and delivery", "Scheduled AC cleaning and servicing", "Quotations issued by the registered CV"],
+        "We are open to working with companies, schools, universities, hotels, healthcare facilities and organisations that need electronic equipment repaired. Quotations are based on the diagnosis.",
+      points: ["Diagnosis and written quotation", "Technician visits", "Scheduled AC cleaning and servicing", "Quotations issued by the registered CV"],
     },
     documentation: {
       eyebrow: "05 · Documentation",
@@ -146,11 +147,6 @@ export const en: Dict = {
       title: "Trusted by customers, on record at Google.",
       note: "Excerpts from Google Maps reviews written by customers between 2021 and 2023, before our rebuilding phase. Shown in English translation.",
       seeAll: "See all reviews on Google Maps",
-    },
-    pickup: {
-      eyebrow: "Pickup & delivery",
-      title: "Can't make it to the workshop? We can collect your device.",
-      body: "Within Depok and nearby areas, devices can be collected and returned once the repair is complete. Availability and any charges are confirmed when you contact us.",
     },
     ac: {
       eyebrow: "AC service",
@@ -170,36 +166,36 @@ export const en: Dict = {
     },
     final: {
       title: "Tell us what's wrong with your device.",
-      body: "Fill in a short form or message us on WhatsApp. We'll get back to you to arrange an inspection.",
+      body: "Prepare your message with the form or chat directly on WhatsApp.",
     },
   },
 
   timeline: [
     { year: "2011", title: "Business established", text: "Mars Electronics begins operating as an electronics repair business in Depok." },
-    { year: "2021", title: "Formally incorporated", text: "The business is registered as CV Mars Electronics." },
-    { year: "2026", title: "Rebuilding", text: "A relaunch phase: services are reorganised, the digital presence is strengthened, and partnerships with companies and institutions are opened up." },
+    { year: "2021", title: "CV registration", text: "The business is registered as CV Mars Electronics." },
+    { year: "2026", title: "Institutional services", text: "Mars Electronics expands its online services and opens partnerships with companies and institutions." },
   ],
 
   about: {
     title: "About Mars Electronics | CV Mars Electronics, Depok",
     description:
-      "Company profile of CV Mars Electronics: an electronics repair business in Cilodong, Depok, operating since 2011, incorporated in 2021. Experienced technicians and a warranty on every repair.",
+      "Company profile of CV Mars Electronics: an electronics repair business in Cilodong, Depok, operating since 2011, registered in 2021. Experienced technicians and a warranty on every repair.",
     heading: "About Mars Electronics",
-    lead: "An electronics repair business from Depok, rebuilding itself into a more professional service partner.",
+    lead: "Our workshop in Cilodong, Depok has repaired electronics since 2011. We serve individuals, offices and institutions.",
     overview: {
       eyebrow: "Overview",
       body: [
         "CV Mars Electronics is an electronics repair company based in Sukamaju, Cilodong, Depok, West Java. We repair laptops and computers, smartphones, TVs, household electronics, air conditioners and office equipment.",
-        "Every repair is carried out in our own workshop by experienced technicians, then re-tested before handover.",
+        "We explain the fault and estimate the cost before you decide. We test the device after repair and record warranty terms on your service receipt.",
       ],
     },
     story: {
       eyebrow: "Our story",
-      title: "Started as a workshop, sustained by trust.",
+      title: "From a local workshop to office repairs",
       body: [
         "Since 2011, Mars Electronics has grown largely through word of mouth. Many customers found us after being told elsewhere that their device could not be fixed. Some travelled from Bekasi, Tangerang and Bogor to give their device a second chance.",
-        "That track record is our foundation. In 2021 the business was incorporated as a CV so it could operate to a higher administrative standard.",
-        "We are now rebuilding: reorganising how we work, improving how we communicate with customers, and preparing to serve companies and institutions.",
+        "That track record is our foundation. In 2021 the business was registered as a CV so it could operate to a higher administrative standard.",
+        "We provide written quotations for offices and institutions after inspection. Arrange a technician visit via WhatsApp.",
       ],
     },
     timelineTitle: "Milestones",
@@ -257,7 +253,7 @@ export const en: Dict = {
       title: "From first contact to handover.",
       steps: [
         { title: "Get in touch", text: "Submit a service request or message us on WhatsApp describing the device and the issue." },
-        { title: "Drop off, pickup or visit", text: "Bring the device to our workshop, use pickup and delivery, or book a technician visit within Depok." },
+        { title: "Two repair options", text: "Bring your device to the workshop yourself or book a technician visit within Depok." },
         { title: "Inspection", text: "The device is inspected and diagnosed to find the source of the problem." },
         { title: "Estimate & approval", text: "We explain the fault and the estimated cost. Work starts once you approve." },
         { title: "Repair & testing", text: "The device is repaired and re-tested to confirm it works properly." },
@@ -283,7 +279,7 @@ export const en: Dict = {
     lead: "Electronic equipment repair with a clear diagnosis, written quotations and communication you can rely on.",
     intro: [
       "Mars Electronics is expanding from individual customers to companies and institutions. We are ready to discuss your organisation's electronic equipment repair and AC servicing needs.",
-      "We do not yet hold long-term maintenance contracts with companies, and we would rather be upfront about that. What we offer is technical experience dating back to 2011, a clear way of working, and a genuine commitment to building a good working relationship.",
+      "To request a quotation, tell us the type and number of devices, your location and the issues you are seeing. We will arrange an inspection and prepare a written quotation from CV Mars Electronics.",
     ],
     who: {
       eyebrow: "Who we can serve",
@@ -296,7 +292,7 @@ export const en: Dict = {
         { title: "Electronic equipment repair", text: "Laptops, computers, presentation equipment, TVs and other operational electronics." },
         { title: "Device diagnosis", text: "Inspection to identify the cause of a fault before any repair decision is made." },
         { title: "Repair consultation", text: "Technical advice on whether a device is worth repairing or should be replaced." },
-        { title: "Pickup and delivery", text: "Devices collected from your site and returned once complete." },
+        { title: "On-site support", text: "Arrange an inspection at your office in Depok." },
         { title: "Scheduled AC cleaning & servicing", text: "Regular cleaning and inspection of air conditioning in your workplace." },
       ],
       bulkBadge: "In development",
@@ -307,7 +303,7 @@ export const en: Dict = {
       eyebrow: "How a partnership works",
       steps: [
         "Discuss requirements and device types",
-        "Device drop-off or pickup",
+        "Inspection at our workshop or your office",
         "Diagnosis",
         "Written quotation or service proposal",
         "Approval",
@@ -388,24 +384,24 @@ export const en: Dict = {
   contact: {
     title: "Contact & Workshop Location | Mars Electronics, Depok",
     description:
-      "Contact Mars Electronics on WhatsApp +62 851-7673-0848 or at mars@marselectronics.co.id. Workshop in Sukamaju, Cilodong, Depok, open daily 09:00 to 17:00 WIB.",
+      `Contact Mars Electronics on WhatsApp +62 851-7673-0848 or at mars@marselectronics.co.id. Workshop in Sukamaju, Cilodong, Depok, open daily ${site.hours.open} to ${site.hours.close} WIB.`,
     heading: "Contact",
     lead: "Ask us about your device, or visit our workshop in Cilodong in person.",
     mapTitle: "Workshop location",
     requestTitle: "Prefer to fill in a form?",
-    requestBody: "Submit a service request online and we will get back to you.",
+    requestBody: "Prepare a repair request and send it via WhatsApp.",
   },
 
   request: {
     title: "Request a Repair Service | Mars Electronics",
     description:
-      "Mars Electronics service request form. Describe your device and the issue, choose workshop drop-off or pickup, and we will contact you.",
+      "Request a repair on WhatsApp. Describe your device and issue, then choose workshop service or a technician visit.",
     heading: "Request service",
-    lead: "Fill in the details below. We will contact you on WhatsApp to arrange an inspection.",
+    lead: "Complete the form and review your message. Tap Send in WhatsApp so our team can reply in the same chat.",
     aside: {
       title: "What happens next",
       steps: [
-        "We contact you during opening hours.",
+        "Send your WhatsApp message. We reply in the same chat during opening hours.",
         "Your device is inspected and diagnosed.",
         "We explain the estimated cost for your approval.",
         "Repair, testing, then handover with a warranty.",
@@ -414,7 +410,7 @@ export const en: Dict = {
   },
 
   form: {
-    sections: { you: "Your details", device: "Device", method: "Service method" },
+    sections: { you: "Your details", device: "Device", method: "Choose a service method" },
     name: "Full name",
     phone: "WhatsApp number",
     phoneHint: "Example: +62 812 3456 7890",
@@ -427,9 +423,8 @@ export const en: Dict = {
     problem: "Describe the issue",
     problemHint: "Tell us the symptoms, when they started and anything you have already tried.",
     method: "Service method",
-    methods: { workshop: "Visit the workshop", pickup: "Pickup & delivery" },
-    pickupAddress: "Pickup address",
-    pickupHint: "Pickup availability and any charges will be confirmed with you on WhatsApp.",
+    methods: { home: "Repair at your location", workshop: "Bring it to our workshop" },
+    methodDetails: { home: homeService.en.description, workshop: "Visit the Mars Electronics workshop in Cilodong, Depok." },
     attachment: "Photo of the device or damage (optional)",
     attachmentHint: "JPG, PNG, WEBP or PDF, up to 5 MB.",
     consent: "I agree that Mars Electronics may use this information to follow up on my service request.",
@@ -450,7 +445,6 @@ export const en: Dict = {
       brandModel: "Please enter the device brand and model.",
       problem: "Please describe the issue (at least 10 characters).",
       method: "Please choose a service method.",
-      pickupAddress: "Please enter the pickup address.",
       attachment: "Attachments must be an image or PDF, up to 5 MB.",
       consent: "Please tick the consent box.",
       turnstile: "Security check failed. Please reload the page and try again.",

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { site, waLink, type Lang } from "@/config/site";
+import { site, type Lang } from "@/config/site";
 import { useT } from "@/i18n";
 import { href } from "@/i18n/routes";
 import { graph, breadcrumbSchema } from "@/lib/schema";
@@ -25,7 +25,7 @@ const jsonLd = graph([
 ---
 
 <BaseLayout lang={lang} page="request" title={r.title} description={r.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} eyebrow={kicker("request", lang)} color="pink" title={r.heading} lead={r.lead} crumb={t.nav.request} />
+  <PageHero variant="compact" icon="receipt" lang={lang} eyebrow={kicker("request", lang)} color="pink" title={r.heading} lead={r.lead} crumb={t.nav.request} />
 
   <section class="py-14 lg:py-20">
     <div class="container-site grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
@@ -33,7 +33,7 @@ const jsonLd = graph([
         <RequestForm lang={lang} />
       </div>
 
-      <aside class="space-y-5 lg:sticky lg:top-28 lg:self-start">
+      <aside class="request-aside space-y-5 lg:sticky lg:top-28 lg:self-start">
         <div class="border-t-[3px] border-navy pt-6">
           <h2 class="font-heading text-[1.2rem] font-bold !text-navy">{r.aside.title}</h2>
           <ol class="mt-4 space-y-3" role="list">

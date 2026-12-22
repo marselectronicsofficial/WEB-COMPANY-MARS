@@ -1,0 +1,42 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import {loadStock} from "@/lib/inventory";
+import {site,waLink,type Lang} from "@/config/site";
+import {href} from "@/i18n/routes";
+import {graph} from "@/lib/schema";
+import Icon from "@/components/Icon.astro";
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const id=lang==="id";
+const slug=Astro.params.slug!;
+let offline=false;
+const units=await loadStock().catch(()=>{offline=true;return []});
+const unit=units.find(u=>u.sku===slug);
+Astro.response.headers.set("Cache-Control","no-store");
+if(!unit)Astro.response.status=offline?503:404;
+const name=unit?unit.brand+" "+unit.model:offline?(id?"Stok belum bisa dimuat":"Stock temporarily unavailable"):(id?"Unit tidak tersedia":"Unit unavailable");
+const alt={id:href("laptops","id")+slug+"/",en:href("laptops","en")+slug+"/"};
+const url=site.url+alt[lang];
+const spec=unit?[unit.cpu,unit.ram+" GB RAM",unit.disk,unit.condition==="baru"?(id?"Baru":"New"):(id?"Bekas":"Used")].join(" · "):name;
+const price=unit?"Rp"+unit.price.toLocaleString("id-ID"):"";
+const status=unit?.available?(id?"Tersedia":"Available"):(id?"Terjual":"Sold");
+const schema=unit?graph([{"@type":"Product",name,sku:slug,brand:{"@type":"Brand",name:unit.brand},description:spec,image:unit.photo?site.url+unit.photo:undefined,offers:{"@type":"Offer",url,price:unit.price,priceCurrency:"IDR",availability:"https://schema.org/"+(unit.available?"InStock":"SoldOut"),itemCondition:"https://schema.org/"+(unit.condition==="baru"?"NewCondition":"UsedCondition"),seller:{"@id":site.url+"/#organization"}}}]):undefined;
+const ask=unit?.available?(id?"Saya ingin memesan":"I would like to order"):(id?"Ada alternatif untuk":"Do you have alternatives to");
+---
+<Layout lang={lang} page="laptops" alt={alt} noindex={!unit || !unit.available} title={name+" | "+slug+" | Mars Electronics"} description={spec} jsonLd={schema}>
+ <section data-laptop-page class="container-site py-14">
+  <a class="link" href={href("laptops",lang)}>← {id?"Daftar laptop":"All laptops"}</a>
+  <div class:list={["mt-10 grid gap-8",unit?.photo?"md:grid-cols-2":"max-w-2xl"]}>
+   {unit?.photo&&<img class="max-h-96 w-full object-contain" src={unit.photo} alt={name}/>}
+   <div>
+    <h1 class="text-4xl font-bold text-navy">{name}</h1>
+    {unit?<div class="space-y-5 mt-6">
+     <p>{spec}</p><p class="text-xl font-semibold text-blue-700">{status} · {price}</p>
+     <p>{id?"Periksa harga dan ketersediaan dengan tim Mars sebelum datang.":"Confirm pricing and stock with Mars before visiting."}</p>
+     <a class="btn btn-wa" href={waLink(ask+" "+name+" ("+unit.sku+"). "+url)} target="_blank" rel="noopener"><Icon name="whatsapp"/>{unit.available?(id?"Pesan via WhatsApp":"Order via WhatsApp"):(id?"Tanya unit serupa":"Ask about similar models")}</a>
+     {unit.ig&&<p><a class="link" target="_blank" rel="noopener noreferrer" href={unit.ig}>{id?"Lihat di Instagram":"View on Instagram"} ↗</a></p>}
+    </div>:<p class="mt-4">{id?"Kembali ke daftar laptop untuk menanyakan pilihan terbaru.":"Return to the list for current options."}</p>}
+   </div>
+  </div>
+ </section>
+</Layout>

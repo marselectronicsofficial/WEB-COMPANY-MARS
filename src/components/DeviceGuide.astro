@@ -1,0 +1,24 @@
+---
+import type { Lang } from "@/config/site";
+import { href } from "@/i18n/routes";
+import Icon from "./Icon.astro";
+interface Props { lang: Lang }
+const {lang} = Astro.props;
+const id = lang === "id";
+const parts = [
+  {part:id?"Kipas":"Fan", issue:id?"Laptop cepat panas":"Laptop overheats", key:"lambat-panas"},
+  {part:id?"Baterai":"Battery", issue:id?"Tidak bisa mengisi daya":"Not charging", key:"tidak-mengisi"},
+  {part:id?"Papan utama":"Mainboard", issue:id?"Laptop mati total":"No power", key:"mati-total"},
+];
+---
+<figure class="device-guide">
+  <div class="part-photo">
+    <img src="/images/bench-laptop.webp" alt={id?"Ilustrasi bagian dalam laptop":"Illustration of the inside of a laptop"} width="1100" height="1100"/>
+    {parts.map((item,i)=>
+      <a class="pinpoint" href={href("diagnose",lang)+"?check=laptop-komputer%3A"+item.key}
+         >
+         <span>{i+1}</span><b>{item.part}</b><em class="sr-only"> {item.issue}</em>
+      </a>)}
+  </div>
+  <figcaption><Icon name="scan" class="size-5"/>{id?"Pilih angka untuk melihat gejala pada laptop.":"Select a number to explore laptop symptoms."}</figcaption>
+</figure>

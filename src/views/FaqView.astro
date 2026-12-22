@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { site, waLink, type Lang } from "@/config/site";
+import { site, type Lang } from "@/config/site";
 import { faq, type FaqItem } from "@/config/faq";
 import { useT } from "@/i18n";
 import { useX } from "@/i18n/extra";
@@ -10,7 +10,6 @@ import PageHero from "@/components/PageHero.astro";
 import { kicker } from "@/i18n/kickers";
 import FaqList from "@/components/FaqList.astro";
 import CtaBand from "@/components/CtaBand.astro";
-import Icon from "@/components/Icon.astro";
 
 interface Props {
   lang: Lang;
@@ -33,11 +32,11 @@ const jsonLd = graph([
 ---
 
 <BaseLayout lang={lang} page="faq" title={f.title} description={f.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} eyebrow={kicker("faq", lang)} color="blue" title={f.heading} lead={f.lead} crumb={x.nav.faq} />
+  <PageHero variant="compact" icon="help" lang={lang} eyebrow={kicker("faq", lang)} color="blue" title={f.heading} lead={f.lead} crumb={x.nav.faq} />
 
   <section class="py-16 sm:py-20 lg:py-28">
     <div class="container-site grid gap-12 lg:grid-cols-[15rem_1fr] lg:gap-16">
-      <nav aria-label={x.nav.faq} class="lg:sticky lg:top-28 lg:self-start">
+      <nav aria-label={x.nav.faq} class="section-nav lg:sticky lg:top-28 lg:self-start">
         <ul class="flex flex-wrap gap-2 lg:flex-col lg:gap-1" role="list">
           {
             groups.map((g) => (

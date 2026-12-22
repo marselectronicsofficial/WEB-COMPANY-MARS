@@ -14,7 +14,7 @@ faq:
   - q: "Kenapa mesin cuci tidak mau memeras padahal mencuci normal?"
     a: "Penyebab umumnya pintu atau tutup yang tidak terkunci sempurna, cucian yang menumpuk di satu sisi, air yang tidak terbuang, atau sabuk penggerak yang aus."
   - q: "Apakah mesin cuci yang tidak berputar bisa diservis di rumah?"
-    a: "Untuk mesin cuci yang berat, teknisi bisa datang atau mesin dijemput, tergantung jenis kerusakannya. Tanyakan dulu lewat WhatsApp dengan menyebut merek dan gejalanya."
+    a: "Untuk mesin cuci yang berat, teknisi bisa datang ke lokasi Anda di Depok. Tanyakan dulu lewat WhatsApp dengan menyebut merek dan gejalanya."
 ---
 
 **Mesin cuci yang menyala tapi tidak berputar paling sering disebabkan oleh tutup atau pintu yang tidak terkunci, cucian yang terlalu banyak atau tidak seimbang, saluran buang yang tersumbat, atau sabuk penggerak yang aus.** Penyebab yang lebih serius adalah kapasitor motor yang lemah, motor yang rusak, atau papan kontrol yang bermasalah. Cek hal yang sederhana dulu, dan hentikan pemakaian kalau terdengar dengung keras atau tercium bau terbakar.
@@ -44,6 +44,6 @@ faq:
 
 ## Servis elektronik rumah tangga di Depok
 
-Mars Electronics memperbaiki mesin cuci dan peralatan elektronik rumah tangga lain saat mengalami gangguan. Kerusakan dicek dulu, estimasi biayanya dijelaskan, lalu dikerjakan setelah Anda setuju. Setiap perbaikan bergaransi. Untuk perangkat besar, kami bisa menjemput atau teknisi datang untuk area Depok.
+Mars Electronics memperbaiki mesin cuci dan peralatan elektronik rumah tangga lain saat mengalami gangguan. Kerusakan dicek dulu, estimasi biayanya dijelaskan, lalu dikerjakan setelah Anda setuju. Setiap perbaikan bergaransi. Untuk perangkat besar, teknisi bisa datang untuk area Depok.
 
 Chat WhatsApp kami di 0851-7673-0848 dengan menyebut merek, tipe mesin cuci, dan gejalanya.

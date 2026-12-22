@@ -1,3 +1,5 @@
+> **V23** · [Panduan rilis](RILIS-V23.md). Pengajuan servis, katalog, dan cek status menggunakan WhatsApp. Petunjuk formulir email berikut hanya berlaku untuk versi lama. Gunakan Node 24.
+
 # Mars Electronics: official website
 
 Company website for **CV MARS ELECTRONICS**, an electronics repair business in Cilodong, Depok.

@@ -2,7 +2,8 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site, waLink, type Lang } from "@/config/site";
 import { useT } from "@/i18n";
-import { href } from "@/i18n/routes";
+import VendorLink from "@/components/VendorLink.astro";
+import { href, serviceHref } from "@/i18n/routes";
 import { graph, organizationSchema, breadcrumbSchema } from "@/lib/schema";
 import PageHero from "@/components/PageHero.astro";
 import { kicker } from "@/i18n/kickers";
@@ -18,16 +19,17 @@ const t = useT(lang);
 const c = t.corporate;
 const jsonLd = graph([
   organizationSchema(lang),
+  { "@type":"Service", "@id":site.url+href("corporate",lang)+"#service", name:c.heading, description:c.description, url:site.url+href("corporate",lang), provider:{"@id":organizationSchema(lang)["@id"]}, areaServed:"Depok" },
   breadcrumbSchema([
     { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
     { name: t.nav.corporate, url: new URL(href("corporate", lang), site.url).href },
   ]),
 ]);
-const availIcons = ["wrench", "search", "doc", "truck", "ac"] as const;
+const availIcons = ["wrench", "search", "doc", "pin", "ac"] as const;
 ---
 
 <BaseLayout lang={lang} page="corporate" title={c.title} description={c.description} jsonLd={jsonLd}>
-  <PageHero lang={lang} eyebrow={kicker("corporate", lang)} color="blue" title={c.heading} lead={c.lead} crumb={t.nav.corporate}>
+  <PageHero variant="fleet" icon="office" lang={lang} eyebrow={kicker("corporate", lang)} color="blue" title={c.heading} lead={c.lead} crumb={t.nav.corporate}>
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
       <a href={waLink(t.wa.corporate)} target="_blank" rel="noopener" class="btn btn-wa !min-h-[3.4rem] !px-7 text-[1.02rem]"><Icon name="whatsapp" />{t.cta.corporate}</a>
       <a href={`mailto:${site.contact.email}`} class="btn btn-soft"><Icon name="mail" />{site.contact.email}</a>
@@ -38,6 +40,7 @@ const availIcons = ["wrench", "search", "doc", "truck", "ac"] as const;
     <div class="container-site grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
       <div class="prose-site max-w-2xl text-[1.1rem] leading-relaxed text-ink">
         {c.intro.map((p) => <p>{p}</p>)}
+        <a href={href("about",lang)+"#registration"} class="profile-link link">{lang==="id"?"Lihat legalitas CV Mars Electronics":"View company registration"} <Icon name="arrow" class="size-4"/></a>
       </div>
       <div>
         <p class="eyebrow eyebrow-blue">{c.who.eyebrow}</p>
@@ -52,6 +55,18 @@ const availIcons = ["wrench", "search", "doc", "truck", "ac"] as const;
           }
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="vendor" class="container-site scroll-mt-32 pb-16">
+    <div class="border-t border-navy/15 pt-8 grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+      <div>
+        <p class="eyebrow eyebrow-blue">{site.legalName}</p>
+        <h2 class="mt-3 text-3xl font-bold text-navy">{lang==="id"?"Butuh dokumen untuk pendaftaran vendor?":"Need documents for vendor registration?"}</h2>
+        <p class="mt-4 leading-relaxed">{lang==="id" ? "CV Mars Electronics terdaftar di AHU pada "+site.legal.registered.id+". NIB terbit pada "+site.legal.nibIssued.id+". Sampaikan nama instansi, daftar dokumen yang diperlukan, dan alamat email kantor untuk koordinasi dengan admin." : "CV Mars Electronics was registered with AHU on "+site.legal.registered.en+". Its business identification number (NIB) was issued on "+site.legal.nibIssued.en+". Send your organisation’s name, document requirements and work email to our team."}</p>
+        <a class="link mt-4 inline-flex" href={serviceHref("perangkat-kantor",lang)}>{lang==="id"?"Lihat layanan perangkat kantor":"Explore office equipment repairs"}</a>
+      </div>
+      <div class="self-center"><VendorLink lang={lang}/></div>
     </div>
   </section>
 

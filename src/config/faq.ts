@@ -1,3 +1,5 @@
+import { homeService } from "@/config/home-service";
+import { site, fullAddress } from "./site";
 /** General FAQ (shown on /faq/ and partly on the homepage). */
 export interface FaqItem {
   q: { id: string; en: string };
@@ -5,37 +7,65 @@ export interface FaqItem {
   group: "umum" | "biaya" | "garansi" | "korporat";
 }
 
+export const officialContact: FaqItem = {
+  group: "umum",
+  q: { id: "Apa situs dan nomor WhatsApp resmi Mars Electronics?", en: "What are the official Mars Electronics website and WhatsApp number?" },
+  a: {
+    id: `Situs resmi ${site.legalName} adalah ${site.domain}. Untuk menanyakan biaya servis atau stok laptop, hubungi WhatsApp ${site.contact.phoneDisplay}. Akun Instagram kami @${new URL(site.social.instagram).pathname.split("/")[1]}.`,
+    en: `The official website of ${site.legalName} is ${site.domain}. For repair estimates or laptop availability, message ${site.contact.phoneE164} on WhatsApp. Our Instagram is @${new URL(site.social.instagram).pathname.split("/")[1]}.`,
+  },
+};
+export const choosingService: FaqItem = {
+  group: "umum",
+  q: {
+    id: "Bagaimana memilih jasa service terbaik di Depok untuk perangkat saya?",
+    en: "How do I choose the best repair service in Depok for my device?",
+  },
+  a: {
+    id: "Cari ulasan pelanggan dengan kerusakan yang mirip. Sebelum menyetujui perbaikan, tanyakan biaya pengecekan, estimasi total, dan bagian yang mendapat garansi. Di Mars Electronics, kami menjelaskan biaya sebelum mulai bekerja dan mencantumkan masa garansi pada tanda terima.",
+    en: "Look for reviews from customers with a similar problem. Before approving a repair, ask about inspection fees, the estimated total and what the warranty covers. At Mars Electronics, we explain the cost before starting repairs and record the warranty period on your receipt.",
+  },
+};
+
 export const faq: FaqItem[] = [
   {
     group: "umum",
-    q: { id: "Di mana lokasi workshop Mars Electronics?", en: "Where is the Mars Electronics workshop?" },
+    q: { id: "Di mana lokasi service Mars Electronics di Depok?", en: "Where is the Mars Electronics workshop?" },
     a: {
-      id: "Workshop kami ada di Sukamaju, Cilodong, Kota Depok. Alamat lengkap dan petunjuk arah bisa dilihat di halaman Kontak.",
-      en: "Our workshop is in Sukamaju, Cilodong, Depok. The full address and directions are on the Contact page.",
+      id: `Bengkel Mars Electronics berada di ${fullAddress()}. Untuk melihat jarak dari lokasi Anda, pilih Petunjuk Arah di halaman Kontak.`,
+      en: `Our workshop is at ${fullAddress()}. Use the directions link on the Contact page to check the distance from your location.`,
     },
   },
   {
     group: "umum",
     q: { id: "Jam berapa workshop buka?", en: "What are your opening hours?" },
     a: {
-      id: "Workshop buka setiap hari pukul 09.00 sampai 17.00 WIB. Sebaiknya hubungi kami lewat WhatsApp sebelum datang supaya kami bisa bersiap.",
-      en: "The workshop is open every day from 09:00 to 17:00 WIB. It's best to message us on WhatsApp before visiting so we can be ready for you.",
+      id: `Workshop buka setiap hari pukul ${site.hours.open.replace(":",".")} sampai ${site.hours.close.replace(":",".")} WIB. Sebaiknya hubungi kami lewat WhatsApp sebelum datang supaya kami bisa bersiap.`,
+      en: `The workshop is open every day from ${site.hours.open} to ${site.hours.close} WIB. It's best to message us on WhatsApp before visiting so we can be ready for you.`,
     },
   },
   {
     group: "umum",
     q: { id: "Bagaimana cara menghubungi Mars Electronics?", en: "How can I contact Mars Electronics?" },
     a: {
-      id: "Lewat WhatsApp di 0851-7673-0848, email ke mars@marselectronics.co.id, atau isi formulir permintaan servis di website ini.",
-      en: "Message us on WhatsApp at +62 851-7673-0848, email mars@marselectronics.co.id, or fill in the service request form on this website.",
+      id: "Lewat WhatsApp di 0851-7673-0848, email ke mars@marselectronics.co.id, atau gunakan formulir servis untuk menyiapkan pesan WhatsApp. Tekan Kirim di WhatsApp.",
+      en: "Message us on WhatsApp at +62 851-7673-0848, email mars@marselectronics.co.id, or use the repair form to draft a WhatsApp message and press Send in WhatsApp.",
     },
   },
   {
     group: "umum",
-    q: { id: "Apakah perangkat bisa dijemput?", en: "Can you collect my device?" },
+    q: { id: "Kapan saya dikenakan biaya pengecekan?", en: "When is an inspection fee charged?" },
     a: {
-      id: "Bisa, untuk wilayah Depok dan sekitarnya. Ketersediaan dan biayanya kami konfirmasi saat Anda menghubungi kami. Sebelum diserahkan, kami sarankan backup data penting di perangkat.",
-      en: "Yes, within Depok and nearby areas. We confirm availability and charges when you get in touch. Before handing it over, we recommend backing up any important data.",
+      id: `${homeService.id.workshop} ${homeService.id.cancellation}`,
+      en: `${homeService.en.workshop} ${homeService.en.cancellation}`,
+    },
+  },
+  {
+    group: "umum",
+    q: { id: "Apa bedanya servis di workshop dan Home Service?", en: "How do workshop repairs differ from Home Service?" },
+    a: {
+      id: "Untuk servis di workshop, Anda membawa sendiri perangkat ke Mars Electronics di Cilodong. Untuk Home Service, teknisi datang ke rumah atau kantor Anda.",
+      en: "For workshop repairs, bring your device to Mars Electronics in Cilodong yourself. For Home Service, a technician visits your home or office.",
     },
   },
   {
@@ -48,10 +78,10 @@ export const faq: FaqItem[] = [
   },
   {
     group: "umum",
-    q: { id: "Apakah teknisi bisa datang ke rumah atau kantor?", en: "Can a technician come to my home or office?" },
+    q: { id: "Bagaimana cara memesan jasa service electronics panggilan di Depok?", en: "How do I request an on-site electronics repair in Depok?" },
     a: {
-      id: "Bisa, untuk area Depok. Jadwal dan biaya kunjungan kami konfirmasi lebih dulu lewat WhatsApp.",
-      en: "Yes, within Depok. We confirm the visit schedule and charges with you on WhatsApp first.",
+      id: `Buka Ajukan servis, isi jenis perangkat dan keluhannya, lalu pilih “Servis di lokasi Anda”. Tinjau pesan dan tekan Kirim di WhatsApp. Tim Mars akan mengonfirmasi alamat dan jadwal kunjungan. ${homeService.id.cancellation}`,
+      en: `Choose Book a repair, describe the device and issue, then select Repair at your location. Review the message and send it via WhatsApp to confirm your address and schedule. ${homeService.en.cancellation}`,
     },
   },
   {
@@ -110,4 +140,11 @@ export const faq: FaqItem[] = [
       en: "Handling larger volumes is a capability we're still developing. Tell us the device types and quantities, and we'll agree on capacity and scheduling together.",
     },
   },
+  {
+    group: "korporat",
+    q: {id:"Bagaimana cara meminta dokumen legalitas CV Mars Electronics untuk pengadaan?",en:"How can our procurement team request CV Mars Electronics registration documents?"},
+    a: {id:"Pilih Minta dokumen vendor di halaman Korporat. Lengkapi nama instansi, daftar dokumen, dan email kantor, lalu kirim pesan WhatsApp ke admin. Profil dan tanggal pendaftaran tersedia di halaman Tentang.",en:"Choose Request vendor documents on the corporate page. Add your organisation, required documents and work email, then send the WhatsApp message. See About for registration dates."}
+  },
+  choosingService,
+  officialContact,
 ];

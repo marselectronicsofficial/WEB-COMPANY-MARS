@@ -9,25 +9,25 @@ export const prerender = true;
 
 const abs = (p: string) => new URL(p, site.url).href;
 
-function entries(alt: AltPaths, priority: string, lastmod: string): string {
+function entries(alt: AltPaths, priority: string, lastmod?: string): string {
   const links =
     (["id", "en"] as const).map((l) => `<xhtml:link rel="alternate" hreflang="${locales[l].hreflang}" href="${abs(alt[l])}"/>`).join("") +
     `<xhtml:link rel="alternate" hreflang="x-default" href="${abs(alt.id)}"/>`;
   return (["id", "en"] as const)
-    .map((l) => `<url><loc>${abs(alt[l])}</loc><lastmod>${lastmod}</lastmod><priority>${priority}</priority>${links}</url>`)
+    .map((l) => `<url><loc>${abs(alt[l])}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<priority>${priority}</priority>${links}</url>`)
     .join("");
 }
 
 export const GET: APIRoute = async () => {
-  const today = new Date().toISOString().slice(0, 10);
+  // Only publish editorial dates, never the build timestamp.
   const parts: string[] = [];
 
   for (const page of pageKeys) {
     const pr = page === "home" ? "1.0" : page === "services" || page === "corporate" ? "0.9" : "0.6";
-    parts.push(entries(altFor(page), pr, today));
+    parts.push(entries(altFor(page), pr));
   }
   for (const s of services) {
-    parts.push(entries({ id: serviceHref(s.slug, "id"), en: serviceHref(s.slug, "en") }, "0.8", today));
+    parts.push(entries({ id: serviceHref(s.slug, "id"), en: serviceHref(s.slug, "en") }, "0.8"));
   }
 
   const articles = await getCollection("articles");

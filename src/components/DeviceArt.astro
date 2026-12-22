@@ -1,0 +1,5 @@
+---
+interface Props {device:string}
+const {device}=Astro.props;
+---
+<img class="mars-device-art" src={`/devices/${device}.svg`} width="128" height="96" alt="" decoding="async"/>

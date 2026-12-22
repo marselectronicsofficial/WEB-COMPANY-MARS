@@ -60,8 +60,7 @@ export async function sendRequestEmail(args: SendArgs): Promise<boolean> {
   const { data } = args;
   const id = requestId();
   const when = wibTime();
-  const pickup = data.method === "pickup";
-  const method = pickup ? "Antar jemput" : "Datang ke workshop";
+  const method = data.method === "home" ? "Home Service" : "Datang ke workshop";
   const category = args.categoryLabel.split(" / ")[0];
   const phone = `+${data.phone}`;
 
@@ -76,7 +75,6 @@ export async function sendRequestEmail(args: SendArgs): Promise<boolean> {
     `Kategori: ${category}`,
     `Merek / model: ${data.brandModel}`,
     `Metode: ${method}`,
-    ...(pickup ? [`Alamat jemput: ${data.pickupAddress}`] : []),
     ...(args.attachment ? [`Foto terlampir: ${args.attachment.filename}`] : []),
     "",
     "Kendala:",
@@ -112,7 +110,7 @@ export async function sendRequestEmail(args: SendArgs): Promise<boolean> {
   <tr><td style="padding:20px 28px 0">${chip(category)}${chip(method)}${data.company ? chip(data.company) : ""}${args.attachment ? chip("Ada foto") : ""}</td></tr>
   ${section("Kendala", `<div style="background:${C.soft};border-radius:12px;padding:14px 16px;font-size:15px;white-space:pre-wrap">${escapeHtml(data.problem)}</div>`)}
   ${section("Pelanggan", `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row("Nama", data.name)}${row("WhatsApp", phone)}${row("Email", data.email || "-")}${row("Instansi", data.company || "-")}</table>`)}
-  ${section("Perangkat", `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row("Kategori", category)}${row("Merek / model", data.brandModel)}${row("Metode", method)}${pickup ? row("Alamat jemput", data.pickupAddress) : ""}${args.attachment ? row("Foto", args.attachment.filename) : ""}</table>`)}
+  ${section("Perangkat", `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row("Kategori", category)}${row("Merek / model", data.brandModel)}${row("Metode", method)}${args.attachment ? row("Foto", args.attachment.filename) : ""}</table>`)}
   <tr><td style="padding:22px 28px 6px">${contactBtns}</td></tr>
   <tr><td style="padding:0 28px 24px;font-size:13px;color:${C.muted}">Hubungi pelanggan pada jam operasional, jelaskan estimasi setelah perangkat dicek, dan tulis masa garansi di tanda terima.</td></tr>
   <tr><td style="padding:16px 28px;background:${C.soft};border-top:1px solid ${C.line};font-size:12px;color:${C.muted}">Dikirim otomatis dari formulir <a href="https://marselectronics.co.id/permintaan-servis/" style="color:${C.navy}">marselectronics.co.id</a> (halaman ${data.lang.toUpperCase()}). Balas email ini untuk langsung menjawab pelanggan${data.email ? "" : " (pelanggan tidak mengisi email, jadi gunakan WhatsApp)"}.</td></tr>
@@ -136,13 +134,14 @@ export async function sendRequestEmail(args: SendArgs): Promise<boolean> {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${args.apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(payload), signal: AbortSignal.timeout(12000),
     });
     if (!res.ok) {
-      console.error("[mail] Resend rejected the message", res.status, await res.text().catch(() => ""));
+      console.error("[mail] Resend rejected the message", res.status);
       return false;
     }
-    return true;
+    const body = await res.json() as { id?: string };
+    return Boolean(body.id);
   } catch (err) {
     console.error("[mail] Resend request failed", err);
     return false;

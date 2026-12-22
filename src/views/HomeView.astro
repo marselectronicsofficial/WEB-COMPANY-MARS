@@ -1,9 +1,9 @@
 ---
-/**
- * Homepage, story-driven layout:
- * hero -> proof -> customer stories -> services -> process -> owner -> corporate -> visit.
- * Each section has one job and one primary visual focus.
- */
+import DeviceArt from "@/components/DeviceArt.astro";
+import Instagram from "@/components/Instagram.astro";
+import RepairSearch from "@/components/RepairSearch.astro";
+import { services } from "@/config/services";
+import { serviceHref } from "@/i18n/routes";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site, waLink, type Lang } from "@/config/site";
 import { useT } from "@/i18n";
@@ -13,9 +13,9 @@ import { graph, organizationSchema, localBusinessSchema } from "@/lib/schema";
 import Icon from "@/components/Icon.astro";
 import Marker from "@/components/Marker.astro";
 import MapCard from "@/components/MapCard.astro";
-import ServiceList from "@/components/ServiceList.astro";
+
 import FaqList from "@/components/FaqList.astro";
-import { faq } from "@/config/faq";
+import { faq, officialContact, choosingService } from "@/config/faq";
 
 interface Props {
   lang: Lang;
@@ -23,9 +23,21 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 const m = useHome(lang);
+const id = lang === "id";
+const deviceNames: Record<string, string[]> = {
+  laptop: ["Laptop & PC", "Laptop & PC"], phone: ["Ponsel", "Phone"], tv: ["Televisi", "TV"],
+  home: ["Rumah tangga", "Appliances"], ac: ["AC", "Air conditioning"],
+  office: ["Alat kantor", "Office tech"], chip: ["Lainnya", "Other devices"]
+};
+const points=[
+  ["layar-bermasalah","Layar","Display"],
+  ["lambat-panas","Kipas","Fan"],
+  ["tidak-mengisi","Baterai","Battery"],
+];
 
-// Five questions people ask most before choosing a repair shop (AEO).
-const homeFaq = [4, 0, 7, 5, 6].map((i) => faq[i]);
+
+// Keep the visible answers and JSON-LD in sync.
+const homeFaq = [4, 0, 7, 5, 6].map((i) => faq[i]).concat(choosingService, officialContact);
 const jsonLd = graph([
   organizationSchema(lang),
   localBusinessSchema(lang),
@@ -41,83 +53,54 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
 ---
 
 <BaseLayout lang={lang} page="home" title={m.meta.title} description={m.meta.description} jsonLd={jsonLd}>
-  <!-- 1. HERO: one message, one primary action -->
-  <section class="relative overflow-hidden bg-white">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_0%_0%,#eef4fd,transparent_70%)]" aria-hidden="true"></div>
-    <div class="container-site relative grid gap-12 pb-16 pt-8 md:grid-cols-[1.08fr_0.92fr] md:items-center md:gap-10 lg:gap-16 lg:pb-24 lg:pt-10">
-      <div class="min-w-0">
-        <Marker color="cyan">{m.hero.kicker}</Marker>
-        <h1 class="mt-5 text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.03em] !text-navy sm:text-[3.2rem] md:text-[2.9rem] lg:text-[3.6rem] xl:text-[4.25rem]">
-          {m.hero.title}
-        </h1>
-        <p class="mt-6 max-w-[34rem] text-[1.1rem] leading-relaxed text-body">{m.hero.lead}</p>
-        <div class="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-          <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa !min-h-[3.4rem] !rounded-full !px-7 text-[1.02rem]">
-            <Icon name="whatsapp" class="size-5" />{m.hero.primary}
-          </a>
+  <section class="mars-intro">
+    <div class="container-site mars-grid">
+      <div>
+        <p class="mars-eyebrow">Mars Electronics <span>/</span> {id?"Sejak":"Since"} {site.since}</p>
+        {id ? <h1 class="mars-local-title">Jasa service elektronik <em>di Depok.</em></h1> : <h1>Electronics repair<br/><em>in Depok.</em></h1>}
+        <p class="mars-lead">{id?"Bawa laptop, HP, TV, atau perangkat rumah tangga ke workshop kami di Cilodong. Untuk layanan di rumah, jadwalkan kunjungan teknisi.":"From laptops to home appliances. We explain the cost before you approve the repair."}</p>
+        <div class="mars-cta">
+          <a href={href("request",lang)}>{id?"Ajukan servis":"Book a repair"}<Icon name="arrow"/></a>
+          <a href={href("status",lang)}><Icon name="receipt"/>{id?"Cek status":"Track repair"}</a>
         </div>
-        <p class="mt-6 flex max-w-[34rem] gap-2 text-[0.9rem] text-muted"><Icon name="clock" class="mt-0.5 size-4 shrink-0" />{m.hero.note}</p>
       </div>
-
-      <figure class="relative">
-        {
-          site.photos.hero ? (
-            <img
-              src={site.photos.hero}
-              alt={m.hero.photoAlt}
-              width="1200"
-              height="1400"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              class="aspect-square w-full rounded-[1.75rem] object-cover md:aspect-[5/6] lg:aspect-square"
-            />
-          ) : (
-            <div class="relative aspect-square w-full overflow-hidden rounded-[1.75rem] bg-navy md:aspect-[5/6] lg:aspect-square" role="img" aria-label={`${site.brand}, ${site.tagline}`}>
-              <div class="absolute inset-0 bg-[radial-gradient(40rem_26rem_at_80%_10%,rgba(4,171,249,0.28),transparent_60%)]" aria-hidden="true"></div>
-              <img src="/brand/icon-800.webp" alt="" width="800" height="964" class="absolute -right-[10%] top-[4%] w-[80%] opacity-[0.22]" decoding="async" />
-              <p class="absolute left-7 top-7 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-white/55">{site.legalName} · Est. {site.since}</p>
-            </div>
-          )
-        }
-        {
-          site.photos.hero && site.photos.sample && (
-            <span class="absolute right-4 top-4 rounded-full bg-orange px-3 py-1 text-[0.75rem] font-bold text-navy shadow">{m.sample}</span>
-          )
-        }
-        <blockquote class="absolute -bottom-10 left-4 right-4 rounded-2xl bg-white p-5 shadow-[0_24px_60px_-28px_rgba(22,22,74,0.45)] ring-1 ring-line sm:left-8 sm:right-auto sm:max-w-[23rem] sm:p-6 md:-left-6 md:right-4 lg:-left-10 lg:right-auto">
-          <p class="font-heading text-[1.05rem] font-bold leading-snug text-navy sm:text-[1.18rem]">&ldquo;{m.hero.quote}&rdquo;</p>
-          <footer class="mt-3 text-[0.85rem] text-muted">{m.hero.quoteBy}</footer>
-        </blockquote>
+      <figure class="mars-macro">
+        <div class="mars-model">
+          <img src="/images/inside-1536.webp" srcset="/images/inside-768.webp 768w, /images/inside-1536.webp 1536w" sizes="(max-width:767px) 100vw, 55vw" width="1536" height="1024" fetchpriority="high" alt={id?"Ilustrasi komponen laptop":"Illustration of laptop components"}/>
+          {points.map(([key,bahasa,en])=><a class="mars-point" href={href("diagnose",lang)+"?check=laptop-komputer%3A"+key}>
+            <span aria-hidden="true">+</span><b>{id?bahasa:en}</b>
+            <span class="sr-only">{id?", cek gejala laptop":", check laptop symptoms"}</span>
+          </a>)}
+        </div>
+        <figcaption><Icon name="scan" class="size-4"/>{id?"Pilih bagian laptop untuk cek gejala":"Select a laptop part to check symptoms"}</figcaption>
       </figure>
     </div>
   </section>
-
-  <!-- 2. PROOF: quiet facts, no cards -->
-  <section aria-label={lang === "id" ? "Fakta singkat" : "Key facts"} class="border-y border-line bg-white pt-6 lg:pt-0">
-    <dl class="container-site grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4 lg:py-10">
-      {
-        m.proof.map((label, i) => (
-          <div class:list={["flex flex-col gap-1 md:px-5 lg:px-8", i > 0 && "md:border-l md:border-line", i === 0 && "md:pl-0"]}>
-            {i === 0 ? (
-              <>
-                <dt class="order-2 text-[0.92rem] text-muted">
-                  {lang === "id" ? "dari " : "from "}<span data-gr-count>{site.googleReviews.count}</span> {label}
-                </dt>
-                <dd class="order-1 font-heading text-[1.75rem] font-extrabold leading-none text-navy lg:text-[1.9rem]" data-gr-rating>{ratingText}</dd>
-              </>
-            ) : (
-              <>
-                <dt class="order-2 text-[0.92rem] text-muted">{label}</dt>
-                <dd class="order-1 font-heading text-[1.75rem] font-extrabold leading-none text-navy lg:text-[1.9rem]">{m.proofValues[i]}</dd>
-              </>
-            )}
-          </div>
-        ))
-      }
-    </dl>
+  <section class="container-site mars-finder" aria-labelledby="home-services">
+    <div class="finder-top">
+      <h2 id="home-services">{id?"Pilih perangkat Anda":"Choose your device"}</h2>
+      <RepairSearch lang={lang} />
+    </div>
+    <ul role="list" class="mars-devices">
+      {services.map(s => <li><a href={serviceHref(s.slug,lang)}><DeviceArt device={s.icon}/>{deviceNames[s.icon]?.[id?0:1] ?? s.name[lang]}</a></li>)}
+      <li class="mars-catalog-link"><a href={href("laptops",lang)}><Icon name="arrow"/>{id?"Cari laptop":"Find a laptop"}</a></li>
+    </ul>
   </section>
+  <div class="bench-info">
+    <div class="container-site">
+      <a href={href("warranty",lang)}><Icon name="shield"/><span>{id ? "Garansi servis" : "Repair warranty"}<small>{id ? "Sesuai jenis perbaikan" : "Coverage by repair type"}</small></span></a>
+      <a href={href("request",lang)}><Icon name="receipt"/><span>{id ? "Biaya transparan" : "Clear pricing"}<small>{id ? "Disetujui sebelum pengerjaan" : "Approved before work begins"}</small></span></a>
+      <a href={href("contact",lang)}><Icon name="wrench"/><span>{id ? "Servis panggilan" : "Home Service"}<small>{id ? "Untuk area Depok" : "Available in Depok"}</small></span></a>
+    </div>
+  </div>
+  <div class="container-site flex flex-wrap items-center justify-between gap-4 border-b border-line py-6">
+    <a href={site.social.googleMaps} target="_blank" rel="noopener" class="text-sm font-medium">
+      <span data-gr-note>{id?"Arsip · ":"Snapshot · "}</span><span data-gr-rating>{ratingText}</span> / 5 · <span data-gr-count>{site.googleReviews.count}</span> {id ? "ulasan Google" : "Google reviews"}
+    </a>
+    <a href={href("request",lang)} class="link inline-flex items-center gap-2">{t.cta.request}<Icon name="arrow" class="size-4"/></a>
+  </div>
 
+  <Instagram lang={lang}/>
   <!-- 3. STORIES: real reviews told as journeys -->
   <section class="py-16 sm:py-20 lg:py-28">
     <div class="container-site">
@@ -158,23 +141,6 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
     </div>
   </section>
 
-  <!-- 4. SERVICES: an editorial list, not an icon grid -->
-  <section class="bg-[#f5f7fb] py-16 sm:py-20 lg:py-28" aria-labelledby="home-services">
-    <div class="container-site grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-      <div class="lg:sticky lg:top-32 lg:self-start">
-        <Marker color="orange">{m.services.marker}</Marker>
-        <h2 id="home-services" class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-navy sm:text-[2.6rem]">{m.services.title}</h2>
-        <p class="mt-5 max-w-sm text-[1.05rem] leading-relaxed">{m.services.lead}</p>
-        <p class="mt-8 max-w-sm border-l-2 border-orange pl-4 text-[0.92rem] leading-relaxed text-muted">{m.services.price}</p>
-        <a href={href("diagnose", lang)} class="link mt-6 inline-flex items-center gap-1.5 text-[0.95rem] font-medium">
-          {m.services.check}<Icon name="arrow" class="size-4" />
-        </a>
-      </div>
-
-      <ServiceList lang={lang} />
-    </div>
-  </section>
-
   <!-- 5. PROCESS: four steps on one trace -->
   <section class="py-16 sm:py-20 lg:py-28">
     <div class="container-site">
@@ -205,9 +171,9 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
     <div class="container-site">
       <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
         <div class="max-w-2xl">
-          <Marker tone="dark" color="cyan">{m.team.marker}</Marker>
+          <Marker tone="dark" color="cyan">{site.legalName}</Marker>
           <h2 class="mt-5 text-[2.1rem] font-extrabold leading-[1.08] !text-white sm:text-[2.6rem]">{m.team.title}</h2>
-          <p class="mt-5 text-[1.06rem] leading-relaxed">{m.team.body}</p>
+          <p class="mt-5 text-[1.06rem] leading-relaxed">{lang === "id" ? "Bengkel kami beroperasi di Cilodong, Depok sejak " + site.since + " dan terdaftar sebagai CV pada " + site.legalSince + ". Kami melayani pelanggan perorangan, kantor, dan institusi." : "Our Cilodong workshop has operated in Depok since " + site.since + ". Registered as a CV in " + site.legalSince + ", we serve individuals, offices and institutions."}</p>
         </div>
         <a href={href("about", lang)} class="inline-flex items-center gap-1.5 self-start font-semibold text-white underline decoration-white/30 decoration-2 underline-offset-[6px] hover:decoration-white lg:self-auto">
           {m.team.link}<Icon name="arrow" class="size-4" />
@@ -281,20 +247,18 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
         </div>
         <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <a href={waLink(t.wa.general)} target="_blank" rel="noopener" class="btn btn-wa !rounded-full !px-7"><Icon name="whatsapp" />{m.hero.primary}</a>
-          <a href={href("faq", lang)} class="link font-medium">{m.visit.faq}</a>
+          <a href={href("contact", lang)} class="link font-medium">{id ? "Kontak dan area layanan" : "Contact and service area"}</a>
         </div>
       </div>
       {
-        site.photos.storefront && (
+        !site.photos.sample && site.photos.storefront && (
           <figure class="relative mt-12 overflow-hidden rounded-[1.75rem]">
             <img src={site.photos.storefront} alt={m.visit.storeAlt} width="1600" height="830" loading="lazy" decoding="async" class="aspect-[16/7] w-full object-cover" />
-            {site.photos.sample && (
-              <span class="absolute right-4 top-4 rounded-full bg-orange px-3 py-1 text-[0.75rem] font-bold text-navy shadow">{m.sample}</span>
-            )}
           </figure>
         )
       }
       <div class="mt-8">
+        {!site.photos.sample && site.photos.hero && <img src={site.photos.hero} alt={m.hero.photoAlt} width="1200" height="1400" loading="lazy" class="mb-6 max-h-96 w-full rounded-2xl object-cover"/>}
         <MapCard lang={lang} />
       </div>
     </div>

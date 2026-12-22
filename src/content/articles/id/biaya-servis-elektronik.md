@@ -11,7 +11,7 @@ faq:
   - q: "Kenapa tempat servis tidak mau menyebut harga lewat chat?"
     a: "Karena gejala yang sama bisa berasal dari kerusakan yang berbeda. TV yang mati total, misalnya, bisa karena sekring, power supply, atau mainboard, dan biayanya jauh berbeda. Harga yang jujur baru bisa diberikan setelah perangkat dicek."
   - q: "Apakah biaya pengecekan selalu dibayar?"
-    a: "Kebijakannya berbeda di tiap tempat servis. Tanyakan sejak awal apakah ada biaya cek dan apakah biaya itu dihitung ke ongkos perbaikan kalau Anda setuju diperbaiki."
+    a: "Di Mars Electronics, pengecekan gratis hanya untuk perangkat yang Anda bawa sendiri ke workshop. Biaya pengecekan Home Service hanya berlaku jika Anda membatalkan servis setelah teknisi memeriksa perangkat. Biayanya Rp50.000–Rp100.000, tergantung jarak tempuh teknisi."
   - q: "Kapan lebih baik ganti baru daripada servis?"
     a: "Kalau estimasi perbaikan sudah mendekati harga perangkat baru yang setara, atau suku cadangnya sudah sulit didapat. Teknisi yang jujur akan menyampaikan ini sebelum mengerjakan."
 ---
@@ -34,10 +34,16 @@ Hal yang sama berlaku untuk HP yang mati total, laptop yang tidak mau menyala, a
 | Merek dan model | Desain tiap model berbeda, sehingga cara bongkar dan komponennya juga berbeda |
 | Kerusakan tambahan | Kadang saat dibuka ditemukan bagian lain yang ikut rusak, misalnya karena terkena air |
 
+## Bagaimana memilih jasa service murah di Depok?
+
+Bandingkan total biaya untuk pekerjaan yang sama. Misalnya, satu penawaran perbaikan laptop sudah mencakup konektor dan ongkos pasang, sedangkan penawaran lainnya hanya mencantumkan harga konektor. Tanyakan juga berapa lama garansi berlaku untuk keluhan yang sama.
+
+Lihat contoh pertanyaan sebelum memilih [servis laptop](/layanan/laptop-komputer/), [HP](/layanan/smartphone/), [TV](/layanan/tv/), [kulkas](/layanan/rumah-tangga/), [AC](/layanan/ac/), atau [perangkat kantor](/layanan/perangkat-kantor/).
+
 ## Bagaimana supaya tidak kaget dengan biaya servis?
 
 1. **Ceritakan gejalanya selengkap mungkin.** Kapan mulai rusak, apa yang terjadi sebelumnya, dan apakah pernah dibongkar orang lain.
-2. **Tanyakan apakah ada biaya pengecekan.** Tanyakan juga apakah biaya itu dihitung ke ongkos perbaikan.
+2. **Pengecekan gratis hanya untuk perangkat yang Anda bawa sendiri ke workshop, termasuk jika Anda tidak melanjutkan perbaikan.** Biaya pengecekan Home Service hanya berlaku jika Anda membatalkan servis setelah teknisi memeriksa perangkat. Biayanya Rp50.000–Rp100.000, tergantung jarak tempuh teknisi.
 3. **Minta estimasi sebelum dikerjakan.** Jangan setuju dikerjakan sebelum tahu perkiraan biayanya.
 4. **Tanyakan garansinya.** Pastikan apa yang dijamin dan berapa lama, lalu simpan tanda terimanya.
 5. **Pertimbangkan nilai perangkat.** Kalau estimasi mendekati harga perangkat baru, diskusikan pilihan lain dengan teknisi.

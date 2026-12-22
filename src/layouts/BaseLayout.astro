@@ -1,5 +1,8 @@
 ---
 import "@/styles/global.css";
+import "@/styles/system.css";
+import "@/styles/motion.css";
+import "@/styles/mars.css";
 import type { Lang } from "@/config/site";
 import { useT, locales } from "@/i18n";
 import { altFor, type PageKey, type AltPaths } from "@/i18n/routes";
@@ -31,9 +34,9 @@ const navAlt: AltPaths = paths ?? altFor("home");
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0c0c2e" />
+    <meta name="theme-color" content="#081d36" />
     <meta name="format-detection" content="telephone=no" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
@@ -47,7 +50,7 @@ const navAlt: AltPaths = paths ?? altFor("home");
       {t.skipToContent}
     </a>
     <Header lang={lang} page={page} alt={navAlt} />
-    <main id="main" tabindex="-1" class="outline-none">
+    <main data-page={page ?? "not-found"} id="main" tabindex="-1" class="outline-none">
       <slot />
     </main>
     <Footer lang={lang} />

@@ -27,19 +27,20 @@ export const GET: APIRoute = async ({ request }) => {
   // Cloudflare edge cache, so most visitors never trigger an API call.
   const cache = (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default;
   const key = new Request(new URL("/api/google-rating/", request.url).href);
-  const hit = await cache?.match(key);
+  const hit = await cache?.match(key).catch(()=>undefined);
   if (hit) return hit;
 
   try {
     const res = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(GOOGLE_PLACE_ID)}`, {
+      signal: AbortSignal.timeout(5000),
       headers: { "X-Goog-Api-Key": GOOGLE_PLACES_API_KEY, "X-Goog-FieldMask": "rating,userRatingCount" },
     });
     if (!res.ok) return fallback();
     const data = (await res.json()) as { rating?: number; userRatingCount?: number };
-    if (typeof data.rating !== "number" || typeof data.userRatingCount !== "number") return fallback();
+    if (typeof data.rating !== "number" || data.rating<1 || data.rating>5 || typeof data.userRatingCount !== "number" || !Number.isSafeInteger(data.userRatingCount) || data.userRatingCount<1) return fallback();
 
     const out = json({ rating: data.rating, count: data.userRatingCount, live: true }, TTL);
-    await cache?.put(key, out.clone());
+    await cache?.put(key, out.clone()).catch(()=>undefined);
     return out;
   } catch {
     return fallback();

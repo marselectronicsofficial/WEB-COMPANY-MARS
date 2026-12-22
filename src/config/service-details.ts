@@ -116,6 +116,17 @@ export const serviceDetails: ServiceDetail[] = [
     },
     faq: [
       {
+        q: { id: "Saat mencari jasa service laptop murah, apa yang perlu dibandingkan?", en: "What should I compare in laptop repair quotes?" },
+        a: { id: "Untuk laptop yang tidak mengisi daya, tanyakan apakah masalahnya ada pada adaptor, konektor, atau baterai. Minta rincian harga komponen dan ongkos pasang sebelum menyetujui perbaikan.", en: "For charging issues, ask whether the adapter, port or battery is faulty. Compare the cost of parts and labour before approving a repair." },
+      },
+      {
+        q: { id: "Bagaimana memilih jasa service laptop terbaik untuk kebutuhan saya?", en: "How do I choose the right laptop repair service?" },
+        a: {
+          id: "Tanyakan apakah teknisi pernah menangani masalah serupa pada model laptop Anda. Jika layar gelap, misalnya, minta penjelasan hasil pemeriksaan sebelum menyetujui penggantian layar. Bandingkan biaya suku cadang, ongkos perbaikan, dan cakupan garansi.",
+          en: "Ask about similar repairs on your laptop model. For a blank screen, ask what the inspection found before approving a new panel. Compare parts, labour and warranty coverage.",
+        },
+      },
+      {
         q: { id: "Apakah data saya aman selama servis?", en: "Is my data safe during the repair?" },
         a: {
           id: "Kami memperlakukan data di perangkat sebagai milik Anda dan tidak membukanya di luar keperluan pengecekan. Meski begitu, kami tetap menyarankan backup sebelum perangkat diserahkan bila masih memungkinkan.",
@@ -229,6 +240,10 @@ export const serviceDetails: ServiceDetail[] = [
       ],
     },
     faq: [
+      {
+        q: { id: "Apa yang perlu ditanyakan saat memilih jasa service HP murah?", en: "How can I compare phone screen repair costs?" },
+        a: { id: "Jika layar HP pecah, tanyakan bagian mana yang perlu diganti, jenis layar pengganti, dan garansinya. Dua penawaran dengan harga berbeda bisa memakai komponen yang berbeda.", en: "Ask which part needs replacing, what type of screen is quoted and what warranty it carries. Quotes may use different parts." },
+      },
       {
         q: { id: "Apakah data di ponsel akan hilang?", en: "Will I lose the data on my phone?" },
         a: {
@@ -344,10 +359,14 @@ export const serviceDetails: ServiceDetail[] = [
     },
     faq: [
       {
-        q: { id: "TV ukuran besar bisa dijemput?", en: "Can you collect a large TV?" },
+        q: { id: "Bagaimana membandingkan biaya jasa service TV murah?", en: "How can I compare TV repair quotes?" },
+        a: { id: "Sebutkan model dan ukuran TV serta apakah suara masih terdengar. Setelah pemeriksaan, tanyakan apakah harga mencakup perbaikan komponen atau penggantian satu modul.", en: "Share the model, screen size and whether the sound still works. Ask whether the estimate covers a component repair or a whole replacement module." },
+      },
+      {
+        q: { id: "Apakah TV besar bisa diperiksa di lokasi saya?", en: "Can a technician inspect a large TV on site?" },
         a: {
-          id: "Bisa dibicarakan. Layanan antar jemput tersedia untuk wilayah Depok dan sekitarnya, ketersediaan dan biayanya kami konfirmasi saat Anda menghubungi kami.",
-          en: "We can discuss it. Pickup and delivery is available within Depok and nearby areas, and we confirm availability and charges when you contact us.",
+          id: "Anda bisa meminta kunjungan teknisi untuk area Depok. Sampaikan jenis perangkat dan keluhan melalui WhatsApp untuk mengatur jadwal.",
+          en: "You can request a technician visit within Depok. Send the device type and symptoms via WhatsApp to arrange a visit.",
         },
       },
       {
@@ -458,10 +477,14 @@ export const serviceDetails: ServiceDetail[] = [
     },
     faq: [
       {
+        q: { id: "Mencari jasa service kulkas murah, apa saja yang perlu ditanyakan?", en: "What should I ask about refrigerator repair costs?" },
+        a: { id: "Jelaskan apakah seluruh kulkas tidak dingin atau hanya satu ruang. Jika memilih Home Service, tanyakan biaya pengecekan bila Anda membatalkan setelah teknisi memeriksa kulkas. Minta estimasi perbaikan secara terpisah.", en: "Explain which compartments are not cooling. For Home Service, ask about the inspection fee if you cancel after inspection, separately from the repair estimate." },
+      },
+      {
         q: { id: "Mesin cuci harus dibawa ke workshop?", en: "Do I need to bring my washing machine in?" },
         a: {
-          id: "Untuk barang besar, Anda bisa memakai layanan antar jemput di wilayah Depok dan sekitarnya. Ketersediaan dan biayanya kami konfirmasi lebih dulu.",
-          en: "For large items you can use our pickup and delivery service within Depok and nearby areas. We confirm availability and charges first.",
+          id: "Anda bisa meminta kunjungan teknisi untuk area Depok. Sampaikan jenis perangkat dan keluhan melalui WhatsApp untuk mengatur jadwal.",
+          en: "You can request a technician visit within Depok. Send the device type and symptoms via WhatsApp to arrange a visit.",
         },
       },
       {
@@ -571,6 +594,10 @@ export const serviceDetails: ServiceDetail[] = [
       ],
     },
     faq: [
+      {
+        q: { id: "Apakah harga jasa service AC murah sudah termasuk cuci AC?", en: "Does an AC service quote include cleaning?" },
+        a: { id: "Cek dulu cakupan penawarannya. Tanyakan apakah harga berlaku per unit, bagian mana yang dibersihkan, dan berapa biaya tambahan jika teknisi menemukan komponen yang perlu diperbaiki.", en: "Ask whether the price is per unit, which parts will be cleaned and whether additional repairs are quoted separately." },
+      },
       {
         q: { id: "Seberapa sering AC perlu dicuci?", en: "How often should an AC be cleaned?" },
         a: {
@@ -686,6 +713,10 @@ export const serviceDetails: ServiceDetail[] = [
     },
     faq: [
       {
+        q: { id: "Bagaimana meminta estimasi saat mencari jasa service printer murah?", en: "Can I request a printer repair estimate?" },
+        a: { id: "Kirim merek, model printer, dan keterangan seperti kertas macet atau hasil cetak bergaris melalui WhatsApp. Konfirmasikan dahulu apakah tim Mars menangani model tersebut sebelum membawa printer ke workshop.", en: "Send the printer brand, model and symptoms via WhatsApp. Confirm that the team handles your model before bringing it to the workshop." },
+      },
+      {
         q: { id: "Bisa minta surat penawaran resmi?", en: "Can you provide a formal quotation?" },
         a: {
           id: "Bisa. Penawaran tertulis disusun atas nama CV Mars Electronics berdasarkan hasil diagnosis.",
@@ -693,10 +724,10 @@ export const serviceDetails: ServiceDetail[] = [
         },
       },
       {
-        q: { id: "Perangkat kantor bisa dijemput?", en: "Can you collect office equipment?" },
+        q: { id: "Apakah perangkat kantor bisa diperiksa di lokasi saya?", en: "Can a technician inspect office equipment on site?" },
         a: {
-          id: "Bisa, untuk wilayah Depok dan sekitarnya. Ketersediaan dan biayanya kami konfirmasi saat Anda menghubungi kami.",
-          en: "Yes, within Depok and nearby areas. We confirm availability and charges when you contact us.",
+          id: "Anda bisa meminta kunjungan teknisi untuk area Depok. Sampaikan jenis perangkat dan keluhan melalui WhatsApp untuk mengatur jadwal.",
+          en: "You can request a technician visit within Depok. Send the device type and symptoms via WhatsApp to arrange a visit.",
         },
       },
       {

@@ -15,7 +15,7 @@ const src = variant === "light" ? site.logo.srcLight : site.logo.src;
 <a href={href} class="inline-flex shrink-0 items-center no-underline" aria-label={label}>
   {
     src ? (
-      <img src={src} alt={site.brand} width={site.logo.width} height={site.logo.height} class={`${cls} w-auto`} decoding="async" />
+      <img src={src} srcset={src==="/brand/logo-horizontal-dark.webp" ? "/brand/nav.webp 480w, /brand/logo-horizontal-dark.webp 1320w" : undefined} sizes="180px" alt={site.brand} width={site.logo.width} height={site.logo.height} class={`${cls} w-auto`} loading={variant === "light" ? "lazy" : "eager"} decoding="async" />
     ) : (
       <span class:list={["font-heading text-[1.2rem] font-extrabold", variant === "light" ? "text-white" : "text-navy"]}>{site.brand}</span>
     )

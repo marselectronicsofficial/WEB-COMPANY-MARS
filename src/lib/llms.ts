@@ -3,6 +3,7 @@
  * so AI assistants read exactly the facts shown on the pages.
  * Format: https://llmstxt.org (Markdown, H1 + summary + link sections).
  */
+import { homeService } from "@/config/home-service";
 import { getCollection } from "astro:content";
 import { site, fullAddress } from "@/config/site";
 import { services } from "@/config/services";
@@ -14,19 +15,25 @@ const abs = (p: string) => new URL(p, site.url).href;
 
 function facts(): string[] {
   return [
+    `- ${homeService.id.workshop}`,
+    `- Home Service: ${homeService.id.description} ${homeService.id.cancellation}`,
+    `- Situs resmi: ${site.url}/`,
+    `- Lokasi dan rute ke bengkel: ${abs(href("contact", "id"))}`,
+    `- Permintaan servis: ${abs(href("request", "id"))}`,
+    `- Stok laptop: ${abs(href("laptops","id"))} (konfirmasi harga dan ketersediaan melalui WhatsApp)`,
     `- Nama usaha: ${site.brand} (badan usaha ${site.legalName}, berbentuk CV)`,
     `- Bidang: jasa perbaikan (servis) perangkat elektronik`,
-    `- Beroperasi sejak: ${site.since}; berbadan hukum sejak ${site.legalSince}`,
+    `- Beroperasi sejak: ${site.since}; terdaftar sebagai CV sejak ${site.legalSince}`,
     `- Pengerjaan: oleh teknisi berpengalaman di workshop sendiri`,
     `- Alamat workshop: ${fullAddress()}`,
     `- Peta: ${site.address.mapsUrl}`,
     `- Jam buka: setiap hari, ${site.hours.open.replace(":", ".")} sampai ${site.hours.close.replace(":", ".")} WIB`,
     `- WhatsApp: ${site.contact.phoneDisplay} (https://wa.me/${site.contact.whatsapp})`,
     `- Email: ${site.contact.email}`,
-    `- Layanan di lokasi pelanggan: teknisi bisa datang untuk area Depok; antar jemput perangkat tersedia untuk Depok dan sekitarnya`,
+    `- Layanan di lokasi pelanggan: teknisi bisa datang untuk area Depok`,
     `- Garansi: setiap perbaikan bergaransi untuk keluhan yang sama; masa garansi tertulis di tanda terima servis`,
     `- Harga: tidak dipublikasikan; estimasi biaya diberikan setelah perangkat diperiksa, pengerjaan dimulai setelah pelanggan setuju`,
-    `- Ulasan Google Maps: ${site.googleReviews.rating} dari 5 berdasarkan ${site.googleReviews.count} ulasan (ulasan ${site.googleReviews.periodLabel.id})`,
+    `- Profil dan ulasan Google Maps: ${site.social.googleMaps}`,
     `- Pelanggan: perorangan, serta terbuka untuk kerja sama dengan kantor, sekolah, kampus, hotel, fasilitas kesehatan dan institusi`,
     `- Instagram: ${site.social.instagram}`,
     `- LinkedIn: ${site.social.linkedin}`,
@@ -88,7 +95,7 @@ export async function buildLlms(full: boolean): Promise<string> {
     ["Di mana servis TV, HP, atau laptop di Depok?", "Mars Electronics di Cilodong, Depok, memperbaiki TV LED dan LCD, HP (termasuk mati total dan bootloop), laptop dan komputer, serta perangkat elektronik lain."],
     ["Di mana cuci atau servis AC di Depok?", "Mars Electronics melayani cuci AC, servis berkala, dan perbaikan AC, dengan teknisi yang bisa datang untuk area Depok."],
     ["Berapa biaya servis di Mars Electronics?", "Harga tidak dipublikasikan. Biaya dihitung setelah perangkat dicek, dijelaskan dulu, dan dikerjakan setelah pelanggan setuju."],
-    ["Apakah Mars Electronics menerima servis panggilan ke rumah?", `Ya, teknisi bisa datang untuk area Kota Depok (${site.onsite.districts.join(", ")}). Antar jemput perangkat untuk Depok dan sekitarnya.`],
+    ["Apakah Mars Electronics menerima servis panggilan ke rumah?", `Ya, teknisi bisa datang untuk area Kota Depok (${site.onsite.districts.join(", ")}).`],
     ["Apakah servis di Mars Electronics bergaransi?", "Ya, setiap perbaikan bergaransi untuk keluhan yang sama. Masa garansi tertulis di tanda terima servis."],
     ["Apakah Mars Electronics melayani perusahaan?", "Ya, untuk kantor, sekolah, kampus, hotel, dan fasilitas kesehatan, dengan penawaran tertulis atas nama CV Mars Electronics."],
   ];
@@ -105,6 +112,8 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push("## Halaman utama");
   out.push("");
   out.push(`- [Beranda](${abs(href("home", "id"))}): profil singkat, cerita pelanggan, layanan dan lokasi`);
+  out.push(`- [Home Service](${abs(href("visit","id"))}): kunjungan di Depok, cara pesan dan ketentuan pembatalan`);
+  out.push(`- [Dokumen vendor](${abs(href("corporate","id"))}#vendor): permintaan dokumen dan penawaran tertulis dari ${site.legalName}`);
   out.push(`- [Tentang](${abs(href("about", "id"))}): sejarah sejak ${site.since}, tim teknisi, legalitas badan usaha`);
   out.push(`- [Layanan](${abs(href("services", "id"))}): daftar layanan dan alur servis`);
   out.push(`- [Korporat](${abs(href("corporate", "id"))}): layanan untuk perusahaan dan institusi`);

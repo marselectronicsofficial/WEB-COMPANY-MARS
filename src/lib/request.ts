@@ -10,12 +10,11 @@ export const LIMITS = {
   company: 120,
   brandModel: 120,
   problem: 2000,
-  pickupAddress: 400,
   attachmentBytes: 5 * 1024 * 1024,
 } as const;
 
 export const ATTACHMENT_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"] as const;
-export const METHODS = ["workshop", "pickup"] as const;
+export const METHODS = ["workshop", "home"] as const;
 
 export type Method = (typeof METHODS)[number];
 export type FieldKey =
@@ -26,7 +25,6 @@ export type FieldKey =
   | "brandModel"
   | "problem"
   | "method"
-  | "pickupAddress"
   | "attachment"
   | "consent";
 
@@ -39,7 +37,6 @@ export interface RequestData {
   brandModel: string;
   problem: string;
   method: Method | "";
-  pickupAddress: string;
   consent: boolean;
   lang: "id" | "en";
 }
@@ -84,7 +81,6 @@ export function validate(
   if (data.brandModel.length < 2) errors.brandModel = true;
   if (data.problem.length < 10) errors.problem = true;
   if (!METHODS.includes(data.method as Method)) errors.method = true;
-  if (data.method === "pickup" && data.pickupAddress.length < 10) errors.pickupAddress = true;
   if (!data.consent) errors.consent = true;
   if (attachment && attachment.size > 0) {
     const okType = (ATTACHMENT_TYPES as readonly string[]).includes(attachment.type);
@@ -105,7 +101,6 @@ export function readForm(form: FormData): RequestData {
     brandModel: clean(form.get("brandModel"), LIMITS.brandModel),
     problem: clean(form.get("problem"), LIMITS.problem),
     method: (METHODS as readonly string[]).includes(method) ? (method as Method) : "",
-    pickupAddress: clean(form.get("pickupAddress"), LIMITS.pickupAddress),
     consent: form.get("consent") === "on" || form.get("consent") === "true",
     lang,
   };
