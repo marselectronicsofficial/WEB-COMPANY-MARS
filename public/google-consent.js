@@ -14,7 +14,7 @@
   // Tag Assistant appends a numeric preview timestamp. Other queries stay isolated.
   const preview = /^\?gtm_debug=\d+$/.test(location.search);
   const isolated = script.hasAttribute("data-isolate") || (!!location.search && !preview) ||
-    !!location.hash || document.referrer.includes("?") || !/^\/[a-z0-9/-]*$/.test(location.pathname);
+    !!location.hash || (document.referrer.includes("?") && !(preview && document.referrer === location.href)) || !/^\/[a-z0-9/-]*$/.test(location.pathname);
   let permitted = false;
   window.marsConsent = {
     isolated,

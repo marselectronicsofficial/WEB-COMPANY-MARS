@@ -1,6 +1,6 @@
 import {measurementFrame} from "./metrics-frame.js";
 import {handle} from '@astrojs/cloudflare/handler';
-import {secureLocation} from './transport.js';
+import {secureLocation, isTagPreview, previewPolicy} from './transport.js';
 
 export default {
   async fetch(request, env, context) {
@@ -18,6 +18,17 @@ export default {
     headers.set('Strict-Transport-Security','max-age=31536000; includeSubDomains');
     headers.set('Cross-Origin-Opener-Policy','same-origin');
     headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+    if (isTagPreview(request) && response.status === 200 && headers.get('content-type')?.startsWith('text/html')) {
+      headers.set('Cross-Origin-Opener-Policy', 'unsafe-none');
+      headers.set('Cache-Control', 'private, no-store');
+      headers.set('Content-Security-Policy', previewPolicy(headers.get('Content-Security-Policy')));
+      for (const name of ['content-length','content-encoding','etag','last-modified']) headers.delete(name);
+      const html = (await response.text()).replace(
+        /(<meta http-equiv="content-security-policy" content=")([^"]+)"/i,
+        (_, prefix, policy) => prefix + previewPolicy(policy) + '"'
+      );
+      return new Response(html, {headers});
+    }
     return new Response(response.body, {status:response.status,statusText:response.statusText,headers});
   }
 };

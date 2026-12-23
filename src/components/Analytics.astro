@@ -11,6 +11,7 @@ const clarity=import.meta.env.PUBLIC_CLARITY_ID || "";
   <button type="button" class="hover:text-white hover:underline" data-settings>{id?"Pilihan analitik":"Analytics settings"}</button>
   <dialog class="m-auto w-[min(92vw,27rem)] rounded-xl bg-white p-6 text-base text-navy backdrop:bg-black/50" aria-labelledby="metrics-title">
     <h2 id="metrics-title" class="text-xl font-bold">{id?"Pilihan analitik":"Analytics settings"}</h2>
+    <p hidden data-preview class="mt-4">{id?"Tag Assistant hanya bisa terhubung jika Anda mengizinkan Google Analytics. Setelah menyimpan, biarkan kedua tab terbuka.":"Tag Assistant requires Google Analytics consent. Keep both tabs open after saving."}</p>
     <p class="my-4">{id?"Semua pilihan bersifat opsional. Anda tetap bisa memesan servis jika menolak.":"All options are optional. You can still request service if you decline."}</p>
     {ga && <label class="mb-4 block"><input type="checkbox" name="ga"/> {gtm?"Google Analytics 4 (Google Tag Manager)":"Google Analytics 4"} · {id?"Cookie, asal kunjungan dan klik WhatsApp":"Cookies, traffic sources and WhatsApp clicks"}</label>}
     {clarity && <label class="mb-4 block"><input type="checkbox" name="clarity"/> Microsoft Clarity · {id?"Cookie dan rekaman interaksi di halaman informasi":"Cookies and session replay on information pages"}</label>}

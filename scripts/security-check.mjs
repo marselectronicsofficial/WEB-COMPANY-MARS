@@ -47,3 +47,18 @@ assert.doesNotMatch(policy,/unsafe-inline|unsafe-eval/);
 assert.match(header[0],/frame-ancestors 'none'/);
 assert.doesNotMatch(await frame.text(),/googletagmanager|wa\.me|<form/);
 console.log("PASS analytics frame isolation policy");
+
+const {isTagPreview,previewPolicy}=await import('../src/transport.js');
+const home='https://marselectronics.co.id/';
+const preview='?gtm_debug=1234567890123';
+const testPreview=(path,referer='https://tagassistant.google.com/')=>
+  isTagPreview(new Request(home+path,{headers:{referer}}));
+assert.ok(testPreview(preview) && testPreview('en/'+preview) && testPreview(preview,home+preview));
+assert.ok(!testPreview(preview,'https://tagassistant.google.com.example.org/'));
+for(const path of ['',preview+'&q=test','?gtm_debug=x','permintaan-servis/'+preview,'metrics-frame/'+preview])
+  assert.equal(testPreview(path),false);
+const debugPolicy=previewPolicy(header[0]);
+assert.match(debugPolicy,/script-src 'self' https:\/\/tagmanager\.google\.com/);
+assert.match(debugPolicy,/frame-ancestors 'none'/);
+assert.doesNotMatch(debugPolicy,/unsafe-inline|unsafe-eval/);
+console.log('PASS Tag Assistant preview scope and CSP');

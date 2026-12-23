@@ -16,6 +16,11 @@ export function analytics(root:HTMLElement) {
   if(ga)ga.checked=approved("ga");
   if(cl)cl.checked=approved("cl");
   root.querySelector("[data-settings]")!.addEventListener("click",()=>dialog.showModal());
+  if (ga && !saved && !google.marsConsent?.isolated && ["/","/en/"].includes(location.pathname)
+      && /^\?gtm_debug=\d+$/.test(location.search)) {
+    dialog.querySelector<HTMLElement>("[data-preview]")!.hidden=false;
+    dialog.showModal();
+  }
   function save(deny:boolean){
     const next=[!deny&&ga?.checked?"ga":"",!deny&&cl?.checked?"cl":""].filter(Boolean).join(",")||"off";
     try {localStorage.setItem(key,next)} catch {dialog.close();return}
