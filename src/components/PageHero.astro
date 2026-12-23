@@ -55,8 +55,8 @@ const node = color === "cyan" ? "" : `eyebrow-${color}`;
         <span>{lang==="id"?"Lihat perjalanan kami":"Explore our history"}<Icon name="down" class="size-5"/></span>
       </a>
     )}
-    {variant === "fleet" && <img class="fleet-image" src="/images/devices.webp" width="1280" height="427" alt={lang==="id"?"Ilustrasi perangkat elektronik kantor":"Illustration of office electronics"}/>}
-    {variant === "journal" && <img class="journal-photo" src="/images/bench-laptop.webp" width="1100" height="1100" alt=""/>}
+    {variant === "fleet" && <img class="fleet-image" src="/images/devices.webp" width="1280" height="427" alt={lang==="id"?"Laptop dan ponsel di depan monitor, diapit printer dan headphone":"Laptop and smartphone in front of a monitor, with a printer and headphones on either side"}/>}
+    {variant === "journal" && <img class="journal-photo" src="/images/bench-laptop.webp" width="1100" height="1100" alt={lang==="id"?"Bagian dalam laptop dengan kipas, pipa pendingin tembaga dan baterai":"Inside a laptop with a cooling fan, copper heat pipes and battery"}/>}
     {variant === "circuit" && parent && <div class="hero-device"><DeviceArt device={icon}/></div>}
     {variant === "circuit" && !parent && <div class="trace-art" aria-hidden="true">
       <svg viewBox="0 0 360 240" fill="none" stroke="currentColor" stroke-width="1.5">

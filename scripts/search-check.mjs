@@ -18,6 +18,7 @@ const robots=await load("/robots.txt");
 for(const agent of ["Googlebot","OAI-SearchBot","PerplexityBot","Bingbot","Claude-SearchBot"])assert.ok(robots.includes("User-agent: "+agent),agent);
 assert.ok(robots.includes("Sitemap: "+origin+"/sitemap.xml"));
 for(const path of ["/llms.txt","/llms-full.txt"])assert.ok((await load(path)).includes(origin+"/kontak/"));
+let imageCount=0;
 const titles=new Set(),descs=new Set(),images=new Set(),pairs=new Map(),linked=new Set();
 for(const url of urls){
  const u=new URL(url);
@@ -26,6 +27,11 @@ for(const url of urls){
  assert.doesNotMatch(html,/marselectonics\.official|17:00:00|17:00 WIB|17\.00 WIB/,url);
  for(const snippet of ['rel="canonical" href="'+url+'"','property="og:url" content="'+url+'"','name="robots" content="index, follow','hreflang="x-default"','hreflang="en"','hreflang="id-ID"'])assert.ok(html.includes(snippet),url+" "+snippet);
  assert.equal((html.match(/<h1\b/g)??[]).length,1,url);
+ for(const [tag] of html.matchAll(/<img\b[^>]*>/gi)){
+  const alt=tag.match(/\salt\s*=\s*(["'])(.*?)\1/is)?.[2];
+  assert.ok(alt?.trim(),url+" missing or blank alt on "+tag.slice(0,120));
+  imageCount++;
+ }
  const graph=JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1])["@graph"];
  assert.equal(graph.filter(x=>x["@id"]===origin+"/#organization").length,1,url);
  assert.ok(graph.some(x=>x["@type"]==="WebPage"&&x.url===url),url);
@@ -56,5 +62,5 @@ for(const url of urls){
 }
 for(const [url,pair] of pairs)for(const other of pair)assert.ok(pairs.get(other)?.includes(url),other);
 for(const set of [titles,descs,images,linked])assert.equal(set.size,urls.length);
-console.log(JSON.stringify({mode:live?"live":"local",pages:urls.length,titles:titles.size,descriptions:descs.size,images:images.size,linked:linked.size,alternates:pairs.size}));
+console.log(JSON.stringify({mode:live?"live":"local",pages:urls.length,imagesWithAlt:imageCount,titles:titles.size,descriptions:descs.size,images:images.size,linked:linked.size,alternates:pairs.size}));
 for(const path of ["/laptop/","/en/laptops/"])assert.ok(urls.includes(origin+path));

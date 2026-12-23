@@ -16,10 +16,18 @@ main .page-intro[data-intro=compact],main .page-intro[data-intro=reading],main .
 main .page-intro .intro-text h1{letter-spacing:-.04em;text-wrap:balance}
 main .page-intro .intro-text .eyebrow,.mars-eyebrow{font:500 12px/1.5 var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
 main .page-intro .intro-text>.text-body{text-wrap:pretty}
+.mars-device-art{display:block;aspect-ratio:4/3;background:center/contain no-repeat}
+.mars-device-art[data-device="ac"]{background-image:url("/devices/ac.svg")}
+.mars-device-art[data-device="chip"]{background-image:url("/devices/chip.svg")}
+.mars-device-art[data-device="home"]{background-image:url("/devices/home.svg")}
+.mars-device-art[data-device="laptop"]{background-image:url("/devices/laptop.svg")}
+.mars-device-art[data-device="office"]{background-image:url("/devices/office.svg")}
+.mars-device-art[data-device="phone"]{background-image:url("/devices/phone.svg")}
+.mars-device-art[data-device="tv"]{background-image:url("/devices/tv.svg")}
 main .service-index a{grid-template-columns:70px minmax(0,1fr) auto}
-main .service-index img{width:68px}
+main .service-index .mars-device-art{width:68px}
 .hero-device{display:grid;place-items:center;align-self:center}
-.hero-device img{width:85%;filter:drop-shadow(0 25px 16px #00112880)}
+.hero-device .mars-device-art{width:85%;filter:drop-shadow(0 25px 16px #00112880)}
 main .lhero img{width:100%}
 main [data-laptop-page] section:has([data-inquiry]){box-shadow:0 16px 42px -25px #05244445;border-radius:18px}
 main .bench-info{background:#f4f8fd;border-block:1px solid #e5edf5}
@@ -27,7 +35,7 @@ main #instagram .stock{border-radius:20px;background:linear-gradient(105deg,#eff
 main #instagram .stock img{mix-blend-mode:multiply}
 @media(max-width:767px){
  main .service-index a{grid-template-columns:46px minmax(0,1fr) 24px;gap:12px}
- main .service-index img{width:46px}
+ main .service-index .mars-device-art{width:46px}
  .hero-device{display:none}
 }
 /* Service entry and interactive laptop diagram */
@@ -70,11 +78,11 @@ main #instagram .stock img{mix-blend-mode:multiply}
 .mars-devices li+li{border-left:1px solid #e6ecf3}
 .mars-devices a{display:flex;align-items:center;justify-content:flex-start;flex-direction:column;text-align:center;gap:11px;color:var(--color-navy);font-size:15px;font-weight:550;border-radius:10px}
 .mars-devices a:hover{color:var(--mars-blue)}
-.mars-devices img{width:clamp(68px,6.3vw,94px)}
+.mars-devices .mars-device-art{width:clamp(68px,6.3vw,94px)}
 .mars-catalog-link{display:none}
 @media(prefers-reduced-motion:no-preference){
- .mars-point span:first-child,.mars-cta a,.mars-devices img,main .service-index img{transition:transform .26s var(--ease),background-color .2s}
- .mars-devices a:hover img,.service-index a:hover img{transform:translateY(-5px)}
+ .mars-point span:first-child,.mars-cta a,.mars-devices .mars-device-art,main .service-index .mars-device-art{transition:transform .26s var(--ease),background-color .2s}
+ .mars-devices a:hover .mars-device-art,.service-index a:hover .mars-device-art{transform:translateY(-5px)}
  .mars-cta a:hover{transform:translateY(-2px)}
  .mars-point:hover span:first-child{transform:scale(1.14)}
  .mars-macro{animation:reveal-device .75s var(--ease)}
@@ -104,7 +112,7 @@ main #instagram .stock img{mix-blend-mode:multiply}
  .finder-top{display:block;margin-bottom:21px}
  .finder-top .repair-search{width:100%;margin-top:16px}
  .mars-devices a{font-size:clamp(11px,3vw,14px);gap:7px;line-height:1.25}
- .mars-devices img{width:62px}
+ .mars-devices .mars-device-art{width:62px}
  .mars-catalog-link svg{height:46.5px}
  .mars-devices li+li{border:0}
 }

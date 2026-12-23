@@ -20,7 +20,7 @@ const msg=id?"Halo Mars Electronics, saya ingin rekomendasi laptop.":"Hello Mars
      <p class="max-w-xl leading-relaxed">{desc}</p>
      <a class="mt-6 inline-flex items-center gap-2 font-semibold text-blue-700" href="https://www.instagram.com/stories/highlights/18156162376510265/" target="_blank" rel="noopener noreferrer"><Icon name="instagram"/>{id?"Lihat sorotan stok di Instagram":"View stock highlights on Instagram"} ↗</a>
     </div>
-    <img src="/images/devices.webp" srcset="/images/devices-compact.webp 760w, /images/devices.webp 1280w" sizes="(max-width:767px) 95vw, 45vw" width="1280" height="427" alt="" class="w-full mix-blend-multiply"/>
+    <img src="/images/devices.webp" srcset="/images/devices-compact.webp 760w, /images/devices.webp 1280w" sizes="(max-width:767px) 95vw, 45vw" width="1280" height="427" alt={id?"Laptop dan ponsel di depan monitor, diapit printer dan headphone":"Laptop and smartphone in front of a monitor, with a printer and headphones on either side"} class="w-full mix-blend-multiply"/>
    </div>
   </section>
   <div class="container-site py-10 md:py-14">
@@ -103,7 +103,7 @@ label{font-weight:600;color:#082644;font-size:.91rem;min-width:0}
    for(const i of matches){
     const card=document.createElement("a");card.href=root.dataset.base+i.sku+"/";
     card.className="block rounded-xl border border-line p-5 hover:border-blue-700";
-    if(i.photo){const img=new Image();img.loading="lazy";img.src=i.photo;img.alt=i.brand+" "+i.model;img.className="h-44 w-full object-contain mb-4";img.onerror=()=>img.remove();card.append(img)}
+    if(i.photo){const img=new Image();img.loading="lazy";img.alt=[i.brand,i.model].filter(Boolean).join(" ").trim()||(id?"Laptop dalam katalog Mars Electronics":"Laptop in the Mars Electronics catalogue");img.src=i.photo;img.className="h-44 w-full object-contain mb-4";img.onerror=()=>img.remove();card.append(img)}
     const name=document.createElement("h3");name.className="text-xl font-bold text-navy";name.textContent=i.brand+" "+i.model;
     const info=document.createElement("p");info.className="my-3";info.textContent=[i.cpu,i.ram+" GB RAM",i.disk].join(" · ");
     const price=document.createElement("strong");price.className=i.available?"text-blue-700":"text-muted";

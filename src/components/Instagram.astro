@@ -17,7 +17,7 @@ const posts=[
 <section id="instagram" aria-labelledby="ig-title" class="border-y border-line bg-white">
  <div class="container-site py-12 md:py-16">
   <header class="flex flex-wrap items-center gap-4">
-   <img src="/apple-touch-icon.png" loading="lazy" width="56" height="56" alt="" class="rounded-full border border-line"/>
+   <span aria-hidden="true" class="profile-avatar rounded-full border border-line"></span>
    <div class="grow">
     <h2 id="ig-title" class="text-xl font-bold text-navy sm:text-2xl">Mars Electronics</h2>
     <a href={profile} target="_blank" rel="noopener noreferrer" class="text-sm text-blue-700 hover:underline">@{handle}</a>
@@ -34,7 +34,7 @@ const posts=[
      <a href={stock} target="_blank" rel="noopener noreferrer" class="ig-view"><Icon name="instagram"/>{id?"Sorotan stok":"Stock highlight"}</a>
     </div>
    </div>
-   <img src="/images/devices-compact.webp" loading="lazy" width="480" height="320" alt={id?"Ilustrasi laptop dan perangkat elektronik":"Illustration of laptops and electronics"}/>
+   <img src="/images/devices-compact.webp" loading="lazy" width="480" height="320" alt={id?"Laptop dan ponsel di depan monitor, diapit printer dan headphone":"Laptop and smartphone in front of a monitor, with a printer and headphones on either side"}/>
   </div>
   <div class="flex flex-wrap items-center justify-between gap-2 py-5">
    <h3 class="text-lg font-bold text-navy">{id?"Postingan pilihan":"Featured posts"}</h3>
@@ -74,6 +74,7 @@ const posts=[
  }
 </script>
 <style>
+ .profile-avatar{width:56px;height:56px;background:center/contain no-repeat url('/apple-touch-icon.png')}
  #instagram{scroll-margin-top:110px}
  .ig-view,.post{display:flex;align-items:center;gap:10px;font-size:.91rem;font-weight:650;color:#092749;background:white;padding:11px 16px;border:1px solid #cedbe8;border-radius:8px;cursor:pointer;min-height:46px}
  .stock{margin-top:24px;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;padding:28px 4%;background:#eff5fc;border-radius:14px}

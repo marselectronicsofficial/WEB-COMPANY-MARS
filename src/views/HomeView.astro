@@ -66,7 +66,7 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
       </div>
       <figure class="mars-macro">
         <div class="mars-model">
-          <img src="/images/inside-1536.webp" srcset="/images/inside-768.webp 768w, /images/inside-1536.webp 1536w" sizes="(max-width:767px) 100vw, 55vw" width="1536" height="1024" fetchpriority="high" alt={id?"Ilustrasi komponen laptop":"Illustration of laptop components"}/>
+          <img src="/images/inside-1536.webp" srcset="/images/inside-768.webp 768w, /images/inside-1536.webp 1536w" sizes="(max-width:767px) 100vw, 55vw" width="1536" height="1024" fetchpriority="high" alt={id?"Tampilan terurai laptop yang memperlihatkan kipas dan komponen di bawah keyboard":"Exploded view of a laptop showing fans and components beneath the keyboard"}/>
           {points.map(([key,bahasa,en])=><a class="mars-point" href={href("diagnose",lang)+"?check=laptop-komputer%3A"+key}>
             <span aria-hidden="true">+</span><b>{id?bahasa:en}</b>
             <span class="sr-only">{id?", cek gejala laptop":", check laptop symptoms"}</span>

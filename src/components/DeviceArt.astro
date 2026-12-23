@@ -2,4 +2,5 @@
 interface Props {device:string}
 const {device}=Astro.props;
 ---
-<img class="mars-device-art" src={`/devices/${device}.svg`} width="128" height="96" alt="" decoding="async"/>
+<!-- Adjacent text already names the device. -->
+<span class="mars-device-art" data-device={device} aria-hidden="true"></span>
