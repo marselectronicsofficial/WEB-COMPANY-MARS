@@ -62,3 +62,40 @@ assert.match(debugPolicy,/script-src 'self' https:\/\/tagmanager\.google\.com/);
 assert.match(debugPolicy,/frame-ancestors 'none'/);
 assert.doesNotMatch(debugPolicy,/unsafe-inline|unsafe-eval/);
 console.log('PASS Tag Assistant preview scope and CSP');
+
+// Exercise the production bootstrap without contacting Google.
+const {runInNewContext}=await import('node:vm');
+const bootstrap=await readFile(root+'/google-consent.js','utf8');
+function simulate({saved=null,isolated=false,search='',navigator={}}={}) {
+  const scripts=[];
+  const context={
+    navigator,location:new URL(home+search),addEventListener(){},
+    localStorage:{getItem:()=>saved},
+    document:{
+      currentScript:{dataset:{google:'GTM-TEST'},hasAttribute:()=>isolated},
+      referrer:'',addEventListener(){},createElement:()=>({}),
+      head:{appendChild:tag=>scripts.push(tag.src)}
+    }
+  };
+  context.window=context;
+  runInNewContext(bootstrap,context);
+  const layer=context.dataLayer;
+  assert.equal(layer[0][1],'default');
+  for(const key of ['analytics_storage','ad_storage','ad_user_data','ad_personalization'])
+    assert.equal(layer[0][2][key],'denied');
+  return {scripts,layer};
+}
+for(const options of [{},{search:preview},{saved:'ga'}]){
+  const {scripts,layer}=simulate(options);
+  assert.deepEqual(scripts,['https://www.googletagmanager.com/gtm.js?id=GTM-TEST']);
+  const updates=layer.filter(item=>item[1]==='update');
+  assert.equal(updates.length,options.saved?1:0);
+  if(options.saved){
+    assert.equal(updates[0][2].analytics_storage,'granted');
+    for(const key of ['ad_storage','ad_user_data','ad_personalization']) assert.equal(updates[0][2][key],'denied');
+  }
+}
+for(const options of [{saved:'off'},{saved:'clarity'},{isolated:true},{search:'?item=private'},
+    {navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true},saved:'ga'}])
+  assert.equal(simulate(options).scripts.length,0);
+console.log('PASS consent defaults, single GTM load, opt-outs and isolated pages');

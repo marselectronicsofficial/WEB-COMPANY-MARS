@@ -1,4 +1,4 @@
-// First script in <head>. Basic Consent Mode: do not contact Google before opt-in.
+// First script in <head>. Advanced Consent Mode on public pages. Respect explicit opt-outs.
 (() => {
   const script = document.currentScript;
   const id = script.dataset.google;
@@ -18,6 +18,7 @@
   let permitted = false;
   window.marsConsent = {
     isolated,
+    remember(value) { saved = value; },
     update(enabled) {
       const granted = !blocked && enabled === true;
       if (granted === permitted) return;
@@ -26,29 +27,37 @@
     }
   };
   if (blocked || location.hostname !== "marselectronics.co.id") return;
+  const key = "mars:metrics:v1";
+  let saved;
   try {
-    window.marsConsent.update((localStorage.getItem("mars:metrics:v1") || "").split(",").includes("ga"));
+    saved = localStorage.getItem(key);
+    window.marsConsent.update((saved || "").split(",").includes("ga"));
   } catch { return; }
   // Sync withdrawals across open tabs and back/forward cache restores.
   function sync() {
-    let current = false;
-    try { current = (localStorage.getItem("mars:metrics:v1") || "").split(",").includes("ga"); } catch {}
-    if (current !== permitted) location.reload();
+    try {
+      const current = localStorage.getItem(key);
+      if (current !== saved) {
+        if (permitted && !(current || "").split(",").includes("ga")) window.marsConsent.update(false);
+        location.reload();
+      }
+    } catch { window.marsConsent.update(false); }
   }
   window.addEventListener("storage", e => {
-    if (e.key === "mars:metrics:v1" || e.key === null) sync();
+    if (e.key === key || e.key === null) sync();
   });
   window.addEventListener("pageshow", e => { if (e.persisted) sync(); });
-  if (!permitted || isolated) return;
+  if (isolated || (saved !== null && !permitted)) return;
 
   // Keep the original WhatsApp navigation, but do not expose its query to
   // automatic outbound click listeners. Only the named action is recorded.
   document.addEventListener("click", e => {
     const a = e.target instanceof Element && e.target.closest("a");
-    if (!a || a.hostname !== "wa.me" || !permitted) return;
+    if (!a || a.hostname !== "wa.me") return;
     e.stopImmediatePropagation();
-    window.dispatchEvent(new CustomEvent("mars-wa", {detail:a.hasAttribute("data-vendor")?"mars_vendor":"mars_whatsapp"}));
+    if (permitted) window.dispatchEvent(new CustomEvent("mars-wa", {detail:a.hasAttribute("data-vendor")?"mars_vendor":"mars_whatsapp"}));
   }, true);
+  gtag("set","ads_data_redaction",true);
   gtag("set",{allow_google_signals:false,allow_ad_personalization_signals:false});
   gtag("js",new Date());
   const container = id.startsWith("GTM-");

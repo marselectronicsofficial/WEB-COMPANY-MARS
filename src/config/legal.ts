@@ -43,7 +43,12 @@ const privacy: Record<Lang, LegalDoc> = {
     effectiveLabel: "Berlaku sejak",
     sections: [
       {
-        title: "Analitik opsional", paragraphs:["Jika tersedia, pilih analitik di bagian bawah situs. Google Analytics melalui Google Tag Manager menggunakan cookie untuk mengukur halaman, sumber kunjungan dan klik. Microsoft Clarity dapat merekam interaksi pada halaman Tentang, Korporat dan Portofolio. Keduanya hanya dimuat jika Anda memilihnya. Pilihan tersimpan di peramban dan bisa diubah kapan saja melalui Pilihan analitik. Klik WhatsApp tidak membuktikan pesan telah dikirim."]
+        title: "Analitik dan pilihan Anda",
+        paragraphs: [
+          "Di halaman informasi, Google Tag Manager dapat dimuat sebelum Anda memilih. Google dapat menerima sinyal tanpa cookie analitik, seperti alamat halaman, waktu kunjungan, jenis peramban, dan status persetujuan. Koneksi ke Google juga memperlihatkan alamat IP Anda kepada Google. Penyimpanan cookie iklan, penggunaan data untuk iklan, dan personalisasi iklan tetap dinonaktifkan.",
+          "Jika Anda mengizinkan Google Analytics, kami menggunakan cookie analitik untuk mengukur kunjungan, sumber kunjungan, dan klik. Klik WhatsApp tidak membuktikan pesan terkirim. Di halaman permintaan servis, status servis, dan katalog laptop, pengukuran Google hanya berjalan setelah Anda menyetujuinya, terpisah dari isian formulir dan pesan WhatsApp.",
+          "Pilihan Anda tersimpan di peramban. Gunakan Pilihan analitik di bagian bawah halaman untuk mengubahnya kapan saja. Jika Anda menolak atau mencabut izin, kami berhenti memuat Google Analytics. Kami juga menghormati sinyal Do Not Track dan Global Privacy Control. Jika tersedia, Microsoft Clarity hanya merekam interaksi di halaman Tentang, Korporat, dan Portofolio dengan izin terpisah."
+        ]
       },
       {
         title: "Siapa kami",
@@ -138,7 +143,12 @@ const privacy: Record<Lang, LegalDoc> = {
     effectiveLabel: "Effective from",
     sections: [
       {
-        title: "Optional analytics", paragraphs:["When available, you can opt into Google Analytics cookies via Google Tag Manager for page, referral and click counts or Microsoft Clarity session recording on About, Corporate and Portfolio. Each tool loads only with your permission. Change your saved browser choices in Analytics settings in the footer. A WhatsApp click does not confirm message delivery."]
+        title: "Analytics and your choices",
+        paragraphs: [
+          "On public information pages, Google Tag Manager may load before you choose. Google may receive signals without analytics cookies, such as the page URL, visit time, browser type and consent status. Connecting to Google also exposes your IP address to Google. Advertising storage, use of data for advertising and ad personalization remain disabled.",
+          "If you allow Google Analytics, we use analytics cookies to measure visits, referrals and clicks. A WhatsApp click does not confirm message delivery. On service request, service status and laptop catalog pages, Google measurement only runs with your permission, isolated from form entries and WhatsApp messages.",
+          "Your browser saves your choices. Change them at any time in Analytics settings in the footer. If you decline or withdraw permission, we stop loading Google Analytics. We also honor Do Not Track and Global Privacy Control signals. Where available, Microsoft Clarity records interactions only on About, Corporate and Portfolio pages with separate permission."
+        ]
       },
       {
         title: "Who we are",
