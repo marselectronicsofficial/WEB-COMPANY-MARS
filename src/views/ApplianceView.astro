@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import Icon from "@/components/Icon.astro";
+import {site,waLink,type Lang} from "@/config/site";
+import {homeService} from "@/config/home-service";
+import {href,articleHref} from "@/i18n/routes";
+import {graph,organizationSchema,breadcrumbSchema} from "@/lib/schema";
+interface Props {lang:Lang;kind:"fridge"|"washer"}
+const {lang,kind}=Astro.props;
+const fridge=kind==="fridge";
+const t=(id:string,en:string)=>lang==="id"?id:en;
+const device=fridge?t("kulkas","refrigerator"):t("mesin cuci","washing machine");
+const title=t("Jasa Service "+(fridge?"Kulkas":"Mesin Cuci")+" Panggilan di Depok",fridge?"Refrigerator Repair in Depok":"Washing Machine Repair in Depok");
+const lead=fridge?t("Freezer masih membeku tapi rak bawah hangat? Minta teknisi Mars Electronics memeriksa kulkas di rumah Anda di Depok.","Freezer still cold but the lower shelves feel warm? Request a refrigerator inspection at home in Depok."):t("Air tidak terbuang atau tabung berhenti saat pengeringan? Pesan pemeriksaan mesin cuci di rumah dan konfirmasikan jadwal lewat WhatsApp.","Water will not drain or the drum stops during the spin cycle? Arrange an inspection at home via WhatsApp.");
+const notes=fridge?[
+ t("Sebutkan jenis kulkas, merek dan model jika diketahui.","Include the type, brand and model if known."),
+ t("Ceritakan apakah freezer, ruang bawah, atau keduanya tidak dingin.","Specify whether the freezer, fresh food section or both are warm."),
+ t("Jika ada genangan air, sebutkan letaknya dan kapan mulai terlihat.","Describe where water collects and when you first noticed it.")
+]:[
+ t("Sebutkan merek dan tipe mesin, misalnya dua tabung atau bukaan depan.","Share the brand and type, such as twin tub or front loader."),
+ t("Catat tahap terakhir yang berjalan normal sebelum mesin berhenti mencuci, membilas, atau mengeringkan.","Tell us which stage last worked normally before washing, rinsing or spinning stopped."),
+ t("Apakah air masih tertinggal di tabung? Sertakan kode yang muncul di layar jika ada.","Does water remain in the drum? Include any error code on the display.")
+];
+const guide=fridge?t("kulkas-tidak-dingin","fridge-not-cooling"):t("mesin-cuci-tidak-berputar","washing-machine-not-spinning");
+const message=t("Halo Mars Electronics, saya ingin Home Service untuk "+device+".\nArea di Depok: \nMerek dan tipe: \nKeluhan: \nWaktu kunjungan yang diinginkan: \n","Hello Mars Electronics, I need a "+device+" inspection.\nArea in Depok: \nBrand and model: \nIssue: \nPreferred time: \n")+homeService[lang].request;
+const org=organizationSchema(lang);
+const url=site.url+href(kind,lang);
+const jsonLd=graph([org,{"@type":"Service",name:title,url,description:lead,areaServed:"Depok",provider:{"@id":org["@id"]}},breadcrumbSchema([{name:t("Beranda","Home"),url:site.url+href("home",lang)},{name:t("Layanan","Services"),url:site.url+href("services",lang)},{name:title,url}])]);
+---
+<BaseLayout lang={lang} page={kind} title={title+" | Mars Electronics"} description={lead} jsonLd={jsonLd}>
+ <PageHero variant="guide" icon="wrench" lang={lang} eyebrow="Home Service" color="orange" title={title} lead={lead} crumb={device}>
+   <a class="btn btn-wa mt-6" href={waLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp"/>{t("Cek jadwal teknisi","Check availability")}</a>
+ </PageHero>
+ <section class="container-site grid gap-12 py-16 lg:grid-cols-2 lg:gap-20">
+  <div>
+   <h2 class="text-3xl font-bold text-navy">{t("Apa yang perlu saya sampaikan?","What should I tell the technician?")}</h2>
+   <ol class="mt-6">{notes.map((s,i)=><li class="flex gap-4 border-t border-navy/15 py-4"><span class="font-mono text-blue-700">0{i+1}</span>{s}</li>)}</ol>
+   <a class="link" href={articleHref(guide,lang)}>{fridge?t("Panduan kulkas tidak dingin","Fridge not cooling guide"):t("Panduan mesin cuci tidak bisa spin","Washer not spinning guide")}</a>
+  </div>
+  <div>
+   <h2 class="text-3xl font-bold text-navy">{t("Berapa biaya servis "+device+"?","How much will the repair cost?")}</h2>
+   <p class="mt-6 leading-relaxed">{t("Teknisi memeriksa unit terlebih dahulu. Admin akan menjelaskan biaya perbaikan dan suku cadang jika diperlukan. Pengerjaan dimulai setelah Anda setuju.","We inspect the appliance and explain repair and parts costs before you decide whether to proceed.")}</p>
+   <p class="my-6 border-l-2 border-orange pl-4 leading-relaxed">{homeService[lang].cancellation}</p>
+   <a class="link" href={href("visit",lang)}>{t("Ketentuan kunjungan dan jam buka","Visit terms and opening hours")}</a>
+  </div>
+ </section>
+</BaseLayout>

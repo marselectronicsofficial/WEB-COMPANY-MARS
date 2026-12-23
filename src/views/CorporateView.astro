@@ -66,7 +66,8 @@ const availIcons = ["wrench", "search", "doc", "pin", "ac"] as const;
         <p class="mt-4 leading-relaxed">{lang==="id" ? "CV Mars Electronics terdaftar di AHU pada "+site.legal.registered.id+". NIB terbit pada "+site.legal.nibIssued.id+". Sampaikan nama instansi, daftar dokumen yang diperlukan, dan alamat email kantor untuk koordinasi dengan admin." : "CV Mars Electronics was registered with AHU on "+site.legal.registered.en+". Its business identification number (NIB) was issued on "+site.legal.nibIssued.en+". Send your organisation’s name, document requirements and work email to our team."}</p>
         <a class="link mt-4 inline-flex" href={serviceHref("perangkat-kantor",lang)}>{lang==="id"?"Lihat layanan perangkat kantor":"Explore office equipment repairs"}</a>
       </div>
-      <div class="self-center"><VendorLink lang={lang}/></div>
+      <div class="flex flex-col items-start gap-5 self-center"><VendorLink lang={lang}/>
+      <a class="link" href="/profil-cv-mars-electronics.pdf" download><Icon name="doc" class="inline size-4"/> {lang==="id"?"Unduh profil perusahaan (PDF)":"Company profile (PDF, Indonesian)"}</a></div>
     </div>
   </section>
 

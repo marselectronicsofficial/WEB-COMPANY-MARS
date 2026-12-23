@@ -1,6 +1,8 @@
 import type { Lang } from "@/config/site";
 
 export type PageKey =
+  | "fridge"
+  | "washer"
   | "visit"
   | "laptops"
   | "home"
@@ -19,6 +21,8 @@ export type PageKey =
   | "terms";
 
 const paths: Record<PageKey, Record<Lang, string>> = {
+  fridge: { id: "/layanan/kulkas/", en: "/en/services/refrigerator/" },
+  washer: { id: "/layanan/mesin-cuci/", en: "/en/services/washing-machine/" },
   visit: { id: "/home-service/", en: "/en/home-service/" },
   laptops: { id: "/laptop/", en: "/en/laptops/" },
   home: { id: "/", en: "/en/" },

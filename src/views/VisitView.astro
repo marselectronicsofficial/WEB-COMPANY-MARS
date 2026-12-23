@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero.astro";
 import Icon from "@/components/Icon.astro";
 import {site,waLink,type Lang} from "@/config/site";
 import {homeService} from "@/config/home-service";
-import {href,serviceHref,articleHref} from "@/i18n/routes";
+import {href,serviceHref} from "@/i18n/routes";
 import {graph,organizationSchema,breadcrumbSchema} from "@/lib/schema";
 interface Props {lang:Lang}
 const {lang}=Astro.props;
@@ -23,8 +23,8 @@ const qa=[
 ];
 const jsonLd=graph([org,{"@type":"Service",url,name:title,description:h.description,provider:{"@id":org["@id"]},areaServed:"Depok"},breadcrumbSchema([{name:id?"Beranda":"Home",url:site.url+href("home",lang)},{name:title,url}])]);
 const links=[
- [id?"Kulkas tidak dingin":"Fridge not cooling",articleHref(id?"kulkas-tidak-dingin":"fridge-not-cooling",lang)],
- [id?"Mesin cuci tidak bisa spin":"Washing machine not spinning",articleHref(id?"mesin-cuci-tidak-berputar":"washing-machine-not-spinning",lang)],
+ [id?"Kulkas tidak dingin":"Fridge not cooling",href("fridge",lang)],
+ [id?"Mesin cuci tidak bisa spin":"Washing machine not spinning",href("washer",lang)],
  [id?"TV bersuara tanpa gambar":"TV sound but no picture",serviceHref("tv",lang)],
  [id?"AC bocor atau kurang dingin":"Leaking AC or poor cooling",serviceHref("ac",lang)]
 ];

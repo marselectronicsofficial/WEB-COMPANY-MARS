@@ -1,10 +1,18 @@
 // @ts-check
+import {manifest} from "./scripts/search-manifest.mjs";
+import { loadEnv } from "vite";
 import { defineConfig, envField } from "astro/config";
 import {publishPolicy} from "./scripts/security-headers.mjs";
 import { socialCards } from "./scripts/social-cards.mjs";
 import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 
+const ids=loadEnv(process.env.NODE_ENV || "production",process.cwd(),"PUBLIC_");
+const ga=ids.PUBLIC_GA4_ID;
+const cl=ids.PUBLIC_CLARITY_ID;
+if(ga&&!/^G-[A-Z0-9]+$/.test(ga))throw Error("Invalid GA4 ID");
+if(cl&&!/^[a-z0-9]+$/i.test(cl))throw Error("Invalid Clarity ID");
+const analyticsHosts=[ga&&"https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",cl&&"https://*.clarity.ms https://c.bing.com"].filter(Boolean).join(" ");
 const TURNSTILE = "https://challenges.cloudflare.com";
 // Cloudflare Web Analytics, injected automatically at the edge.
 const CF_BEACON = "https://static.cloudflareinsights.com";
@@ -12,7 +20,7 @@ const CF_RUM = "https://cloudflareinsights.com";
 
 export default defineConfig({
   site: "https://marselectronics.co.id",
-  integrations: [{name:"mars-social-cards",hooks:{"astro:build:done":async()=>{await socialCards();await publishPolicy();}}}],
+  integrations: [{name:"mars-social-cards",hooks:{"astro:build:done":async()=>{await manifest();await socialCards();await publishPolicy();}}}],
   trailingSlash: "always",
   output: "static",
   adapter: cloudflare({
@@ -48,17 +56,17 @@ export default defineConfig({
       algorithm: "SHA-256",
       directives: [
         "default-src 'self'",
-        "img-src 'self' data:",
+        `img-src 'self' data: ${analyticsHosts}`,
         "font-src 'self'",
-        `connect-src 'self' ${TURNSTILE} ${CF_RUM}`,
-        `frame-src https://www.instagram.com ${TURNSTILE} https://www.google.com https://maps.google.com`,
+        `connect-src 'self' ${TURNSTILE} ${CF_RUM} ${analyticsHosts}`,
+        `frame-src 'self' https://www.instagram.com ${TURNSTILE} https://www.google.com https://maps.google.com`,
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
         "upgrade-insecure-requests",
       ],
       scriptDirective: {
-        resources: ["'self'", TURNSTILE, CF_BEACON],
+        resources: ["'self'", TURNSTILE, CF_BEACON,...(ga?["https://www.googletagmanager.com"]:[]),...(cl?["https://www.clarity.ms","https://scripts.clarity.ms"]:[])],
       },
       styleDirective: {
         resources: ["'self'"],

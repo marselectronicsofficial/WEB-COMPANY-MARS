@@ -34,7 +34,7 @@ const jsonLd = graph([
     <div class="container-site">
       <SectionHead eyebrow={p.cases.eyebrow} title={p.cases.title} color="orange" />
       <p class="mt-4 flex max-w-3xl gap-2 text-[0.92rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{p.cases.note}</p>
-      <ul class="case-list mt-10" role="list">
+      <ul id="cases" class="case-list scroll-mt-28 mt-10" role="list">
         {
           repairCases.map((c, i) => (
             <li class="grid gap-4 border-b border-navy/15 py-7 md:grid-cols-[3rem_14rem_1fr_1fr] md:gap-8">

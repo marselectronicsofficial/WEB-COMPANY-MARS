@@ -26,7 +26,7 @@ export type LegalDoc = {
   sections: LegalSection[];
 };
 
-export const effectiveDate = { id: "20 Desember 2026", en: "20 December 2026" } as const;
+export const effectiveDate = { id: "23 Desember 2026", en: "23 December 2026" } as const;
 export const termsUpdated = { id: "22 Desember 2026", en: "22 December 2026" } as const;
 
 const contactLine = {
@@ -42,6 +42,9 @@ const privacy: Record<Lang, LegalDoc> = {
     lead: "Data apa yang kami kumpulkan saat Anda memakai layanan kami, termasuk lewat website dan WhatsApp resmi, untuk apa data itu dipakai, dan apa saja hak Anda.",
     effectiveLabel: "Berlaku sejak",
     sections: [
+      {
+        title: "Analitik opsional", paragraphs:["Jika tersedia, pilih analitik di bagian bawah situs. Google Analytics menggunakan cookie untuk mengukur halaman, sumber kunjungan dan klik. Microsoft Clarity dapat merekam interaksi pada halaman Tentang, Korporat dan Portofolio. Keduanya hanya dimuat jika Anda memilihnya. Pilihan tersimpan di peramban dan bisa diubah kapan saja melalui Pilihan analitik. Klik WhatsApp tidak membuktikan pesan telah dikirim."]
+      },
       {
         title: "Siapa kami",
         paragraphs: [
@@ -134,6 +137,9 @@ const privacy: Record<Lang, LegalDoc> = {
     lead: "What data we collect when you use our services, including through our website and official WhatsApp, what we use it for, and what your rights are.",
     effectiveLabel: "Effective from",
     sections: [
+      {
+        title: "Optional analytics", paragraphs:["When available, you can opt into Google Analytics cookies for page, referral and click counts or Microsoft Clarity session recording on About, Corporate and Portfolio. Each tool loads only with your permission. Change your saved browser choices in Analytics settings in the footer. A WhatsApp click does not confirm message delivery."]
+      },
       {
         title: "Who we are",
         paragraphs: [

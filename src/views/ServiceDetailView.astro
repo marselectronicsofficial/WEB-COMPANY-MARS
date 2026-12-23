@@ -146,6 +146,11 @@ const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
       <a class="btn btn-outline bg-white text-navy" href={href("contact",lang)+"#map-title"}><Icon name="pin"/>{lang==="id"?"Rute ke bengkel":"Workshop directions"}</a>
     </div>
   </PageHero>
+  {slug==="smartphone" && <div class="container-site pt-8"><a class="link" href={href("portfolio",lang)+"#cases"}>{lang==="id"?"Lihat kasus ASUS ROG Phone 5 mati total dan LG V50S yang terus restart":"See past repairs for a dead ASUS ROG Phone 5 and a restarting LG V50S"}</a></div>}
+  {slug==="rumah-tangga" && <nav class="container-site flex flex-wrap gap-5 pt-8" aria-label={lang==="id"?"Layanan khusus":"Appliance repairs"}>
+    <a class="btn btn-soft" href={href("fridge",lang)}>{lang==="id"?"Servis kulkas":"Refrigerator repair"}</a>
+    <a class="btn btn-soft" href={href("washer",lang)}>{lang==="id"?"Servis mesin cuci":"Washing machine repair"}</a>
+  </nav>}
 
   <!-- Quick answers (AEO): question headings with one-paragraph answers -->
   <section class="border-b border-line py-14 sm:py-16 lg:py-20" aria-labelledby="quick-answers">

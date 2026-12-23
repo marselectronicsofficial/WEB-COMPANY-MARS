@@ -1,3 +1,6 @@
+import {analytics} from "./analytics";
+const metricsRoot=document.querySelector<HTMLElement>("[data-analytics]");
+if(metricsRoot)analytics(metricsRoot);
 /**
  * Site-wide progressive enhancements. Everything degrades gracefully:
  * without JS all content is visible and all links work.
@@ -220,6 +223,7 @@ if (ratingEls.length || countEls.length) {
 
 // Local event queue only. Never include the message, ticket, query string or URL.
 function marsEvent(event:string){
+  document.dispatchEvent(new CustomEvent("mars-action",{detail:event}));
   const w=window as Window & {dataLayer?:Record<string,string>[]};
   (w.dataLayer??=[]).push({event,language:document.documentElement.lang});
 }
@@ -227,7 +231,7 @@ function marsEvent(event:string){
 document.addEventListener("click",e=>{
   const link=e.target instanceof Element?e.target.closest("a"):null;
   if(!link)return;
-  if(link.hostname==="wa.me")marsEvent(link.hasAttribute("data-open-wa")?"mars_service_whatsapp":/^\/(laptop|en\/laptops)\//.test(location.pathname)?"mars_laptop_inquiry":"mars_whatsapp");
+  if(link.hostname==="wa.me")marsEvent(link.hasAttribute("data-vendor")?"mars_vendor":link.hasAttribute("data-open-wa")?"mars_service_whatsapp":/^\/(laptop|en\/laptops)\//.test(location.pathname)?"mars_laptop_inquiry":"mars_whatsapp");
   if(link.hostname==="www.instagram.com")marsEvent("mars_instagram");
   if(link.hostname==="maps.app.goo.gl")marsEvent("mars_directions");
 });

@@ -112,6 +112,8 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push("## Halaman utama");
   out.push("");
   out.push(`- [Beranda](${abs(href("home", "id"))}): profil singkat, cerita pelanggan, layanan dan lokasi`);
+  out.push(`- [Servis kulkas](${abs(href("fridge","id"))}) dan [servis mesin cuci](${abs(href("washer","id"))}) di Depok`);
+  out.push(`- [Profil perusahaan PDF](${abs("/profil-cv-mars-electronics.pdf")})`);
   out.push(`- [Home Service](${abs(href("visit","id"))}): kunjungan di Depok, cara pesan dan ketentuan pembatalan`);
   out.push(`- [Dokumen vendor](${abs(href("corporate","id"))}#vendor): permintaan dokumen dan penawaran tertulis dari ${site.legalName}`);
   out.push(`- [Tentang](${abs(href("about", "id"))}): sejarah sejak ${site.since}, tim teknisi, legalitas badan usaha`);

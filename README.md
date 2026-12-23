@@ -1,3 +1,5 @@
+> **V24** · [Panduan analitik, IndexNow dan rilis](V24.md). [Profil CV Mars Electronics](public/profil-cv-mars-electronics.pdf).
+
 > **V23** · [Panduan rilis](RILIS-V23.md). Pengajuan servis, katalog, dan cek status menggunakan WhatsApp. Petunjuk formulir email berikut hanya berlaku untuk versi lama. Gunakan Node 24.
 
 # Mars Electronics: official website
