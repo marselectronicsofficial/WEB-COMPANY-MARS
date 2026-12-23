@@ -18,7 +18,8 @@ window.addEventListener("message", e => {
     source = data.source;
     document.title = data.title || data.path;
     const container = data.id.startsWith("GTM-");
-    gtag("consent", "default", {analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+    gtag("consent", "default", {analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+    gtag("consent","update",{analytics_storage:"granted"});
     gtag("js", new Date());
     gtag("set", {
       page_location: window.origin + data.path, page_referrer: "", page_title: document.title,

@@ -10,6 +10,16 @@ const pages=(await readdir(root,{recursive:true})).filter(x=>x.endsWith('.html')
 assert.ok(pages.includes('index.html'));
 for(const page of pages){
  const html=await readFile(root+'/'+page,'utf8');
+ const google=html.match(/data-ga="([^"]+)"/)?.[1];
+ if(google && !html.includes('content="noindex, follow"')){
+  const head=html.split("</head>")[0];
+  assert.equal(head.match(/<script[^>]*>/)?.[0].includes('src="/google-consent.js"'),true,page);
+  assert.equal(html.split('src="/google-consent.js"').length,2,page);
+  assert.ok(head.includes('data-google="'+google+'"'),page);
+  assert.ok(!head.includes('src="https://www.googletagmanager.com/'),page);
+  if(/^(?:permintaan-servis|cek-status|laptop|en\/(?:request-service|check-status|laptops))\//.test(page))
+    assert.ok(head.includes('data-isolate="yes"'),page);
+ }
  const csp=html.match(/<meta http-equiv="content-security-policy" content="([^"]+)"/i)?.[1];
  assert.ok(csp,page);
  assert.equal(header[0].trim(),"Content-Security-Policy: "+csp.replace(/;\s*$/,'')+"; frame-ancestors 'none'",page);

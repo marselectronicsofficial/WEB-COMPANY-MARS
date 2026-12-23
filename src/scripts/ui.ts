@@ -221,11 +221,9 @@ if (ratingEls.length || countEls.length) {
     .catch(() => {});
 }
 
-// Local event queue only. Never include the message, ticket, query string or URL.
+// Never include the message, ticket, query string or URL.
 function marsEvent(event:string){
   document.dispatchEvent(new CustomEvent("mars-action",{detail:event}));
-  const w=window as Window & {dataLayer?:Record<string,string>[]};
-  (w.dataLayer??=[]).push({event,language:document.documentElement.lang});
 }
 
 document.addEventListener("click",e=>{
