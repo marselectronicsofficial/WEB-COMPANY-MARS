@@ -114,14 +114,7 @@ const jsonLd = graph([
     { name: service.name[lang], url: pageUrl },
   ]),
 ]);
-const clip = (text: string, max = 165) => (text.length <= max ? text : `${text.slice(0, text.lastIndexOf(" ", max - 1))}…`);
-const metaDesc = lang==="id" && slug==="laptop-komputer"
-  ? "Cari jasa service laptop terdekat di Depok? Cek rute ke workshop Mars di Cilodong, lihat layanan untuk laptop mati total atau layar gelap, dan ajukan servis."
-  : clip(
-  lang === "id"
-    ? `${service.name[lang]} di Cilodong, Depok. ${service.summary[lang]} Bergaransi.`
-    : `${service.name[lang]} in Cilodong, Depok. ${service.summary[lang]} Warranty included.`,
-);
+const metaDesc = service.metaDescription[lang];
 const waMsg = `${t.wa.general.split("\n")[0]}\n\n${service.name[lang]}: `;
 ---
 

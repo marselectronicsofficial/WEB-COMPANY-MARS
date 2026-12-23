@@ -181,7 +181,7 @@ export const id = {
   about: {
     title: "Profil dan Legalitas CV Mars Electronics | Cilodong, Depok",
     description:
-      "Profil CV Mars Electronics: usaha perbaikan elektronik di Cilodong, Depok sejak 2011, terdaftar sebagai CV sejak 2021. Ditangani teknisi berpengalaman, bergaransi.",
+      "Kenali CV Mars Electronics di Cilodong, Depok. Kami melayani servis elektronik sejak 2011. Lihat legalitas usaha dan minta dokumen vendor.",
     heading: "Profil CV Mars Electronics",
     lead: "Sejak 2011, bengkel kami di Cilodong, Depok, melayani perbaikan elektronik untuk pelanggan perorangan, kantor, dan institusi.",
     overview: {
@@ -386,7 +386,7 @@ export const id = {
   contact: {
     title: "Alamat & Jam Buka Mars Electronics di Cilodong, Depok",
     description:
-      `Hubungi Mars Electronics melalui WhatsApp 0851-7673-0848 atau mars@marselectronics.co.id. Workshop di Sukamaju, Cilodong, Kota Depok, buka setiap hari ${site.hours.open.replace(":",".")} sampai ${site.hours.close.replace(":",".")} WIB.`,
+      `Hubungi Mars Electronics di WhatsApp ${site.contact.phoneDisplay}. Workshop di Sukamaju, Cilodong, Depok buka setiap hari pukul ${site.hours.open.replace(":",".")}–${site.hours.close.replace(":",".")} WIB.`,
     heading: "Lokasi dan kontak Mars Electronics",
     lead: "Mencari tempat service elektronik terdekat di Depok? Cek rute ke bengkel kami di Sukamaju, Cilodong, atau tanyakan jadwal kunjungan teknisi.",
     mapTitle: "Lokasi workshop",

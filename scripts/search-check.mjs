@@ -30,7 +30,16 @@ for(const url of urls){
  assert.equal(graph.filter(x=>x["@id"]===origin+"/#organization").length,1,url);
  assert.ok(graph.some(x=>x["@type"]==="WebPage"&&x.url===url),url);
  const title=html.match(/<title>(.+?)<\/title>/s)?.[1],desc=html.match(/name="description" content="([^"]+)"/)?.[1];
- assert.ok(title&&desc,url);titles.add(title);descs.add(desc);
+ assert.ok(title&&desc,url);
+ assert.equal((html.match(/<meta name="description"/g)??[]).length,1,url);
+ const decoded=desc.replace(/&(?:amp|quot|apos|lt|gt|#\d+|#x[0-9a-f]+);/gi,"_").trim();
+ const length=Array.from(decoded).length;
+ assert.ok(length>=25 && length<=160, url+" description length "+length+" (expected 25–160)");
+ assert.ok(!decoded.endsWith("…"),url+" truncated description");
+ for(const attr of ['property="og:description"','name="twitter:description"']){
+   assert.ok(html.includes(attr+' content="'+desc+'"'),url+" "+attr);
+ }
+ titles.add(title);descs.add(desc);
  const img=html.match(/property="og:image" content="([^"]+)"/)[1];
  assert.ok(img.startsWith(origin+"/social/")&&html.includes('name="twitter:image" content="'+img+'"'),url);
  const meta=await sharp(await load(new URL(img).pathname,true)).metadata();

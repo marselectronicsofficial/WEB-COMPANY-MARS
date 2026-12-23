@@ -1,6 +1,6 @@
 ---
 title: "Signs Your Air Conditioner Needs Cleaning, and How Often to Service It"
-description: "How to tell when your AC is overdue for a clean, the simple upkeep you can safely do yourself, and why regular servicing costs less than waiting for a breakdown."
+description: "Learn how to spot signs your AC needs cleaning, what maintenance you can do at home and when to schedule professional servicing in Depok."
 lang: "en"
 slug: "signs-your-ac-needs-cleaning"
 translationKey: "tanda-ac-perlu-dicuci"

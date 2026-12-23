@@ -179,7 +179,7 @@ export const en: Dict = {
   about: {
     title: "About Mars Electronics | CV Mars Electronics, Depok",
     description:
-      "Company profile of CV Mars Electronics: an electronics repair business in Cilodong, Depok, operating since 2011, registered in 2021. Experienced technicians and a warranty on every repair.",
+      "CV Mars Electronics has repaired electronics in Cilodong, Depok since 2011. View our company registration details and request vendor documents.",
     heading: "About Mars Electronics",
     lead: "Our workshop in Cilodong, Depok has repaired electronics since 2011. We serve individuals, offices and institutions.",
     overview: {
@@ -245,7 +245,7 @@ export const en: Dict = {
   services: {
     title: "Electronics Repair Services in Depok | Mars Electronics",
     description:
-      "Laptop, computer, smartphone, TV, household electronics, air conditioner and office equipment repairs in Cilodong, Depok. Diagnosis first, clear estimates, warranty included.",
+      "Explore laptop, phone, TV, AC and appliance repairs in Cilodong, Depok. Get a diagnosis and a cost estimate before deciding on repairs.",
     heading: "Electronics repair services in Depok",
     lead: "We repair devices that develop problems. For air conditioners, we also offer cleaning and scheduled servicing.",
     process: {
@@ -274,7 +274,7 @@ export const en: Dict = {
   corporate: {
     title: "Electronics Repair for Companies & Institutions in Depok | Mars Electronics",
     description:
-      "Mars Electronics is open to electronics repair and scheduled AC servicing partnerships with offices, schools, universities, hotels, healthcare facilities and institutions in Depok.",
+      "Need office equipment repairs or scheduled AC servicing in Depok? Request a written quote and vendor documents from CV Mars Electronics.",
     heading: "For companies & institutions",
     lead: "Electronic equipment repair with a clear diagnosis, written quotations and communication you can rely on.",
     intro: [

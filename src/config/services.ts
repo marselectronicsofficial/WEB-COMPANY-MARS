@@ -13,6 +13,7 @@ export interface Service {
   name: { id: string; en: string };
   /** Search-style page heading, e.g. "Servis TV di Depok" (SEO/AEO). */
   keyword: { id: string; en: string };
+  metaDescription: { id: string; en: string };
   /** Short noun used in question headings, e.g. "TV", "HP". */
   noun: { id: string; en: string };
   /** Other words people search with; used in copy and llms.txt. */
@@ -24,6 +25,10 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "laptop-komputer",
+    metaDescription: {
+      id: "Cari jasa service laptop terdekat di Depok? Cek rute ke workshop Mars di Cilodong, lihat layanan untuk laptop mati total atau layar gelap, dan ajukan servis.",
+      en: "Laptop or desktop PC not turning on? Mars Electronics in Cilodong, Depok checks power, screen and mainboard faults before quoting for repairs.",
+    },
     icon: "laptop",
     periodic: false,
     name: { id: "Servis Laptop & Komputer", en: "Laptop & Computer Repair" },
@@ -41,6 +46,10 @@ export const services: Service[] = [
   },
   {
     slug: "smartphone",
+    metaDescription: {
+      id: "HP mati total, bootloop, atau terus restart? Konsultasikan keluhan dan jadwalkan pemeriksaan di workshop Mars Electronics, Cilodong, Depok.",
+      en: "Phone stuck in a boot loop, restarting or unable to turn on? Contact Mars Electronics in Cilodong, Depok to arrange a smartphone inspection.",
+    },
     icon: "phone",
     periodic: false,
     name: { id: "Servis Smartphone & Perangkat Komunikasi", en: "Smartphone & Communication Device Repair" },
@@ -58,6 +67,10 @@ export const services: Service[] = [
   },
   {
     slug: "tv",
+    metaDescription: {
+      id: "Servis TV & Elektronik Konsumen di Cilodong, Depok. Perbaikan TV LED, LCD dan perangkat audio-video untuk rumah maupun ruang usaha. Bergaransi.",
+      en: "TV has sound but no picture? Contact Mars Electronics in Cilodong, Depok for TV repairs or arrange a home visit for a large screen.",
+    },
     icon: "tv",
     periodic: false,
     name: { id: "Servis TV & Elektronik Konsumen", en: "TV & Consumer Electronics Repair" },
@@ -75,6 +88,10 @@ export const services: Service[] = [
   },
   {
     slug: "rumah-tangga",
+    metaDescription: {
+      id: "Servis kulkas, mesin cuci dan peralatan dapur di Depok. Jelaskan keluhan lewat WhatsApp untuk menjadwalkan kunjungan teknisi Mars Electronics.",
+      en: "Book a home visit in Depok for a fridge that will not cool or a washing machine that will not spin. Tell Mars Electronics the model and symptoms.",
+    },
     icon: "home",
     periodic: false,
     name: { id: "Servis Elektronik Rumah Tangga", en: "Home Electronics Repair" },
@@ -92,6 +109,10 @@ export const services: Service[] = [
   },
   {
     slug: "ac",
+    metaDescription: {
+      id: "Servis AC di Cilodong, Depok. Cuci AC, servis berkala, pemeriksaan, dan perbaikan bila ditemukan kerusakan. Bergaransi.",
+      en: "Air Conditioner Service in Cilodong, Depok. AC cleaning, scheduled servicing, inspection, and repair whenever a fault is found. Warranty included.",
+    },
     icon: "ac",
     periodic: true,
     name: { id: "Servis AC", en: "Air Conditioner Service" },
@@ -109,6 +130,10 @@ export const services: Service[] = [
   },
   {
     slug: "perangkat-kantor",
+    metaDescription: {
+      id: "Servis komputer, monitor dan proyektor kantor di Depok. Kirim jumlah perangkat dan keluhan ke Mars Electronics untuk meminta penawaran tertulis.",
+      en: "Arrange computer, monitor and projector repairs for your office in Depok. Send the device count and symptoms to Mars Electronics for a quote.",
+    },
     icon: "office",
     periodic: false,
     name: { id: "Servis Perangkat Elektronik Kantor", en: "Office Electronics Repair" },
@@ -126,6 +151,10 @@ export const services: Service[] = [
   },
   {
     slug: "lainnya",
+    metaDescription: {
+      id: "Perbaikan Elektronik Lainnya di Cilodong, Depok. Perangkat Anda tidak ada di daftar? Konsultasikan dulu, kami periksa apakah bisa ditangani. Bergaransi.",
+      en: "General Electronics Repair in Cilodong, Depok. Device not listed? Ask us first and we will check whether we can take it on. Warranty included.",
+    },
     icon: "chip",
     periodic: false,
     name: { id: "Perbaikan Elektronik Lainnya", en: "General Electronics Repair" },
