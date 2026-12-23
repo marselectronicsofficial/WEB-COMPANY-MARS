@@ -34,9 +34,11 @@ export function analytics(root:HTMLElement) {
   if(!ga?.checked || !/^\/[a-z0-9/-]*$/.test(path) || document.querySelector<HTMLMetaElement>('meta[name=robots]')?.content.includes('noindex'))return;
   // Isolate Google tag from all forms and outbound URLs, including wa.me drafts.
   const frame=document.createElement("iframe");
-  frame.hidden=true;
+  frame.className="sr-only";
+  frame.setAttribute("aria-hidden","true");
+  frame.tabIndex=-1;
   frame.referrerPolicy="no-referrer";
-  frame.srcdoc='<!DOCTYPE html><html><head><meta name="referrer" content="no-referrer"><script src="/metrics.js"></script></head><body></body></html>';
+  frame.src="/metrics-frame/";
   const channel=new MessageChannel();
   frame.onload=()=>frame.contentWindow?.postMessage("metrics",location.origin,[channel.port2]);
   document.body.append(frame);
@@ -49,6 +51,6 @@ export function analytics(root:HTMLElement) {
     if(host===location.hostname && previous && [...known,"other","direct"].includes(previous))source=previous;
     sessionStorage.setItem(key,source);
   }catch{}
-  channel.port1.postMessage({id:root.dataset.ga,path,source,language:document.documentElement.lang});
+  channel.port1.postMessage({id:root.dataset.ga,path,source,title:document.title,language:document.documentElement.lang});
   document.addEventListener("mars-action",e=>channel.port1.postMessage((e as CustomEvent).detail));
 }

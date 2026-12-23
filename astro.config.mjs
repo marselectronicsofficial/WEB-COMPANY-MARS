@@ -1,4 +1,5 @@
 // @ts-check
+import {defaultContainer} from "./analytics-config.mjs";
 import {manifest} from "./scripts/search-manifest.mjs";
 import { loadEnv } from "vite";
 import { defineConfig, envField } from "astro/config";
@@ -8,11 +9,13 @@ import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 
 const ids=loadEnv(process.env.NODE_ENV || "production",process.cwd(),"PUBLIC_");
+const gtm=ids.PUBLIC_GTM_ID??defaultContainer;
+if(gtm&&!/^GTM-[A-Z0-9]+$/.test(gtm))throw Error("Invalid GTM container");
 const ga=ids.PUBLIC_GA4_ID;
 const cl=ids.PUBLIC_CLARITY_ID;
 if(ga&&!/^G-[A-Z0-9]+$/.test(ga))throw Error("Invalid GA4 ID");
 if(cl&&!/^[a-z0-9]+$/i.test(cl))throw Error("Invalid Clarity ID");
-const analyticsHosts=[ga&&"https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",cl&&"https://*.clarity.ms https://c.bing.com"].filter(Boolean).join(" ");
+const analyticsHosts=cl?"https://*.clarity.ms https://c.bing.com":"";
 const TURNSTILE = "https://challenges.cloudflare.com";
 // Cloudflare Web Analytics, injected automatically at the edge.
 const CF_BEACON = "https://static.cloudflareinsights.com";
@@ -66,7 +69,7 @@ export default defineConfig({
         "upgrade-insecure-requests",
       ],
       scriptDirective: {
-        resources: ["'self'", TURNSTILE, CF_BEACON,...(ga?["https://www.googletagmanager.com"]:[]),...(cl?["https://www.clarity.ms","https://scripts.clarity.ms"]:[])],
+        resources: ["'self'", TURNSTILE, CF_BEACON,...(cl?["https://www.clarity.ms","https://scripts.clarity.ms"]:[])],
       },
       styleDirective: {
         resources: ["'self'"],

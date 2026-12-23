@@ -1,0 +1,2 @@
+/* An empty tracking frame must not register as a fully scrolled article. */
+body { min-height: 10000px; }

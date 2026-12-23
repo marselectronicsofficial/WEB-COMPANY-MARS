@@ -1,8 +1,10 @@
 ---
+import {defaultContainer} from "../../analytics-config.mjs";
 import type { Lang } from "@/config/site";
 interface Props {lang: Lang}
 const id=Astro.props.lang==="id";
-const ga=import.meta.env.PUBLIC_GA4_ID || "";
+const gtm=import.meta.env.PUBLIC_GTM_ID ?? defaultContainer;
+const ga=gtm || import.meta.env.PUBLIC_GA4_ID || "";
 const clarity=import.meta.env.PUBLIC_CLARITY_ID || "";
 ---
 {(ga||clarity) && <div data-analytics data-ga={ga} data-clarity={clarity}>
@@ -10,7 +12,7 @@ const clarity=import.meta.env.PUBLIC_CLARITY_ID || "";
   <dialog class="m-auto w-[min(92vw,27rem)] rounded-xl bg-white p-6 text-base text-navy backdrop:bg-black/50" aria-labelledby="metrics-title">
     <h2 id="metrics-title" class="text-xl font-bold">{id?"Pilihan analitik":"Analytics settings"}</h2>
     <p class="my-4">{id?"Semua pilihan bersifat opsional. Anda tetap bisa memesan servis jika menolak.":"All options are optional. You can still request service if you decline."}</p>
-    {ga && <label class="mb-4 block"><input type="checkbox" name="ga"/> Google Analytics 4 · {id?"Cookie, asal kunjungan dan klik WhatsApp":"Cookies, traffic sources and WhatsApp clicks"}</label>}
+    {ga && <label class="mb-4 block"><input type="checkbox" name="ga"/> {gtm?"Google Analytics 4 (Google Tag Manager)":"Google Analytics 4"} · {id?"Cookie, asal kunjungan dan klik WhatsApp":"Cookies, traffic sources and WhatsApp clicks"}</label>}
     {clarity && <label class="mb-4 block"><input type="checkbox" name="clarity"/> Microsoft Clarity · {id?"Cookie dan rekaman interaksi di halaman informasi":"Cookies and session replay on information pages"}</label>}
     <div class="flex flex-wrap gap-3">
       <button type="button" class="btn btn-soft" data-deny>{id?"Tolak semua":"Reject all"}</button>

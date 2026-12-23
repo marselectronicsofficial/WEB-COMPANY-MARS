@@ -25,3 +25,15 @@ for(const host of ['marselectronics.co.id','www.marselectronics.co.id']){
 }
 assert.equal(secureLocation(new Request('http://localhost/')),null);
 console.log('PASS',pages.length,'HTML policies, Worker routing, redirects, HTTPS and local preview.');
+
+const {measurementFrame}=await import('../src/metrics-frame.js');
+const frame=measurementFrame();
+assert.equal(frame.headers.get('X-Frame-Options'),'SAMEORIGIN');
+assert.equal(frame.headers.get('X-Robots-Tag'),'noindex, nofollow');
+assert.equal(frame.headers.get('Referrer-Policy'),'no-referrer');
+const policy=frame.headers.get('Content-Security-Policy');
+assert.match(policy,/frame-ancestors 'self'/);
+assert.doesNotMatch(policy,/unsafe-inline|unsafe-eval/);
+assert.match(header[0],/frame-ancestors 'none'/);
+assert.doesNotMatch(await frame.text(),/googletagmanager|wa\.me|<form/);
+console.log("PASS analytics frame isolation policy");
