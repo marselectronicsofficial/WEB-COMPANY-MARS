@@ -13,7 +13,7 @@ const clarity=import.meta.env.PUBLIC_CLARITY_ID || "";
     <h2 id="metrics-title" class="text-xl font-bold">{id?"Pilihan analitik":"Analytics settings"}</h2>
     {ga && <p class="my-4">{id?"Sebelum Anda memilih, Google dapat menerima sinyal kunjungan tanpa cookie analitik di halaman informasi. Jika Anda menolak, kami berhenti memuat Google Analytics. Layanan tetap tersedia.":"Before you choose, Google may receive visit signals without analytics cookies on public information pages. If you decline, we stop loading Google Analytics. Services remain available."}</p>}
     {ga && <label class="mb-4 block"><input type="checkbox" name="ga"/> {gtm?"Google Analytics 4 (Google Tag Manager)":"Google Analytics 4"} · {id?"Cookie, asal kunjungan dan klik WhatsApp":"Cookies, traffic sources and WhatsApp clicks"}</label>}
-    {clarity && <label class="mb-4 block"><input type="checkbox" name="clarity"/> Microsoft Clarity · {id?"Cookie dan rekaman interaksi di halaman informasi":"Cookies and session replay on information pages"}</label>}
+    {clarity && <label class="mb-4 block"><input type="checkbox" name="clarity"/> Microsoft Clarity · {id?"Cookie dan rekaman interaksi di Tentang dan Portofolio":"Cookies and session replay on About and Portfolio"}</label>}
     <div class="flex flex-wrap gap-3">
       <button type="button" class="btn btn-soft" data-deny>{id?"Tolak semua":"Reject all"}</button>
       <button type="button" class="btn btn-soft" data-save>{id?"Simpan pilihan":"Save choices"}</button>

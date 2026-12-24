@@ -7,7 +7,7 @@ window.addEventListener("message", e => {
   let source;
   e.ports[0].onmessage = ({data}) => {
     if (ready) {
-      if (typeof data === "string" && /^mars_(service_whatsapp|whatsapp|vendor|laptop_inquiry|directions|instagram)$/.test(data)) {
+      if (typeof data === "string" && /^mars_(service_whatsapp|quote_whatsapp|whatsapp|vendor|laptop_inquiry|directions|instagram)$/.test(data)) {
         gtag("event", data, {traffic_group:source});
       }
       return;

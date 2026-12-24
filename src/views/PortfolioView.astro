@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { site, type Lang } from "@/config/site";
-import { repairCases } from "@/config/track-record";
+import { repairCases, caseTypes, deviceTypes } from "@/config/track-record";
 import { useT } from "@/i18n";
 import { href } from "@/i18n/routes";
 import { graph, breadcrumbSchema } from "@/lib/schema";
@@ -19,6 +19,10 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 const p = t.portfolio;
+const devices = [...new Set(repairCases.map(c=>c.kind))];
+const byDevice = devices.length>1;
+const categories = byDevice ? devices.map(key=>[key,deviceTypes[key][lang]]) :
+  [...new Set(repairCases.map(c=>c.issue))].map(key=>[key,caseTypes[key][lang]]);
 const jsonLd = graph([
   breadcrumbSchema([
     { name: t.common.breadcrumbHome, url: new URL(href("home", lang), site.url).href },
@@ -34,10 +38,15 @@ const jsonLd = graph([
     <div class="container-site">
       <SectionHead eyebrow={p.cases.eyebrow} title={p.cases.title} color="orange" />
       <p class="mt-4 flex max-w-3xl gap-2 text-[0.92rem] text-muted"><Icon name="doc" class="mt-0.5 size-4 shrink-0" />{p.cases.note}</p>
+      {categories.length>1 && <div hidden class="topic-filter mt-8" role="group" aria-label={lang==="id"?"Filter kasus":"Filter cases"}>
+        <button type="button" aria-pressed="true" aria-controls="cases" data-topic="">{lang==="id"?"Semua":"All"} ({repairCases.length})</button>
+        {categories.map(([key,title])=><button type="button" aria-controls="cases" aria-pressed="false" data-topic={key}>{title}</button>)}
+      </div>}
+      <p role="status" class="sr-only" data-case-count></p>
       <ul id="cases" class="case-list scroll-mt-28 mt-10" role="list">
         {
           repairCases.map((c, i) => (
-            <li class="grid gap-4 border-b border-navy/15 py-7 md:grid-cols-[3rem_14rem_1fr_1fr] md:gap-8">
+            <li data-category={byDevice?c.kind:c.issue} class="grid gap-4 border-b border-navy/15 py-7 md:grid-cols-[3rem_14rem_1fr_1fr] md:gap-8">
               <span class="font-mono text-[0.8rem] text-muted">{String(i + 1).padStart(2, "0")}</span>
               <h3 class="text-[1.25rem] font-bold !text-navy">{c.device}</h3>
               <dl class="contents">
@@ -66,14 +75,14 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="py-16 sm:py-20 lg:py-24">
+  {site.gallery.length>0 && <section class="py-16 sm:py-20 lg:py-24">
     <div class="container-site">
       <SectionHead eyebrow={p.documentation.eyebrow} title={p.documentation.title} color="blue" />
       <div class="mt-10">
-        <Gallery lang={lang} emptyText={p.documentation.empty} />
+        <Gallery lang={lang} />
       </div>
     </div>
-  </section>
+  </section>}
 
   <CtaBand lang={lang} />
 </BaseLayout>

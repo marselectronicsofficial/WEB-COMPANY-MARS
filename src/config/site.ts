@@ -127,9 +127,12 @@ export const site = {
 
   /**
    * Real workshop or repair photos. Add entries as files arrive in
-   * public/images/work/. Leave empty to show the "documentation in progress" state.
+   * public/images/work/. Leave empty to hide the gallery.
    */
-  gallery: [] as { src: string; width: number; height: number; alt: { id: string; en: string } }[],
+  // Only approved photographs. An optional matched before photo enables comparison.
+  gallery: [] as { src: string; width: number; height: number; alt: { id: string; en: string };
+    before?: { src: string; alt: { id: string; en: string } }
+  }[],
 } as const;
 
 export type Lang = "id" | "en";

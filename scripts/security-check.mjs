@@ -17,7 +17,7 @@ for(const page of pages){
   assert.equal(html.split('src="/google-consent.js"').length,2,page);
   assert.ok(head.includes('data-google="'+google+'"'),page);
   assert.ok(!head.includes('src="https://www.googletagmanager.com/'),page);
-  if(/^(?:permintaan-servis|cek-status|laptop|en\/(?:request-service|check-status|laptops))\//.test(page))
+  if(/^(?:permintaan-servis|cek-status|laptop|korporat|en\/(?:request-service|check-status|laptops|corporate))\//.test(page))
     assert.ok(head.includes('data-isolate="yes"'),page);
  }
  const csp=html.match(/<meta http-equiv="content-security-policy" content="([^"]+)"/i)?.[1];
@@ -99,3 +99,13 @@ for(const options of [{saved:'off'},{saved:'clarity'},{isolated:true},{search:'?
     {navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true},saved:'ga'}])
   assert.equal(simulate(options).scripts.length,0);
 console.log('PASS consent defaults, single GTM load, opt-outs and isolated pages');
+
+for(const path of ['korporat','en/corporate']){
+ const html=await readFile(root+'/'+path+'/index.html','utf8');
+ const quote=html.match(/<form[^>]*data-quotation[\s\S]*?<\/form>/)?.[0];
+ assert.ok(quote && quote.includes('data-quote-review') && quote.includes('data-quote-link'));
+ assert.doesNotMatch(quote,/<(?:input|textarea)\b[^>]*\sname=/i);
+ assert.match(html,/data-quote-fallback[^>]+href="https:\/\/wa\.me\//);
+ assert.match(html,/id="quotation"/);
+}
+console.log("PASS corporate quote, local drafts and WhatsApp fallback");

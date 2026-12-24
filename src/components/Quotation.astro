@@ -1,0 +1,37 @@
+---
+import {site, waLink, type Lang} from "@/config/site";
+import Icon from "./Icon.astro";
+interface Props {lang: Lang}
+const id=Astro.props.lang==="id";
+const intro=id?"Halo CV Mars Electronics, kami ingin meminta penawaran tertulis untuk servis perangkat berikut.":"Hello CV Mars Electronics, please provide a written quotation for the following repairs.";
+const fields=id?["Nama instansi","Lokasi pemeriksaan","Perangkat dan jumlah unit","Kendala atau kebutuhan"]:["Organisation","Inspection location","Equipment and quantities","Issues or requirements"];
+const draft=[intro,...fields.map(f=>f+": ")].join("\n");
+---
+<section id="quotation" class="scroll-mt-28 bg-section py-14 sm:py-20" aria-labelledby="quote-title">
+  <div class="container-site grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <div>
+      <p class="eyebrow eyebrow-blue">{id?"Pengadaan":"Procurement"}</p>
+      <h2 class="mt-4 text-3xl font-bold text-navy" id="quote-title">{id?"Minta penawaran tertulis":"Request a written quote"}</h2>
+      <p class="mt-5 max-w-md leading-relaxed">{id?"Buat satu daftar untuk semua perangkat. Tim Mars akan mengonfirmasi kapasitas dan jadwal pemeriksaan sebelum menyusun penawaran.":"List all devices in one request. We’ll confirm capacity and an inspection date before preparing a quote."}</p>
+      <a href="#vendor" class="profile-link mt-4">{id?"Perlu dokumen vendor?":"Need vendor documents?"}<Icon name="arrow" class="size-4"/></a>
+    </div>
+    <div class="min-w-0">
+      <a data-quote-fallback class="btn btn-wa" href={waLink(draft)} rel="noopener noreferrer" target="_blank"><Icon name="whatsapp"/> {id?"Minta penawaran via WhatsApp":"Request a quote via WhatsApp"}</a>
+      <form hidden data-quotation data-intro={intro} data-phone={site.contact.whatsapp} autocomplete="off">
+        <div class="grid gap-5 sm:grid-cols-2">
+          {fields.map((field,i)=><label class:list={["min-w-0",i>1 && "sm:col-span-2"]}>
+            <span class="field-label">{field}</span>
+            {i<2?<input class="field" required maxlength="90" pattern=".*\S.*" placeholder={i===1?(id?"Kecamatan atau kota":"District or city"):undefined}/>:
+              <textarea class="field" rows="2" required maxlength="320" placeholder={i===2?(id?"Contoh: 3 laptop, 1 proyektor":"Example: 3 laptops, 1 projector"):(id?"Contoh: Laptop mati total, proyektor buram":"Example: Laptops won’t start, blurry projection")}></textarea>}
+          </label>)}
+        </div>
+        <p class="my-4 text-sm text-muted">{id?"Hindari data pribadi dan nomor dokumen. Periksa draf, lalu tekan Kirim di WhatsApp.":"Leave out personal data and document numbers. Review the draft, then press Send in WhatsApp."}</p>
+        <button type="submit" class="btn btn-soft">{id?"Tinjau permintaan":"Review request"}<Icon name="arrow"/></button>
+        <div hidden data-quote-review class="mt-5 border-l-2 border-blue-700 bg-white p-5">
+          <p tabindex="-1" class="whitespace-pre-wrap wrap-anywhere text-ink"></p>
+          <a data-quote-link target="_blank" rel="noopener noreferrer" class="btn btn-wa mt-5"><Icon name="whatsapp"/>{id?"Buka WhatsApp":"Open WhatsApp"}</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

@@ -32,8 +32,8 @@ const legalRows = [
   { k: a.legal.rows.name, v: site.legalName },
   { k: a.legal.rows.form, v: a.legal.rows.formValue },
   { k: a.legal.rows.registered, v: site.legal.registered[lang] },
-  { k: a.legal.rows.nib, v: a.legal.rows.nibValue },
-  { k: a.legal.rows.npwp, v: a.legal.rows.npwpValue },
+  { k: a.legal.rows.nib, v: (lang==="id"?"Terbit ":"Issued ")+site.legal.nibIssued[lang] },
+  { k: a.legal.rows.npwp, v: (lang==="id"?"Terdaftar ":"Registered ")+site.legal.npwpRegistered[lang] },
   { k: a.legal.rows.field, v: a.legal.rows.fieldValue },
   { k: a.legal.rows.address, v: fullAddress() },
   { k: t.common.hours, v: t.common.hoursValue(site.hours.open.replace(":", "."),site.hours.close.replace(":", ".")) },
@@ -49,6 +49,7 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
   <nav class="profile-links container-site" aria-label={a.heading}>
     <a href="#company">{a.overview.eyebrow}</a>
     <a href="#history">{a.timelineTitle}</a>
+    <a href={href("corporate",lang)+"#quotation"}>{lang==="id"?"Minta penawaran":"Request a quote"}</a>
     <a href="#registration">{a.legal.eyebrow}</a>
     <a href={href("contact",lang)}>{t.nav.contact}<Icon name="arrow" class="size-4"/></a>
   </nav>
@@ -123,17 +124,17 @@ const valueColors = ["bg-cyan", "bg-green", "bg-orange"];
     </div>
   </section>
 
-  <section class="border-t border-line bg-section py-16 sm:py-20 lg:py-24">
+  {site.gallery.length>0 && <section class="border-t border-line bg-section py-16 sm:py-20 lg:py-24">
     <div class="container-site">
       <SectionHead eyebrow={a.workshop.eyebrow} title={a.workshop.title} lead={a.workshop.body} color="green" />
       <div class="mt-10">
-        <Gallery lang={lang} emptyText={t.home.documentation.empty} />
+        <Gallery lang={lang} />
       </div>
       <a href={href("contact", lang)} class="link mt-6 inline-flex items-center gap-1.5 font-medium">
         {t.cta.directions}<Icon name="arrow" class="size-4" />
       </a>
     </div>
-  </section>
+  </section>}
 
   <CtaBand lang={lang} />
 </BaseLayout>

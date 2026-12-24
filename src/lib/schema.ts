@@ -60,12 +60,13 @@ export function organizationSchema(lang: Lang) {
     url: site.url,
     email: site.contact.email,
     telephone: site.contact.phoneE164,
-    foundingDate: String(site.since),
+    foundingDate: String(site.legalSince),
+    subjectOf: { "@type":"DigitalDocument", name:"Profil CV Mars Electronics", inLanguage:"id", encodingFormat:"application/pdf", url:site.url+"/profil-cv-mars-electronics.pdf" },
     slogan: site.tagline,
     address: postalAddress(),
     knowsAbout: knowsAbout[lang],
     contactPoint: [
-      { "@type":"ContactPoint", contactType:"sales", url:site.url+(lang==="id"?"/korporat/":"/en/corporate/"), email:site.contact.email, telephone:site.contact.phoneE164, areaServed:"Depok" },
+      { "@type":"ContactPoint", contactType:"sales", url:site.url+(lang==="id"?"/korporat/":"/en/corporate/")+"#quotation", availableLanguage:["id","en"], email:site.contact.email, telephone:site.contact.phoneE164, areaServed:"Depok" },
       {
         "@type": "ContactPoint",
         contactType: "customer service",

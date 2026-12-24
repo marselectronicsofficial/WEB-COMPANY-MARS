@@ -152,3 +152,17 @@ main [data-qc-result]:not(.hidden){overflow-wrap:anywhere}
 .mars-intro h1.mars-local-title{font-size:clamp(35px,4.95vw,69px);text-wrap:balance}
 .mars-local-title em{white-space:nowrap}
 @media(max-width:767px){.mars-intro h1.mars-local-title{font-size:clamp(30px,9.6vw,54px)}}
+
+/* Company and portfolio controls */
+#quotation, #registration, #history {scroll-margin-top:7rem}
+#quotation .field {width:100%;font-size:1rem}
+#quotation textarea.field {min-height:5.5rem}
+#quotation [data-quote-review] p {overflow-wrap:anywhere}
+#cases [hidden],#quotation [hidden]{display:none!important}
+.mars-photo {width:min(94vw,64rem);max-height:94dvh;overflow:auto}
+@media (prefers-reduced-motion:no-preference) {
+  .year-track a span {transition:transform .18s ease}
+  .year-track a:is(:hover,:focus-visible) span {transform:translateX(4px)}
+  .mars-photo[open],#quotation [data-quote-review]:not([hidden]) {animation:mars-show .2s ease-out}
+  @keyframes mars-show {from {opacity:0;transform:translateY(5px)}}
+}

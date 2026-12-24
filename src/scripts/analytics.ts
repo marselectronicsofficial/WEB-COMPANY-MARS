@@ -43,7 +43,7 @@ export function analytics(root:HTMLElement) {
     if(!saved || location.hostname!=="marselectronics.co.id")return;
     const path=location.pathname;
     if(cl?.checked && !location.search && !location.hash && !document.referrer.includes("?") &&
-       /^\/(?:tentang|korporat|portofolio|en\/(?:about|corporate|portfolio))\/$/.test(path)){
+       /^\/(?:tentang|portofolio|en\/(?:about|portfolio))\/$/.test(path)){
       const w=window as any;
       w.clarity=function(){(w.clarity.q??=[]).push(arguments)};
       w.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"});

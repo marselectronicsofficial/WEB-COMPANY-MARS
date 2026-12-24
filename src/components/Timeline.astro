@@ -1,6 +1,7 @@
 ---
 /** Company milestones on one trace, same node pattern as the homepage process. */
-import type { Lang } from "@/config/site";
+import { href } from "@/i18n/routes";
+import {site, type Lang} from "@/config/site";
 import { useT } from "@/i18n";
 
 interface Props {
@@ -8,6 +9,12 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useT(lang);
+const id=lang==="id";
+const milestones=[
+  {label:id?"Lokasi workshop":"Visit the workshop",url:href("contact",lang)},
+  {label:id?"Informasi perusahaan":"Company details",url:"#registration"},
+  {label:id?"Minta penawaran":"Request a quote",url:href("corporate",lang)+"#quotation"}
+];
 const colors = ["bg-green", "bg-orange", "bg-cyan"];
 ---
 
@@ -22,7 +29,8 @@ const colors = ["bg-green", "bg-orange", "bg-cyan"];
           </span>
           <p class="font-heading text-[2.6rem] font-extrabold leading-none tracking-tight text-navy">{item.year}</p>
           <h3 class="mt-4 text-[1.15rem] font-bold !text-navy">{item.title}</h3>
-          <p class="mt-2 max-w-sm text-[0.96rem] leading-relaxed">{item.text}</p>
+          <p class="mt-2 max-w-sm text-[0.96rem] leading-relaxed">{i===1?(id?"CV Mars Electronics terdaftar di AHU pada "+site.legal.registered.id+". NIB terbit pada "+site.legal.nibIssued.id+".":"CV Mars Electronics registered with AHU on "+site.legal.registered.en+". Its NIB was issued on "+site.legal.nibIssued.en+"."):item.text}</p>
+          {milestones[i] && <a class="profile-link mt-2" href={milestones[i].url}>{milestones[i].label}<span aria-hidden="true">→</span></a>}
         </li>
       ))
     }

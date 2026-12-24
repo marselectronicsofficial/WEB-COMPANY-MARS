@@ -50,7 +50,18 @@ export const reviews: Review[] = [
   },
 ];
 
+export const caseTypes = {
+  power:{id:"Mati total",en:"No power"},
+  startup:{id:"Restart & bootloop",en:"Restart & boot loop"},
+  sensors:{id:"Sensor",en:"Sensors"},
+};
+export const deviceTypes = {
+  phone:{id:"Ponsel",en:"Phones"}, laptop:{id:"Laptop",en:"Laptops"},
+  appliance:{id:"Rumah tangga",en:"Appliances"}, office:{id:"Perangkat kantor",en:"Office equipment"}
+};
 export interface RepairCase {
+  kind: keyof typeof deviceTypes;
+  issue: keyof typeof caseTypes;
   device: string;
   problem: { id: string; en: string };
   outcome: { id: string; en: string };
@@ -58,6 +69,7 @@ export interface RepairCase {
 
 export const repairCases: RepairCase[] = [
   {
+    kind: "phone", issue: "power",
     device: "Black Shark 2 / 2 Pro",
     problem: {
       id: "Mati total, sebagian sudah lebih dari satu tahun dan ditolak tempat servis lain.",
@@ -69,6 +81,7 @@ export const repairCases: RepairCase[] = [
     },
   },
   {
+    kind: "phone", issue: "startup",
     device: "LG V50S ThinQ",
     problem: {
       id: "Unit baru dibeli, langsung restart setiap kali dinyalakan.",
@@ -77,6 +90,7 @@ export const repairCases: RepairCase[] = [
     outcome: { id: "Kembali normal setelah diperiksa dan diperbaiki.", en: "Back to normal after diagnosis and repair." },
   },
   {
+    kind: "phone", issue: "power",
     device: "ASUS ROG Phone 5",
     problem: { id: "Mati total.", en: "Completely dead." },
     outcome: {
@@ -85,11 +99,13 @@ export const repairCases: RepairCase[] = [
     },
   },
   {
+    kind: "phone", issue: "startup",
     device: "Android",
     problem: { id: "Bootloop dan IMEI hilang.", en: "Boot loop and missing IMEI." },
     outcome: { id: "Tertangani dan bergaransi.", en: "Resolved and covered by warranty." },
   },
   {
+    kind: "phone", issue: "sensors",
     device: "LG",
     problem: { id: "Seluruh sensor tidak berfungsi.", en: "All sensors stopped working." },
     outcome: { id: "Semua sensor kembali berfungsi normal.", en: "All sensors working normally again." },

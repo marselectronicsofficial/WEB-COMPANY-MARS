@@ -24,6 +24,8 @@ function facts(): string[] {
     `- Nama usaha: ${site.brand} (badan usaha ${site.legalName}, berbentuk CV)`,
     `- Bidang: jasa perbaikan (servis) perangkat elektronik`,
     `- Beroperasi sejak: ${site.since}; terdaftar sebagai CV sejak ${site.legalSince}`,
+    `- Pendaftaran AHU: ${site.legal.registered.id}. NIB terbit ${site.legal.nibIssued.id}. NPWP terdaftar ${site.legal.npwpRegistered.id}.`,
+    `- Penawaran tertulis untuk instansi: ${abs(href("corporate","id"))}#quotation (nama instansi, lokasi, jenis dan jumlah unit, kendala). Kirim melalui WhatsApp.`,
     `- Pengerjaan: oleh teknisi berpengalaman di workshop sendiri`,
     `- Alamat workshop: ${fullAddress()}`,
     `- Peta: ${site.address.mapsUrl}`,
@@ -115,7 +117,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push(`- [Servis kulkas](${abs(href("fridge","id"))}) dan [servis mesin cuci](${abs(href("washer","id"))}) di Depok`);
   out.push(`- [Profil perusahaan PDF](${abs("/profil-cv-mars-electronics.pdf")})`);
   out.push(`- [Home Service](${abs(href("visit","id"))}): kunjungan di Depok, cara pesan dan ketentuan pembatalan`);
-  out.push(`- [Dokumen vendor](${abs(href("corporate","id"))}#vendor): permintaan dokumen dan penawaran tertulis dari ${site.legalName}`);
+  out.push(`- [Dokumen vendor](${abs(href("corporate","id"))}#vendor): permintaan dokumen pendaftaran vendor dari ${site.legalName}`);
   out.push(`- [Tentang](${abs(href("about", "id"))}): sejarah sejak ${site.since}, tim teknisi, legalitas badan usaha`);
   out.push(`- [Layanan](${abs(href("services", "id"))}): daftar layanan dan alur servis`);
   out.push(`- [Korporat](${abs(href("corporate", "id"))}): layanan untuk perusahaan dan institusi`);

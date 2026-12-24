@@ -1,3 +1,4 @@
+import "./company";
 import {analytics} from "./analytics";
 const metricsRoot=document.querySelector<HTMLElement>("[data-analytics]");
 if(metricsRoot)analytics(metricsRoot);
@@ -47,6 +48,8 @@ if (filters) {
   buttons.forEach(button => button.addEventListener("click", () => {
     buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
     cards.forEach(card => { card.hidden = !!button.dataset.topic && card.dataset.category !== button.dataset.topic; });
+    const count=document.querySelector("[data-case-count]");
+    if(count)count.textContent=String([...cards].filter(card=>!card.hidden).length)+(document.documentElement.lang.startsWith("id")?" kasus":" cases");
   }));
 }
 
@@ -229,7 +232,7 @@ function marsEvent(event:string){
 document.addEventListener("click",e=>{
   const link=e.target instanceof Element?e.target.closest("a"):null;
   if(!link)return;
-  if(link.hostname==="wa.me")marsEvent(link.hasAttribute("data-vendor")?"mars_vendor":link.hasAttribute("data-open-wa")?"mars_service_whatsapp":/^\/(laptop|en\/laptops)\//.test(location.pathname)?"mars_laptop_inquiry":"mars_whatsapp");
+  if(link.hostname==="wa.me")marsEvent(link.hasAttribute("data-quote-link")?"mars_quote_whatsapp":link.hasAttribute("data-vendor")?"mars_vendor":link.hasAttribute("data-open-wa")?"mars_service_whatsapp":/^\/(laptop|en\/laptops)\//.test(location.pathname)?"mars_laptop_inquiry":"mars_whatsapp");
   if(link.hostname==="www.instagram.com")marsEvent("mars_instagram");
   if(link.hostname==="maps.app.goo.gl")marsEvent("mars_directions");
 });

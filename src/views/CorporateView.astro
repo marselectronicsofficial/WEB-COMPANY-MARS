@@ -1,6 +1,7 @@
 ---
+import Quotation from "@/components/Quotation.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { site, waLink, type Lang } from "@/config/site";
+import { site, type Lang } from "@/config/site";
 import { useT } from "@/i18n";
 import VendorLink from "@/components/VendorLink.astro";
 import { href, serviceHref } from "@/i18n/routes";
@@ -31,7 +32,7 @@ const availIcons = ["wrench", "search", "doc", "pin", "ac"] as const;
 <BaseLayout lang={lang} page="corporate" title={c.title} description={c.description} jsonLd={jsonLd}>
   <PageHero variant="fleet" icon="office" lang={lang} eyebrow={kicker("corporate", lang)} color="blue" title={c.heading} lead={c.lead} crumb={t.nav.corporate}>
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a href={waLink(t.wa.corporate)} target="_blank" rel="noopener" class="btn btn-wa !min-h-[3.4rem] !px-7 text-[1.02rem]"><Icon name="whatsapp" />{t.cta.corporate}</a>
+      <a href="#quotation" class="btn btn-soft"><Icon name="doc" />{lang==="id"?"Minta penawaran":"Request a quote"}</a>
       <a href={`mailto:${site.contact.email}`} class="btn btn-soft"><Icon name="mail" />{site.contact.email}</a>
     </div>
   </PageHero>
@@ -58,8 +59,9 @@ const availIcons = ["wrench", "search", "doc", "pin", "ac"] as const;
     </div>
   </section>
 
-  <section id="vendor" class="container-site scroll-mt-32 pb-16">
-    <div class="border-t border-navy/15 pt-8 grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+  <Quotation lang={lang}/>
+  <section id="vendor" class="container-site scroll-mt-32 py-16">
+    <div class="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
       <div>
         <p class="eyebrow eyebrow-blue">{site.legalName}</p>
         <h2 class="mt-3 text-3xl font-bold text-navy">{lang==="id"?"Butuh dokumen untuk pendaftaran vendor?":"Need documents for vendor registration?"}</h2>
@@ -121,6 +123,7 @@ const availIcons = ["wrench", "search", "doc", "pin", "ac"] as const;
         <p class="eyebrow eyebrow-green">{c.experience.eyebrow}</p>
         <p class="mt-5 font-heading text-[1.6rem] font-bold leading-snug text-navy">{c.experience.text}</p>
         <p class="mt-3 text-[0.92rem] text-muted">{c.experience.note}</p>
+        <a class="profile-link mt-6" href="#quotation">{lang==="id"?"Susun daftar perangkat":"Prepare your device list"}<Icon name="arrow" class="size-4"/></a>
       </div>
     </div>
   </section>

@@ -57,6 +57,7 @@ const heading = "font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em]
       <div>
         <h2 class={heading}>{t.footer.company}</h2>
         <ul class="mt-4 space-y-2.5 text-[0.93rem]">
+          <li><a class="hover:text-white" href={href("corporate",lang)+"#quotation"}>{lang==="id"?"Minta penawaran":"Request a quote"}</a></li>
           {companyLinks.map((k) => <li><a class="hover:text-white" href={href(k, lang)}>{label(k)}</a></li>)}
         </ul>
       </div>
