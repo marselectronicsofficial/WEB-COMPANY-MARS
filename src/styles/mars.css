@@ -166,3 +166,7 @@ main [data-qc-result]:not(.hidden){overflow-wrap:anywhere}
   .mars-photo[open],#quotation [data-quote-review]:not([hidden]) {animation:mars-show .2s ease-out}
   @keyframes mars-show {from {opacity:0;transform:translateY(5px)}}
 }
+@media (scripting:enabled) and (max-width:1023px) {
+  /* Prevent the sidebar from briefly occupying the space reserved for the form. */
+  [data-page="request"] div:has(> [data-direct-wa]) {min-height:70vh}
+}

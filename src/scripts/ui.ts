@@ -197,7 +197,7 @@ if (floatWa) {
   const ig=document.getElementById("instagram");
   let inStock=false;
   const update = () => {
-    const show=!document.querySelector("[data-laptop-page],[data-request-form],[data-status-form]") && !inStock && window.scrollY > window.innerHeight * 0.8;
+    const show=!document.querySelector("[data-laptop-page],[data-request-form],[data-status-form],[data-quotation]") && !inStock && window.scrollY > window.innerHeight * 0.8;
     floatWa.classList.toggle("is-shown",show);
     floatWa.inert=!show || toggle?.getAttribute("aria-expanded")==="true";
   };

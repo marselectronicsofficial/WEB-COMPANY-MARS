@@ -1,4 +1,6 @@
 ---
+import headingFont from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
+import bodyFont from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
 import {defaultContainer} from "../../analytics-config.mjs";
 import "@/styles/global.css";
 import "@/styles/system.css";
@@ -36,6 +38,8 @@ const navAlt: AltPaths = paths ?? altFor("home");
 <html lang={locales[lang].htmlLang}>
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin="anonymous" />
     {googleId && !noindex && <script is:inline src="/google-consent.js" data-google={googleId} data-isolate={isolate?"yes":undefined}></script>}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#081d36" />
