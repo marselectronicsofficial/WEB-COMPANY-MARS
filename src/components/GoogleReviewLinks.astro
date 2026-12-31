@@ -1,0 +1,20 @@
+---
+import { site, type Lang } from "@/config/site";
+import Icon from "./Icon.astro";
+
+interface Props { lang: Lang }
+const id = Astro.props.lang === "id";
+---
+<div class="review-links">
+  <a class="link" href={site.social.googleMaps} target="_blank" rel="noopener noreferrer">
+    {id ? "Baca ulasan" : "Read reviews"}<Icon name="arrow" class="size-4" />
+  </a>
+  <a class="link" href={site.googleReviews.writeUrl} target="_blank" rel="noopener noreferrer">
+    {id ? "Berikan ulasan" : "Write a review"}<Icon name="arrow" class="size-4" />
+  </a>
+</div>
+<style>
+  .review-links { display:flex; flex-wrap:wrap; gap:0 1.25rem; font-size:.94rem }
+  .review-links a { display:inline-flex; align-items:center; gap:.3rem; min-height:44px; font-weight:600 }
+  .review-links :global(svg) { transform:rotate(-45deg) }
+</style>

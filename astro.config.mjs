@@ -47,10 +47,7 @@ export default defineConfig({
         default: "Website Mars Electronics <website@marselectronics.co.id>",
       }),
       MAIL_TO: envField.string({ context: "server", access: "public", default: "mars@marselectronics.co.id" }),
-      // Optional: live Google rating via Places API (New). Without these the site shows the numbers in site.ts.
       STOCK_CSV_URL: envField.string({ context:"server", access:"secret", optional:true }),
-      GOOGLE_PLACES_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
-      GOOGLE_PLACE_ID: envField.string({ context: "server", access: "public", optional: true }),
     },
   },
   security: {

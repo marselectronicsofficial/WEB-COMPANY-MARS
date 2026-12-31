@@ -12,7 +12,11 @@
   "observability": {
     "enabled": true
   },
+  "ratelimits": [
+    { "name": "RATING_LIMIT", "namespace_id": "2601", "simple": { "limit": 2, "period": 60 } }
+  ],
   "vars": {
+    "GOOGLE_PLACE_ID": "ChIJE-pwgy3raS4R2MFSypkugvM",
     "MAIL_TO": "mars@marselectronics.co.id",
     "MAIL_FROM": "Website Mars Electronics <website@marselectronics.co.id>"
   }

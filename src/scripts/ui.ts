@@ -206,22 +206,30 @@ if (floatWa) {
   window.addEventListener("scroll", update, { passive: true });
 }
 
-// Live Google rating: pages ship with the numbers from site.ts, then refresh
-// from /api/google-rating/ when the Places API is configured.
-const ratingEls = document.querySelectorAll<HTMLElement>("[data-gr-rating]");
-const countEls = document.querySelectorAll<HTMLElement>("[data-gr-count]");
-if (ratingEls.length || countEls.length) {
-  fetch("/api/google-rating/", { headers: { Accept: "application/json" } })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d: { rating: number; count: number; live: boolean } | null) => {
-      if (!d || !d.live) return;
-      const locale = document.documentElement.lang === "en" ? "en-US" : "id-ID";
-      const rating = d.rating.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-      document.querySelectorAll("[data-gr-note]").forEach(el=>el.remove());
-      ratingEls.forEach((el) => (el.textContent = rating));
-      countEls.forEach((el) => (el.textContent = d.count.toLocaleString(locale)));
+// Fetch only once when the visitor actually sees the rating. No tracking or client storage.
+const ratingPanel = document.querySelector<HTMLElement>("[data-gr-panel]");
+if (ratingPanel && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    const ratingEls = ratingPanel.querySelectorAll<HTMLElement>("[data-gr-rating]");
+    const countEls = ratingPanel.querySelectorAll<HTMLElement>("[data-gr-count]");
+    fetch("/api/google-rating/", {
+      headers: { Accept: "application/json", "X-Mars-Rating": "1" },
+      credentials: "omit", cache: "no-store"
     })
-    .catch(() => {});
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { rating: number; count: number; live: boolean } | null) => {
+        if (!d || !d.live) return;
+        const locale = document.documentElement.lang === "en" ? "en-US" : "id-ID";
+        const rating = d.rating.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        ratingPanel.querySelectorAll("[data-gr-note]").forEach(el=>el.remove());
+        ratingEls.forEach((el) => (el.textContent = rating));
+        countEls.forEach((el) => (el.textContent = d.count.toLocaleString(locale)));
+      })
+      .catch(() => {});
+  });
+  observer.observe(ratingPanel);
 }
 
 // Never include the message, ticket, query string or URL.

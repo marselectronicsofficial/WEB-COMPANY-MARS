@@ -16,7 +16,7 @@ if(!number || !/^62[1-9]\d{7,12}$/.test(number) || number!==display)issues.push(
 const status=(name,ok)=>console.log(name,ok?'terdeteksi':'belum terdeteksi');
 console.log('Pemeriksaan lokal. Nilai rahasia dan konfigurasi Worker jarak jauh tidak dibaca dari akun.');
 console.log(issues.length?'Periksa nomor WhatsApp':'Nomor WhatsApp konsisten. Uji penerimaan pesan tetap diperlukan.');
-status('Ulasan langsung',has('GOOGLE_PLACE_ID')&&has('GOOGLE_PLACES_API_KEY'));
+status('Ulasan langsung',has("GOOGLE_PLACES_API_KEY"));
 status('Verifikasi Google via meta',has('PUBLIC_GOOGLE_SITE_VERIFICATION'));
 status('Verifikasi Bing via meta',has('PUBLIC_BING_SITE_VERIFICATION'));
 if(has('STOCK_CSV_URL')){

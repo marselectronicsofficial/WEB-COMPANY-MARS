@@ -81,6 +81,12 @@ const slug = (i: number) => `bagian-${i + 1}`;
             ))
           }
         </ol>
+        <p class="mt-8 leading-relaxed text-ink">
+          {lang === "id" ? "Untuk rating dan ulasan Google Maps, lihat " : "For Google Maps ratings and reviews, see the "}
+          <a class="link" href="https://policies.google.com/terms">{lang === "id" ? "Persyaratan Layanan Google" : "Google Terms of Service"}</a>
+          {lang === "id" ? " dan " : " and "}
+          <a class="link" href="https://policies.google.com/privacy">{lang === "id" ? "Kebijakan Privasi Google" : "Google Privacy Policy"}</a>.
+        </p>
         <p class="mt-10 text-[0.95rem] text-muted">
           {lang === "id" ? "Baca juga: " : "See also: "}
           <a class="font-medium text-blue-700 hover:underline" href={href(otherKind === "privacy" ? "privacy" : "terms", lang)}>{other.title}</a>

@@ -135,17 +135,45 @@ The public site is static and data-driven, so later phases can be added alongsid
 rebuild: service tracking and a customer dashboard (D1), media and CMS (R2 / EmDash), quotations
 and invoices, technician management.
 
-## Rating Google otomatis (opsional)
+## Ulasan Google dan rating opsional (V26.1)
 
-Angka rating dan jumlah ulasan Google di web diambil dari `src/config/site.ts` (`googleReviews`).
-Supaya ikut berubah sendiri saat ulasan bertambah:
+Tautan **Baca ulasan** membuka profil Maps. **Berikan ulasan** membuka formulir
+Google untuk Mars Electronics (Official). Keduanya berfungsi tanpa kunci API.
+Alamatnya ada di `src/config/site.ts` dalam `social.googleMaps` dan
+`googleReviews.writeUrl`. Saat memperbarui data manual, cek profil bisnis dan
+ubah `rating`, `count` serta `checkedAt` bersamaan. Jangan salin hasil API ke repo.
 
-1. Di Google Cloud Console, aktifkan **Places API (New)** dan buat API key. Batasi key itu hanya untuk Places API.
-2. Cari Place ID bisnis lewat Place ID Finder Google (cari "Mars Electronics (Official)").
-3. Di Cloudflare, buka Worker `mars-electronics-web`, lalu **Settings > Variables & Secrets**:
-   - `GOOGLE_PLACES_API_KEY` sebagai **Secret**
-   - `GOOGLE_PLACE_ID` sebagai variabel biasa
-4. Deploy ulang. Endpoint `/api/google-rating/` menyimpan hasilnya 12 jam di cache Cloudflare,
-   jadi pemanggilan API hanya sekitar 2 kali sehari.
+### Mengaktifkan rating otomatis
 
-Tanpa langkah ini web tetap jalan dan memakai angka di `site.ts`.
+1. Di [Google Cloud](https://console.cloud.google.com/), pilih proyek Mars,
+   periksa penagihan dan aktifkan **Places API (New)**. Batasi kunci khusus
+   server ke API tersebut. Periksa kuota, harga Place Details Enterprise dan
+   peringatan anggaran sebelum aktivasi. Peringatan anggaran tidak menghentikan tagihan.
+2. Di Cloudflare, buka **Workers & Pages → mars-electronics-web → Settings →
+   Variables and Secrets**. Tambahkan `GOOGLE_PLACES_API_KEY` sebagai **Secret**
+   pada Worker produksi saat rilis siap. Jangan simpan kunci di Git atau di variabel PUBLIC.
+   Place ID publik untuk Mars sudah diatur melalui `GOOGLE_PLACE_ID` di
+   `wrangler.jsonc`. Pastikan konfigurasi Worker memuat binding `RATING_LIMIT`.
+3. Sesudah rilis, buka beranda atau portofolio di domain utama. Gulir ke rating
+   dan periksa respons `/api/google-rating/` di tab Network. Jika `live: true`,
+   angka dari Google menggantikan data manual dan tanggal manual menghilang.
+   Akses langsung ke endpoint, preview dan localhost selalu memakai data manual.
+4. Saat ada gangguan atau kuota habis, tanggal dan angka manual tetap tampil.
+   Hapus Secret tersebut untuk menonaktifkan pembaruan otomatis.
+
+Browser hanya meminta rating sekali saat panel terlihat. Worker hanya meminta
+`rating,userRatingCount` dan tidak menyimpan respons Google. Batas dua permintaan
+per menit per lokasi Cloudflare mengurangi lonjakan, tanpa menjamin batas
+biaya bulanan. Cek penggunaan di Google Cloud.
+[Panduan Places](https://developers.google.com/maps/documentation/places/web-service/policies)
+dan [batas Cloudflare](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
+
+### Verifikasi
+
+Setelah `npm run build`, jalankan `node scripts/test-google-rating.mjs`,
+`node scripts/security-check.mjs` dan `npm run search:check`. Pengujian rating
+memakai respons simulasi. Di Cloudflare, periksa juga `/metrics-frame/` pada
+halaman laptop setelah izin analitik diberikan. Pastikan respons memuat
+`Cache-Control: no-store, no-transform` dan tidak disisipi beacon Cloudflare.
+Jika masih disisipi, kecualikan hanya jalur ini pada aturan Web Analytics.
+Pertahankan CSP iframe dan analitik di halaman utama.

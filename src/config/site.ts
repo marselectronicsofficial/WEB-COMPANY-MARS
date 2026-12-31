@@ -48,6 +48,7 @@ export const site = {
   },
 
   googleReviews: {
+    writeUrl: "https://g.page/r/CdjBUsqZLoLzEAI/review",
     /**
      * Fallback numbers, shown when the live lookup is not configured or fails.
      * Live numbers come from /api/google-rating/ (Google Places API), see README.

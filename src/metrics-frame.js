@@ -7,7 +7,8 @@ export function measurementFrame() {
       "X-Frame-Options": "SAMEORIGIN",
       "X-Robots-Tag": "noindex, nofollow",
       "Referrer-Policy": "no-referrer",
-      "Cache-Control": "no-store"
+      // Keep Cloudflare Web Analytics on the parent page, outside this isolated document.
+      "Cache-Control": "no-store, no-transform"
     }
   });
 }

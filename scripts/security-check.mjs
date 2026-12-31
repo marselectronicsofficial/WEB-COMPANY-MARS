@@ -41,6 +41,8 @@ const frame=measurementFrame();
 assert.equal(frame.headers.get('X-Frame-Options'),'SAMEORIGIN');
 assert.equal(frame.headers.get('X-Robots-Tag'),'noindex, nofollow');
 assert.equal(frame.headers.get('Referrer-Policy'),'no-referrer');
+assert.equal(frame.headers.get('Cache-Control'),'no-store, no-transform');
+assert.doesNotMatch(frame.headers.get('Content-Security-Policy'), /cloudflareinsights/);
 const policy=frame.headers.get('Content-Security-Policy');
 assert.match(policy,/frame-ancestors 'self'/);
 assert.doesNotMatch(policy,/unsafe-inline|unsafe-eval/);
