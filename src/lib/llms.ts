@@ -5,7 +5,7 @@
  */
 import { homeService } from "@/config/home-service";
 import { getCollection } from "astro:content";
-import { site, fullAddress } from "@/config/site";
+import { site, socialProfiles, fullAddress } from "@/config/site";
 import { services } from "@/config/services";
 import { serviceDetails } from "@/config/service-details";
 import { faq } from "@/config/faq";
@@ -37,8 +37,7 @@ function facts(): string[] {
     `- Harga: tidak dipublikasikan; estimasi biaya diberikan setelah perangkat diperiksa, pengerjaan dimulai setelah pelanggan setuju`,
     `- Profil dan ulasan Google Maps: ${site.social.googleMaps}`,
     `- Pelanggan: perorangan, serta terbuka untuk kerja sama dengan kantor, sekolah, kampus, hotel, fasilitas kesehatan dan institusi`,
-    `- Instagram: ${site.social.instagram}`,
-    `- LinkedIn: ${site.social.linkedin}`,
+    ...socialProfiles.map((p) => `- ${p.label}: ${p.url}`),
     `- Crunchbase: ${site.social.crunchbase}`,
   ];
 }

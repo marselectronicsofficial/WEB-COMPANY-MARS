@@ -1,5 +1,6 @@
 ---
 title: "Tanda AC Perlu Dicuci dan Kapan Sebaiknya Servis Berkala"
+seoTitle: "Tanda AC Perlu Dicuci dan Kapan Sebaiknya Servis Berkala"
 description: "Kenali tanda AC yang sudah waktunya dicuci, perawatan ringan yang aman dilakukan sendiri, dan alasan servis berkala lebih hemat daripada menunggu rusak."
 lang: "id"
 slug: "tanda-ac-perlu-dicuci"

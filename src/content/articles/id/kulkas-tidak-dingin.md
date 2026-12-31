@@ -1,5 +1,6 @@
 ---
 title: "Kulkas Tidak Dingin? Catat 3 Hal Sebelum Memanggil Teknisi"
+seoTitle: "Kulkas Tidak Dingin? Catat 3 Hal Sebelum Memanggil Teknisi"
 description: "Bedakan keluhan freezer dan ruang bawah, catat waktu gangguan, lalu kirim informasi yang dibutuhkan teknisi kulkas panggilan di Depok."
 lang: "id"
 slug: "kulkas-tidak-dingin"

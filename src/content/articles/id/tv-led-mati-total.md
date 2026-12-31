@@ -1,5 +1,6 @@
 ---
 title: "TV LED Mati Total: Penyebab Umum dan Langkah Aman Sebelum Servis"
+seoTitle: "TV LED Mati Total: Penyebab Umum dan Langkah Aman"
 description: "TV LED tidak mau menyala sama sekali? Kenali penyebab yang paling sering, cek aman yang bisa dilakukan di rumah, dan kapan TV harus dibawa ke teknisi."
 lang: "id"
 slug: "tv-led-mati-total"

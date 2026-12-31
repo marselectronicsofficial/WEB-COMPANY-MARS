@@ -1,5 +1,6 @@
 ---
 title: "LED TV Won't Turn On at All: Common Causes and Safe Checks"
+seoTitle: "LED TV Won't Turn On: Common Causes and Safe Checks"
 description: "LED TV completely dead? Learn the most common causes, the safe checks you can do at home, and when the TV needs a technician."
 lang: "en"
 slug: "led-tv-wont-turn-on"

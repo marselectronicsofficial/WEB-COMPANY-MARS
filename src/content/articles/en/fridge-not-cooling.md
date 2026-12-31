@@ -1,5 +1,6 @@
 ---
 title: "Fridge Not Cooling? Three Details to Tell Your Technician"
+seoTitle: "Fridge Not Cooling? Three Details to Tell Your Technician"
 description: "Describe which compartment is warm, when it started and what else you noticed before requesting a refrigerator repair visit in Depok."
 lang: "en"
 slug: "fridge-not-cooling"

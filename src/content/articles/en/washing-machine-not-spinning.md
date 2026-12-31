@@ -1,5 +1,6 @@
 ---
 title: "Washing Machine Not Spinning: Common Causes and Safe Checks"
+seoTitle: "Washing Machine Not Spinning: Common Causes and Safe Checks"
 description: "Washing machine powers on but the drum won't spin? Learn the most common causes, the safe checks you can do yourself, and when to call a technician."
 lang: "en"
 slug: "washing-machine-not-spinning"

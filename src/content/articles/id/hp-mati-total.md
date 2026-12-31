@@ -1,5 +1,6 @@
 ---
 title: "HP Mati Total: Yang Perlu Dilakukan dan yang Sebaiknya Dihindari"
+seoTitle: "HP Mati Total: Langkah Pertama dan yang Perlu Dihindari"
 description: "Panduan langkah aman saat HP tiba-tiba mati total, mulai dari cek charger sampai tanda bahaya yang membuat Anda harus berhenti dan membawanya ke teknisi."
 lang: "id"
 slug: "hp-mati-total"

@@ -272,7 +272,7 @@ export const en: Dict = {
   },
 
   corporate: {
-    title: "Electronics Repair for Companies & Institutions in Depok | Mars Electronics",
+    title: "Electronics Repair for Companies & Institutions in Depok",
     description:
       "Need office equipment repairs or scheduled AC servicing in Depok? Request a written quote and vendor documents from CV Mars Electronics.",
     heading: "For companies & institutions",

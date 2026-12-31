@@ -1,30 +1,56 @@
 ---
 import Layout from "@/layouts/BaseLayout.astro";
 import Icon from "@/components/Icon.astro";
-import {waLink,type Lang} from "@/config/site";
+import {site,waLink,type Lang} from "@/config/site";
 import {href,serviceHref} from "@/i18n/routes";
 interface Props {lang:Lang}
 const {lang}=Astro.props;
 const id=lang==="id";
 const label=id?"Cari laptop di Depok":"Find a laptop in Depok";
+const headline=id?"Temukan Laptop Sesuai Kebutuhan Anda":"Find the Laptop That Fits Your Needs";
 const desc=id?"Pilih kebutuhan dan anggaran Anda. Tim Mars Electronics akan mengonfirmasi pilihan laptop, spesifikasi dan harga melalui WhatsApp.":"Choose your budget and needs. Our team will confirm laptop options, specifications and prices on WhatsApp.";
 const msg=id?"Halo Mars Electronics, saya ingin rekomendasi laptop.":"Hello Mars Electronics, please recommend a laptop.";
+const highlight="https://www.instagram.com/stories/highlights/18156162376510265/";
+const uses=([
+  ["study","Kuliah dan sekolah","Education"],
+  ["work","Kerja kantor","Office work"],
+  ["design","Desain dan video","Design and video"],
+  ["gaming","Gaming","Gaming"],
+  ["house","Penggunaan sehari-hari","Everyday use"],
+  ["help","Belum yakin","Not sure yet"],
+] as const).map(([icon,a,b])=>({icon,text:id?a:b}));
+const conditions=id?["Bebas","Baru","Ex-display","Second"]:["Any","New","Ex-display","Used"];
+const prefs=id?["Ringan dibawa","Layar besar","Baterai tahan lama","Penyimpanan besar","RAM besar"]:["Easy to carry","Large screen","Long battery life","Large storage","More RAM"];
+const budgets=[3,5,7,10,15];
+const hours=site.hours.open.replace(":",".")+(id?" sampai ":" to ")+site.hours.close.replace(":",".")+" WIB";
+const steps=id?[
+  ["Kirim kebutuhan Anda","Isi pilihan di atas, lalu kirim pesannya lewat WhatsApp."],
+  ["Kami cek unit yang ada","Tim Mars menyampaikan pilihan yang tersedia beserta spesifikasi dan harganya."],
+  ["Pastikan sebelum datang","Tanyakan kondisi dan garansi unit, lalu sepakati waktu datang ke workshop."],
+]:[
+  ["Send us your needs","Make your choices above, then send the message on WhatsApp."],
+  ["We check what is available","Our team shares the current options with their specifications and prices."],
+  ["Confirm before you visit","Ask about the unit's condition and warranty, then agree on a time to visit."],
+];
 ---
 <Layout lang={lang} page="laptops" title={label+" | Mars Electronics"} description={desc}>
  <div data-laptop-page data-lang={lang} data-base={href("laptops",lang)} data-msg={msg} data-wa={waLink("")}>
   <section class="lhero">
-   <div class="container-site grid items-center gap-7 md:grid-cols-2">
+   <div class="container-site grid items-center gap-7 md:grid-cols-[1.12fr_1fr]">
     <div>
-     <p class="eyebrow eyebrow-blue">Mars Electronics · Cilodong</p>
-     <h1>{label}</h1>
+     <p class="eyebrow eyebrow-blue">{label}</p>
+     <h1>{headline}</h1>
      <p class="max-w-xl leading-relaxed">{desc}</p>
-     <a class="mt-6 inline-flex items-center gap-2 font-semibold text-blue-700" href="https://www.instagram.com/stories/highlights/18156162376510265/" target="_blank" rel="noopener noreferrer"><Icon name="instagram"/>{id?"Lihat sorotan stok di Instagram":"View stock highlights on Instagram"} ↗</a>
+     <div class="lhero-links">
+      <a class="btn btn-primary" href="#konsultasi">{id?"Mulai konsultasi":"Start here"}<Icon name="down" class="size-4"/></a>
+      <a class="ig-link" href={highlight} target="_blank" rel="noopener noreferrer"><Icon name="instagram"/>{id?"Lihat sorotan stok di Instagram":"View stock highlights on Instagram"}</a>
+     </div>
     </div>
     <img src="/images/devices.webp" srcset="/images/devices-compact.webp 760w, /images/devices.webp 1280w" sizes="(max-width:767px) 95vw, 45vw" width="1280" height="427" alt={id?"Laptop dan ponsel di depan monitor, diapit printer dan headphone":"Laptop and smartphone in front of a monitor, with a printer and headphones on either side"} class="w-full mix-blend-multiply"/>
    </div>
   </section>
   <div class="container-site py-10 md:py-14">
-   <section hidden data-list class="mb-12">
+   <section hidden data-list class="mb-14">
     <h2>{id?"Daftar laptop":"Laptop listings"}</h2>
     <div class="grid gap-5 sm:grid-cols-3 my-5">
      <label>{id?"Merek":"Brand"}<select class="field" data-brand><option value="">{id?"Semua merek":"All brands"}</option></select></label>
@@ -36,36 +62,107 @@ const msg=id?"Halo Mars Electronics, saya ingin rekomendasi laptop.":"Hello Mars
       <button type="button" data-clear>{id?"Hapus filter":"Clear filters"}</button>
     </div><div data-grid class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
    </section>
-   <div class="grid gap-9 lg:grid-cols-[1fr_1.32fr]">
-    <section>
-     <h2>{id?"Laptop untuk apa?":"What will you use it for?"}</h2>
-     <p class="mt-4 leading-relaxed" data-note>{id?"Stok berubah sewaktu-waktu. Tanyakan pilihan yang tersedia sebelum datang ke bengkel.":"Stock changes frequently. Confirm availability before visiting."}</p>
-     <a class="inline-block mt-5 link" href={serviceHref("laptop-komputer",lang)}>{id?"Butuh servis laptop?":"Need laptop repair?"} →</a>
-    </section>
-    <section class="border border-line rounded-xl p-6" data-inquiry-box>
-     <div class="grid gap-5 sm:grid-cols-2">
-      <label>{id?"Kebutuhan utama":"Main use"}<select data-use class="field">{(id?["Kuliah dan sekolah","Kerja kantor","Desain dan video","Gaming","Penggunaan sehari-hari"]:["Education","Office work","Design and video","Gaming","Everyday use"]).map(s=><option>{s}</option>)}</select></label>
-      <label>{id?"Anggaran maksimal (Rp)":"Budget limit (Rp)"}<input type="number" min="1" max="99999999999" inputmode="numeric" data-budget class="field" placeholder={id?"Opsional":"Optional"}/></label>
+   <section id="konsultasi" class="consult" data-inquiry-box aria-labelledby="consult-title">
+    <div class="consult-form">
+     <h2 id="consult-title">{id?"Laptop untuk apa?":"What will you use it for?"}</h2>
+     <p class="mt-3 max-w-xl leading-relaxed" data-note>{id?"Unit laptop di Mars cepat berganti, jadi pilihan terbaru kami sampaikan lewat WhatsApp. Semua isian boleh dilewati.":"Our laptops change often, so we share the current options on WhatsApp. Every field is optional."}</p>
+
+     <fieldset>
+      <legend>{id?"Kebutuhan utama":"Main use"}</legend>
+      <div class="use-grid">
+       {uses.map(u=><label class="use"><input type="radio" name="use" value={u.text} data-use/><span><Icon name={u.icon} class="size-6"/>{u.text}</span></label>)}
+      </div>
+     </fieldset>
+
+     <fieldset>
+      <legend>{id?"Anggaran maksimal":"Budget limit"}</legend>
+      <div class="chips">
+       {budgets.map(n=><button type="button" class="chip" data-budget-chip={n*1000000} aria-pressed="false">Rp{n} {id?"juta":"million"}</button>)}
+      </div>
+      <label class="mt-4 block max-w-xs">{id?"Atau tulis jumlahnya (Rp)":"Or enter an amount (Rp)"}<input type="number" min="1" max="99999999999" inputmode="numeric" data-budget class="field" placeholder={id?"Contoh: 6000000":"e.g. 6000000"}/></label>
+     </fieldset>
+
+     <fieldset>
+      <legend>{id?"Kondisi unit":"Condition"}</legend>
+      <div class="chips">
+       {conditions.map((c,i)=><label class="chip-label"><input type="radio" name="condition" value={i?c:""} checked={i===0} data-condition/><span class="chip">{c}</span></label>)}
+      </div>
+     </fieldset>
+
+     <fieldset>
+      <legend>{id?"Preferensi laptop":"Preferences"}</legend>
+      <div class="chips">
+       {prefs.map(p=><label class="chip-label"><input type="checkbox" value={p} data-pref-option/><span class="chip"><Icon name="check" class="chip-tick size-4"/>{p}</span></label>)}
+      </div>
+      <label class="mt-4 block">{id?"Preferensi lain":"Other preferences"}<input data-pref class="field" maxlength="160" placeholder={id?"Misalnya layar 14 inci, merek tertentu":"For example a 14-inch screen or a certain brand"}/></label>
+     </fieldset>
+    </div>
+
+    <div class="consult-side">
+     <div class="consult-card">
+      <h3>{id?"Pesan Anda ke admin Mars":"Your message to Mars"}</h3>
+      <div hidden data-preview><p class="draft" data-draft></p></div>
+      <a href={waLink(msg)} data-inquiry class="btn btn-wa w-full" target="_blank" rel="noopener"><Icon name="whatsapp"/>{id?"Minta rekomendasi via WhatsApp":"Ask for recommendations on WhatsApp"}</a>
+      <p class="mt-3 text-sm text-muted">{id?"Pesan baru terkirim setelah Anda menekan kirim di WhatsApp.":"Nothing is sent until you press send in WhatsApp."}</p>
+      <p class="consult-hours"><Icon name="clock" class="size-4"/>{id?"Buka setiap hari, ":"Open every day, "}{hours}</p>
      </div>
-     <label class="block mt-5">{id?"Preferensi lain":"Other preferences"}<input data-pref class="field" maxlength="160" placeholder={id?"Misalnya ringan, layar 14 inci":"Lightweight, 14-inch screen"}/></label>
-     <details class="message-preview" hidden data-preview>
-       <summary>{id?"Lihat draf WhatsApp":"Preview WhatsApp message"}</summary>
-       <p data-draft></p>
-     </details>
-     <a href={waLink(msg)} data-inquiry class="btn btn-wa mt-6 w-full" target="_blank" rel="noopener"><Icon name="whatsapp"/>{id?"Minta rekomendasi":"Ask for recommendations"}</a>
-     <p class="mt-3 text-sm text-muted">{id?"Periksa pesan di WhatsApp sebelum mengirim.":"Review your message in WhatsApp before sending."}</p>
-    </section>
-   </div>
+    </div>
+   </section>
+
+   <section class="consult-steps" aria-labelledby="steps-title">
+    <h2 id="steps-title">{id?"Cara mendapat rekomendasi":"How it works"}</h2>
+    <ol role="list">
+     {steps.map(([t,d],i)=><li><span aria-hidden="true">{i+1}</span><h3>{t}</h3><p>{d}</p></li>)}
+    </ol>
+    <p class="mt-8"><a class="link" href={serviceHref("laptop-komputer",lang)}>{id?"Sudah punya laptop dan butuh servis?":"Already have a laptop that needs repair?"}</a></p>
+   </section>
   </div>
  </div>
 </Layout>
 <style>
 .lhero{background:#edf5fc;padding:clamp(34px,5vw,80px) 0}
 h1,h2{font-weight:750;letter-spacing:-.045em;line-height:1.12;color:#071e39}
-h1{font-size:clamp(2.35rem,4vw,4rem);margin:18px 0}
+h1{font-size:clamp(2.2rem,3.4vw,3.05rem);margin:18px 0;text-wrap:balance}
 h2{font-size:clamp(1.65rem,3vw,2.3rem)}
-label{font-weight:600;color:#082644;font-size:.91rem;min-width:0}
+h3{color:#071e39;font-weight:700}
+label,legend{font-weight:600;color:#082644;font-size:.91rem;min-width:0}
 .field{margin-top:8px;font-weight:400;width:100%;min-width:0}
+.lhero-links{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.ig-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:600;color:#075eb8}
+.ig-link:hover{text-decoration:underline;text-underline-offset:4px}
+#konsultasi{scroll-margin-top:110px}
+.consult{display:grid;gap:34px;border:1px solid var(--color-line);border-radius:18px;padding:clamp(20px,3vw,42px)}
+.consult>*{min-width:0}
+fieldset{margin-top:30px;min-width:0}
+legend{font-size:1rem;margin-bottom:12px}
+.use-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.use{position:relative;cursor:pointer}
+.use span{display:flex;flex-direction:column;gap:12px;height:100%;padding:16px;border:1px solid #b9c9da;border-radius:12px;line-height:1.3;transition:border-color .18s,background-color .18s}
+.use :global(svg){color:#075eb8}
+.use input,.chip-label input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.use:hover span,.chip:hover,.chip-label:hover .chip{border-color:#075eb8;background:#f2f8fe}
+.use input:checked+span{border-color:#075eb8;background:#e7f3ff;box-shadow:inset 0 0 0 1px #075eb8}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip-label{position:relative}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 16px;border:1px solid #b9c9da;border-radius:999px;background:white;color:#082644;font-size:.91rem;font-weight:600;cursor:pointer;transition:border-color .18s,background-color .18s}
+.chip[aria-pressed=true],.chip-label input:checked+.chip{border-color:#075eb8;background:#075eb8;color:white}
+.chip :global(.chip-tick){display:none}
+.chip-label input:checked+.chip :global(.chip-tick){display:block}
+.use input:focus-visible+span,.chip-label input:focus-visible+.chip,.chip:focus-visible{outline:3px solid #0868c7;outline-offset:2px}
+.consult-card{background:#f2f7fc;border-radius:14px;padding:clamp(18px,2.2vw,28px)}
+.consult-card h3{font-size:1.15rem;margin-bottom:16px}
+.draft{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border:1px solid #d3dfeb;border-radius:4px 14px 14px 14px;padding:16px;line-height:1.65;font-size:.95rem;color:#163c58;margin-bottom:18px}
+.consult-hours{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid #d3dfeb;font-size:.9rem}
+.consult-steps{margin-top:clamp(44px,5vw,72px)}
+.consult-steps ol{margin-top:26px;display:grid;gap:26px}
+.consult-steps li{position:relative;padding-left:54px}
+.consult-steps li>span{position:absolute;left:0;top:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#e7f3ff;color:#065ba9;font-weight:700}
+.consult-steps h3{font-size:1.08rem;padding-top:5px}
+.consult-steps li p{margin-top:7px;line-height:1.6}
+@media(min-width:640px){.use-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:768px){.consult-steps ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){.consult{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px}.consult-card{position:sticky;top:110px}}
+@media(max-width:639px){.lhero-links .btn{width:100%}}
 </style>
 <script>
  import type {inventory} from "@/lib/parse-stock";
@@ -73,25 +170,33 @@ label{font-weight:600;color:#082644;font-size:.91rem;min-width:0}
  const id=root.dataset.lang==="id";
  const field=(attr:string)=>root.querySelector<HTMLInputElement>("[data-"+attr+"]")!;
  const inquiry=root.querySelector<HTMLAnchorElement>("[data-inquiry]")!;
+ const chips=[...root.querySelectorAll<HTMLButtonElement>("[data-budget-chip]")];
+ const picked=(attr:string)=>[...root.querySelectorAll<HTMLInputElement>("[data-"+attr+"]:checked")].map(i=>i.value).filter(Boolean).join(", ");
  function message(){
    const b=field("budget");
    const budget=b.value&&b.checkValidity()? "Rp"+Number(b.value).toLocaleString("id-ID"):"";
-   const lines=[root.dataset.msg,(id?"Kebutuhan: ":"Use: ")+field("use").value,budget&&((id?"Anggaran: ":"Budget: ")+budget),field("pref").value.trim(),id?"Boleh minta pilihan yang tersedia beserta harga dan spesifikasinya?":"Which models are available, at what prices and specifications?"];
+   const use=picked("use"),condition=picked("condition"),prefs=[picked("pref-option"),field("pref").value.trim()].filter(Boolean).join(", ");
+   for(const chip of chips)chip.setAttribute("aria-pressed",String(chip.dataset.budgetChip===b.value));
+   const lines=[root.dataset.msg,use&&((id?"Kebutuhan: ":"Use: ")+use),budget&&((id?"Anggaran maksimal: ":"Budget limit: ")+budget),condition&&((id?"Kondisi: ":"Condition: ")+condition),prefs&&((id?"Preferensi: ":"Preferences: ")+prefs),id?"Boleh minta pilihan yang tersedia beserta harga dan spesifikasinya?":"Which models are available, at what prices and specifications?"];
    const draft=lines.filter(Boolean).join("\n");
    field("draft").textContent=b.checkValidity()?draft:(id?"Periksa kembali anggaran Anda.":"Check your budget.");
    field("preview").hidden=false;
    inquiry.href=root.dataset.wa+encodeURIComponent(draft);
  }
  root.addEventListener("input",message);message();
+ for(const chip of chips)chip.addEventListener("click",()=>{
+   const b=field("budget");
+   b.value=b.value===chip.dataset.budgetChip?"":chip.dataset.budgetChip!;
+   message();
+ });
  inquiry.addEventListener("click",e=>{if(!field("budget").reportValidity())e.preventDefault()});
  async function list(){
   const res=await fetch("/api/laptops/",{signal:AbortSignal.timeout(8000)});
   if(!res.ok)throw Error();
   const items:ReturnType<typeof inventory>=(await res.json()).items;
-  if(!items.length){
-    field("note").textContent=id?"Daftar stok belum tersedia. Beri tahu kami kebutuhan dan anggaran Anda untuk mendapat pilihan terbaru lewat WhatsApp.":"No stock list is available yet. Share your needs and budget to ask about current options on WhatsApp.";
-    return;
-  }
+  // An empty list keeps the consultation page exactly as it was rendered.
+  if(!items.length)return;
+  field("note").textContent=id?"Belum menemukan yang cocok di daftar? Beri tahu kebutuhan Anda, kami bantu carikan pilihannya.":"Nothing on the list fits? Tell us what you need and we will suggest options.";
   items.sort((a,b)=>Number(b.available)-Number(a.available));
   const brand=root.querySelector<HTMLSelectElement>("[data-brand]")!;
   for(const name of [...new Set(items.map(i=>i.brand))].sort())brand.add(new Option(name,name));

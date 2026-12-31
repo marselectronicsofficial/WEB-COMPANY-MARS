@@ -1,4 +1,4 @@
-import { site, type Lang } from "@/config/site";
+import { site, sameAs, type Lang } from "@/config/site";
 import { services } from "@/config/services";
 import { serviceHref } from "@/i18n/routes";
 
@@ -76,7 +76,7 @@ export function organizationSchema(lang: Lang) {
         availableLanguage: ["Indonesian", "English"],
       },
     ],
-    sameAs: [site.social.instagram, site.social.linkedin, site.social.crunchbase, site.social.googleMaps],
+    sameAs,
     logo: logo(),
     image: `${site.url}/og-default.png`,
   };
@@ -108,7 +108,7 @@ export function localBusinessSchema(lang: Lang) {
     knowsAbout: knowsAbout[lang],
     knowsLanguage: ["id", "en"],
     parentOrganization: { "@id": ORG_ID },
-    sameAs: [site.social.instagram, site.social.linkedin, site.social.crunchbase, site.social.googleMaps],
+    sameAs,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: lang === "id" ? "Layanan servis elektronik" : "Electronics repair services",

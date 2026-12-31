@@ -1,5 +1,6 @@
 ---
 title: "Persiapan Sebelum Menyerahkan Laptop untuk Servis"
+seoTitle: "Persiapan Sebelum Servis Laptop: Data, Akun, dan Kelengkapan"
 description: "Daftar persiapan sederhana sebelum laptop diservis: cadangkan data, urus kata sandi, catat gejala, dan bawa aksesori yang tepat agar perbaikan lebih lancar."
 lang: "id"
 slug: "persiapan-sebelum-servis-laptop"

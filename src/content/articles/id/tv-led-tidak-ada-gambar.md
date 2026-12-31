@@ -1,5 +1,6 @@
 ---
 title: "TV LED Ada Suara tapi Tidak Ada Gambar: Penyebab Umum dan Langkah Aman"
+seoTitle: "TV LED Ada Suara Tidak Ada Gambar: Penyebab, Langkah Aman"
 description: "TV LED bersuara tapi layarnya gelap? Kenali penyebab yang paling sering, cara mengecek dengan aman di rumah, dan bagian TV yang sebaiknya tidak Anda sentuh."
 lang: "id"
 slug: "tv-led-ada-suara-tidak-ada-gambar"

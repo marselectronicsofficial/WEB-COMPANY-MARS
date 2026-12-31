@@ -1,5 +1,6 @@
 ---
 title: "Signs Your Air Conditioner Needs Cleaning, and How Often to Service It"
+seoTitle: "Signs Your AC Needs Cleaning and How Often to Service It"
 description: "Learn how to spot signs your AC needs cleaning, what maintenance you can do at home and when to schedule professional servicing in Depok."
 lang: "en"
 slug: "signs-your-ac-needs-cleaning"

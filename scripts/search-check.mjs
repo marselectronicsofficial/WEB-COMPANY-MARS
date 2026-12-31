@@ -45,6 +45,12 @@ for(const url of urls){
  for(const attr of ['property="og:description"','name="twitter:description"']){
    assert.ok(html.includes(attr+' content="'+desc+'"'),url+" "+attr);
  }
+ if(/^\/(?:artikel|en\/articles)\/.+/.test(u.pathname)){
+  const shown=title.replace(/&(?:amp|quot|apos|lt|gt|#\d+|#x[0-9a-f]+);/gi,"_");
+  assert.ok(Array.from(shown).length<=60,url+" title longer than 60");
+ }
+ for(const profile of ["https://www.instagram.com/marselectronics.official/","https://www.tiktok.com/@marselectronics.official","https://www.linkedin.com/company/mars-electronics-official/"])
+  assert.ok(graph.filter(x=>x["@id"]===origin+"/#organization").every(x=>x.sameAs.includes(profile)),url+" sameAs "+profile);
  titles.add(title);descs.add(desc);
  const img=html.match(/property="og:image" content="([^"]+)"/)[1];
  assert.ok(img.startsWith(origin+"/social/")&&html.includes('name="twitter:image" content="'+img+'"'),url);

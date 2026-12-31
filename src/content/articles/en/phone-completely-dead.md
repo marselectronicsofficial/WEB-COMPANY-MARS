@@ -1,5 +1,6 @@
 ---
 title: "Phone Completely Dead? What to Try First and What to Avoid"
+seoTitle: "Phone Completely Dead? What to Try First and What to Avoid"
 description: "A practical guide for when your phone will not turn on: safe checks you can do yourself, common mistakes that make things worse, and when to stop and get help."
 lang: "en"
 slug: "phone-completely-dead"

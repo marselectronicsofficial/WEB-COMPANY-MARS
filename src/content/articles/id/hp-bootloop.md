@@ -1,5 +1,6 @@
 ---
 title: "HP Bootloop atau Restart Terus: Penyebab dan Langkah Aman"
+seoTitle: "HP Bootloop atau Restart Terus: Penyebab dan Langkah Aman"
 description: "HP terus restart di logo atau mati hidup sendiri? Kenali penyebab bootloop, langkah aman yang bisa dicoba, dan kapan harus dibawa ke teknisi."
 lang: "id"
 slug: "hp-bootloop"

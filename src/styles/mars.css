@@ -170,3 +170,9 @@ main [data-qc-result]:not(.hidden){overflow-wrap:anywhere}
   /* Prevent the sidebar from briefly occupying the space reserved for the form. */
   [data-page="request"] div:has(> [data-direct-wa]) {min-height:70vh}
 }
+/* Google score line under the device finder. */
+.google-score{display:grid;gap:4px}
+.google-score-value{display:flex;align-items:center;gap:9px;color:var(--color-ink);font-size:1.02rem}
+.google-score-value strong{font-weight:750;font-size:1.14rem;color:var(--color-navy)}
+.google-score-meta{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;font-size:.88rem;color:var(--color-muted)}
+.google-score-meta a{display:inline-flex;align-items:center;min-height:32px;font-weight:600}

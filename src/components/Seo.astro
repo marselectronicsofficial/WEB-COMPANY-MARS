@@ -1,5 +1,5 @@
 ---
-import { site, type Lang } from "@/config/site";
+import { site, socialProfiles, type Lang } from "@/config/site";
 import type { AltPaths } from "@/i18n/routes";
 import { locales } from "@/i18n";
 import { socialImage } from "@/lib/social";
@@ -49,8 +49,7 @@ const fullLd = noindex ? jsonLd : { "@context": "https://schema.org", "@graph": 
 <title>{title}</title>
 {isRoot && google && <meta name="google-site-verification" content={google} />}
 {isRoot && bing && <meta name="msvalidate.01" content={bing} />}
-<link rel="me" href={site.social.instagram} />
-<link rel="me" href={site.social.linkedin} />
+{socialProfiles.map((p) => <link rel="me" href={p.url} />)}
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {

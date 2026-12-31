@@ -1,5 +1,6 @@
 ---
 title: "Phone Stuck in a Boot Loop: Causes and Safe Steps"
+seoTitle: "Phone Stuck in a Boot Loop: Causes and Safe Steps"
 description: "Phone keeps restarting at the logo or turning itself off and on? Learn what causes a boot loop, the safe steps to try, and when to see a technician."
 lang: "en"
 slug: "phone-boot-loop"

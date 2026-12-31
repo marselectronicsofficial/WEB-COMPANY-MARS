@@ -1,5 +1,6 @@
 ---
 title: "Laptop Tidak Mau Menyala: Cek Ini Dulu Sebelum ke Tempat Servis"
+seoTitle: "Laptop Tidak Mau Menyala? Cek Ini Dulu Sebelum Diservis"
 description: "Laptop mati total atau hanya lampunya yang menyala? Ikuti langkah pengecekan yang aman, kenali penyebab umumnya, dan tahu kapan harus dibawa ke teknisi."
 lang: "id"
 slug: "laptop-tidak-mau-menyala"

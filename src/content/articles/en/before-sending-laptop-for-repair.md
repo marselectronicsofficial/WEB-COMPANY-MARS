@@ -1,5 +1,6 @@
 ---
 title: "How to Prepare Your Laptop Before Sending It for Repair"
+seoTitle: "How to Prepare Your Laptop Before Sending It for Repair"
 description: "A simple checklist before handing over your laptop: back up your data, sort out passwords, write down the symptoms and bring the right accessories."
 lang: "en"
 slug: "before-sending-laptop-for-repair"

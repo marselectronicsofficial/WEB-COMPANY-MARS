@@ -1,5 +1,6 @@
 ---
 title: "How to Choose an Electronics Repair Shop You Can Trust"
+seoTitle: "How to Choose an Electronics Repair Shop You Can Trust"
 description: "Seven things to check before leaving your TV, phone, laptop or air conditioner with a repair shop, so your device is safe and the cost is clear."
 lang: "en"
 slug: "choosing-a-repair-shop"

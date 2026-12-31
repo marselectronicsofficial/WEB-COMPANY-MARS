@@ -1,6 +1,6 @@
 ---
 import Analytics from "./Analytics.astro";
-import { site, waLink, fullAddress, type Lang } from "@/config/site";
+import { site, socialProfiles, waLink, fullAddress, type Lang } from "@/config/site";
 import { services } from "@/config/services";
 import { useT } from "@/i18n";
 import { useX } from "@/i18n/extra";
@@ -74,14 +74,13 @@ const heading = "font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em]
           <p class="flex gap-2.5"><Icon name="clock" class="mt-1 size-4 shrink-0 text-cyan" />{hours}</p>
           <p><a class="font-semibold text-white hover:underline" href={href("home",lang)}>{site.domain}</a></p>
         </address>
-        <div class="mt-5 flex gap-2.5" role="group" aria-label={t.footer.social}>
-          <a href={site.social.instagram} target="_blank" rel="noopener" class="inline-flex size-10 items-center justify-center rounded-lg border border-white/15 hover:border-cyan hover:text-white">
-            <Icon name="instagram" label="Instagram" />
-          </a>
-          <a href={site.social.linkedin} target="_blank" rel="noopener" class="inline-flex size-10 items-center justify-center rounded-lg border border-white/15 hover:border-cyan hover:text-white">
-            <Icon name="linkedin" label="LinkedIn" />
-          </a>
-          <a href={site.social.googleMaps} target="_blank" rel="noopener" class="inline-flex size-10 items-center justify-center rounded-lg border border-white/15 hover:border-cyan hover:text-white">
+        <div class="mt-5 flex flex-wrap gap-2.5" role="group" aria-label={t.footer.social}>
+          {socialProfiles.map((p) => (
+            <a href={p.url} target="_blank" rel="me noopener" class="inline-flex size-11 items-center justify-center rounded-lg border border-white/15 hover:border-cyan hover:text-white">
+              <Icon name={p.icon} label={p.label} />
+            </a>
+          ))}
+          <a href={site.social.googleMaps} target="_blank" rel="noopener" class="inline-flex size-11 items-center justify-center rounded-lg border border-white/15 hover:border-cyan hover:text-white">
             <Icon name="googlemaps" label="Google Maps" />
           </a>
         </div>

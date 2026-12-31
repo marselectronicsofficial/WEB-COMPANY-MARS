@@ -11,8 +11,8 @@ export const officialContact: FaqItem = {
   group: "umum",
   q: { id: "Apa situs dan nomor WhatsApp resmi Mars Electronics?", en: "What are the official Mars Electronics website and WhatsApp number?" },
   a: {
-    id: `Situs resmi ${site.legalName} adalah ${site.domain}. Untuk menanyakan biaya servis atau stok laptop, hubungi WhatsApp ${site.contact.phoneDisplay}. Akun Instagram kami @${new URL(site.social.instagram).pathname.split("/")[1]}.`,
-    en: `The official website of ${site.legalName} is ${site.domain}. For repair estimates or laptop availability, message ${site.contact.phoneE164} on WhatsApp. Our Instagram is @${new URL(site.social.instagram).pathname.split("/")[1]}.`,
+    id: `Situs resmi ${site.legalName} adalah ${site.domain}. Untuk menanyakan biaya servis atau stok laptop, hubungi WhatsApp ${site.contact.phoneDisplay}. Akun Instagram dan TikTok kami @${new URL(site.social.instagram).pathname.split("/")[1]}.`,
+    en: `The official website of ${site.legalName} is ${site.domain}. For repair estimates or laptop availability, message ${site.contact.phoneE164} on WhatsApp. Our Instagram and TikTok accounts are @${new URL(site.social.instagram).pathname.split("/")[1]}.`,
   },
 };
 export const choosingService: FaqItem = {

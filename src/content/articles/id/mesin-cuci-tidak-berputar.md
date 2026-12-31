@@ -1,5 +1,6 @@
 ---
 title: "Mesin Cuci Tidak Berputar: Penyebab Umum dan Cek Aman di Rumah"
+seoTitle: "Mesin Cuci Tidak Berputar: Penyebab dan Cek Aman di Rumah"
 description: "Mesin cuci menyala tapi tabung tidak berputar? Kenali penyebab yang paling sering, cek aman yang bisa dilakukan sendiri, dan kapan perlu teknisi."
 lang: "id"
 slug: "mesin-cuci-tidak-berputar"

@@ -5,7 +5,7 @@ import RepairSearch from "@/components/RepairSearch.astro";
 import { services } from "@/config/services";
 import { serviceHref } from "@/i18n/routes";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { site, waLink, type Lang } from "@/config/site";
+import { site, ratingDate, waLink, type Lang } from "@/config/site";
 import { useT } from "@/i18n";
 import { useHome } from "@/i18n/home";
 import { href } from "@/i18n/routes";
@@ -94,9 +94,16 @@ const storyRing = ["border-cyan", "border-green", "border-orange"];
     </div>
   </div>
   <div class="container-site flex flex-wrap items-center justify-between gap-4 border-b border-line py-6">
-    <a href={site.social.googleMaps} target="_blank" rel="noopener" class="text-sm font-medium">
-      <span data-gr-note>{id?"Arsip · ":"Snapshot · "}</span><span data-gr-rating>{ratingText}</span> / 5 · <span data-gr-count>{site.googleReviews.count}</span> {id ? "ulasan Google" : "Google reviews"}
-    </a>
+    <div class="google-score">
+      <p class="google-score-value">
+        <Icon name="star" class="size-5 fill-current text-orange"/>
+        <span><strong><span data-gr-rating>{ratingText}</span>/5</strong> {id ? "dari" : "from"} <span data-gr-count>{site.googleReviews.count}</span> {id ? "ulasan Google" : "Google reviews"}</span>
+      </p>
+      <p class="google-score-meta">
+        <span data-gr-note>{id ? "Data per" : "As of"} <time datetime={site.googleReviews.checkedAt}>{ratingDate(lang)}</time></span>
+        <a href={site.social.googleMaps} target="_blank" rel="noopener" class="link">{id ? "Baca ulasan di Google Maps" : "Read reviews on Google Maps"}</a>
+      </p>
+    </div>
     <a href={href("request",lang)} class="link inline-flex items-center gap-2">{t.cta.request}<Icon name="arrow" class="size-4"/></a>
   </div>
 

@@ -1,5 +1,6 @@
 ---
 title: "Air Conditioner Not Cooling: Common Causes and When to Call a Technician"
+seoTitle: "AC Not Cooling: Common Causes and When to Call a Technician"
 description: "AC running but not cold? Learn the most common causes, the checks you can safely do yourself, and the signs that it needs a technician."
 lang: "en"
 slug: "ac-not-cooling"

@@ -1,5 +1,6 @@
 ---
 title: "Biaya Servis Elektronik: Apa Saja yang Menentukan Harganya?"
+seoTitle: "Biaya Servis Elektronik: Apa yang Menentukan Harganya?"
 description: "Kenapa biaya servis TV, HP, laptop, dan AC tidak bisa dipastikan sebelum dicek, faktor apa saja yang memengaruhinya, dan cara supaya tidak kaget saat bayar."
 lang: "id"
 slug: "biaya-servis-elektronik"

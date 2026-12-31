@@ -1,5 +1,6 @@
 ---
 title: "Electronics Repair Costs: What Actually Decides the Price?"
+seoTitle: "Electronics Repair Costs: What Actually Decides the Price?"
 description: "Why the cost of repairing a TV, phone, laptop or air conditioner can't be confirmed before a check, what affects it, and how to avoid surprises."
 lang: "en"
 slug: "repair-cost-factors"

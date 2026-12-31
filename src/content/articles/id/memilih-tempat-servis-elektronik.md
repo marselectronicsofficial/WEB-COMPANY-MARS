@@ -1,5 +1,6 @@
 ---
 title: "Cara Memilih Tempat Servis Elektronik yang Bisa Dipercaya"
+seoTitle: "Cara Memilih Tempat Servis Elektronik yang Bisa Dipercaya"
 description: "Tujuh hal yang perlu dicek sebelum menitipkan TV, HP, laptop, atau AC ke tempat servis, supaya perangkat aman dan biayanya jelas."
 lang: "id"
 slug: "memilih-tempat-servis-elektronik"

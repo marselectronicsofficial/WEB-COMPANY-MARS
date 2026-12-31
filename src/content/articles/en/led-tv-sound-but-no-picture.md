@@ -1,5 +1,6 @@
 ---
 title: "LED TV Has Sound but No Picture: Common Causes and Safe Checks"
+seoTitle: "LED TV Has Sound but No Picture: Causes and Safe Checks"
 description: "Your LED TV plays sound but the screen stays dark? Learn the most common causes, how to check safely at home, and which parts of the TV you should never touch."
 lang: "en"
 slug: "led-tv-sound-but-no-picture"

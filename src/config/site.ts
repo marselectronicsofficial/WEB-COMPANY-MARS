@@ -55,6 +55,8 @@ export const site = {
      */
     rating: 4.9,
     count: 81, // Public listing, 20 December 2026
+    /** Date the two fallback numbers above were read. Shown next to them. Change all three together. */
+    checkedAt: "2026-12-20",
     /** Reviews are 3 to 5 years old at the time of the 2026 relaunch. */
     periodLabel: { id: "2021 hingga 2023", en: "2021 to 2023" },
   },
@@ -118,10 +120,20 @@ export const site = {
     registry: { id: "Terdaftar di Kemenkumham (AHU) dan OSS (NIB)", en: "Registered with the Ministry of Law (AHU) and OSS (NIB)" },
   },
 
+  /**
+   * Official profiles. A null entry is not shown anywhere: no footer icon, no
+   * rel="me", no sameAs, no llms.txt line. Fill in the full URL only after the
+   * client confirms the account; every place above then updates by itself.
+   */
   social: {
     instagram: "https://www.instagram.com/marselectronics.official/",
-    googleMaps: "https://maps.app.goo.gl/vZREQs9bU5Zfy6Ny6",
+    tiktok: "https://www.tiktok.com/@marselectronics.official",
     linkedin: "https://www.linkedin.com/company/mars-electronics-official/",
+    youtube: null as string | null,
+    threads: null as string | null,
+    x: null as string | null,
+    facebook: null as string | null,
+    googleMaps: "https://maps.app.goo.gl/vZREQs9bU5Zfy6Ny6",
     crunchbase: "https://www.crunchbase.com/organization/mars-electronics-a482",
   },
 
@@ -136,6 +148,27 @@ export const site = {
 } as const;
 
 export type Lang = "id" | "en";
+
+/** Confirmed social accounts, in display order. */
+export const socialProfiles = ([
+  { icon: "instagram", label: "Instagram", url: site.social.instagram },
+  { icon: "tiktok", label: "TikTok", url: site.social.tiktok },
+  { icon: "linkedin", label: "LinkedIn", url: site.social.linkedin },
+  { icon: "youtube", label: "YouTube", url: site.social.youtube },
+  { icon: "threads", label: "Threads", url: site.social.threads },
+  { icon: "x-social", label: "X", url: site.social.x },
+  { icon: "facebook", label: "Facebook", url: site.social.facebook },
+] as const).flatMap((p) => (p.url ? [{ ...p, url: p.url as string }] : []));
+
+/** Every page about the business elsewhere, for schema.org sameAs. */
+export const sameAs: string[] = [...socialProfiles.map((p) => p.url), site.social.crunchbase, site.social.googleMaps];
+
+/** Date of the fallback Google numbers, written out for visitors. */
+export function ratingDate(lang: Lang): string {
+  return new Date(site.googleReviews.checkedAt + "T00:00:00Z").toLocaleDateString(lang === "en" ? "en-GB" : "id-ID", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
+}
 
 export function waLink(message: string): string {
   return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`;

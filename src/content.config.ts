@@ -11,7 +11,10 @@ import { z } from "astro/zod";
 const articles = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/articles" }),
   schema: z.object({
+    /** H1, article card and Article headline. */
     title: z.string(),
+    /** Full <title>, without the brand suffix, so results show it uncut. */
+    seoTitle: z.string().max(60),
     description: z.string().max(170),
     lang: z.enum(["id", "en"]),
     slug: z.string(),

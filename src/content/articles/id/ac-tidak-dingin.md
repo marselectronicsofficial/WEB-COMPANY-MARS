@@ -1,5 +1,6 @@
 ---
 title: "AC Tidak Dingin: Penyebab Umum dan Kapan Perlu Panggil Teknisi"
+seoTitle: "AC Tidak Dingin? Penyebab Umum dan Kapan Panggil Teknisi"
 description: "AC menyala tapi tidak dingin? Kenali penyebab yang paling sering, pengecekan yang aman dilakukan sendiri, dan tanda AC perlu diservis teknisi."
 lang: "id"
 slug: "ac-tidak-dingin"

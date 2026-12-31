@@ -1,5 +1,6 @@
 ---
 title: "Laptop Won't Turn On: What to Check Before Taking It for Repair"
+seoTitle: "Laptop Won't Turn On? What to Check Before a Repair"
 description: "Laptop completely dead, or only the lights come on? Follow these safe checks, learn the common causes, and know when it needs a technician."
 lang: "en"
 slug: "laptop-wont-turn-on"
